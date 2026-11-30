@@ -118,19 +118,33 @@ fun TrainScreen(state: TrainUiState, onEvent: (TrainUiEvent) -> Unit) {
                 val name = when (state.week) {
                     1 -> R.string.week_foundations
                     2 -> R.string.week_depth
-                    else -> R.string.week_combine
+                    else -> if (state.programDay <=
+                        state.curriculumLength
+                    ) {
+                        R.string.train_introductions
+                    } else {
+                        R.string.week_combine
+                    }
                 }
                 SectionTitle(
                     stringResource(R.string.train_week, state.week, stringResource(name)),
                     if (state.programDay <=
-                        14
+                        state.curriculumLength
                     ) {
-                        stringResource(R.string.train_day_of, state.programDay, 14)
+                        stringResource(
+                            R.string.train_day_of,
+                            state.programDay,
+                            state.curriculumLength
+                        )
                     } else {
                         stringResource(R.string.day_n, state.programDay)
                     }
                 )
-                if (state.programDay <= 14) ProgressBar(state.programDay / 14f, c.ink)
+                if (state.programDay <=
+                    state.curriculumLength
+                ) {
+                    ProgressBar(state.programDay.toFloat() / state.curriculumLength, c.ink)
+                }
             }
             Spacer(Modifier.height(18.dp))
         }
@@ -150,6 +164,25 @@ fun TrainScreen(state: TrainUiState, onEvent: (TrainUiEvent) -> Unit) {
             else -> items(state.nodes, key = { it.day }) { node ->
                 TrainNodeRow(node) { onEvent(TrainUiEvent.OpenDay(node.day)) }
                 Spacer(Modifier.height(2.dp))
+            }
+        }
+        if (state.catchUp.isNotEmpty()) {
+            item {
+                Text(
+                    stringResource(R.string.expansion_catchup),
+                    style = Itera.type.headline,
+                    color = c.ink
+                )
+                Text(
+                    stringResource(R.string.expansion_catchup_hint),
+                    style = Itera.type.bodySmall,
+                    color = c.ink2
+                )
+                state.catchUp.forEach { technique ->
+                    IteraButton(technique.name, {
+                        onEvent(TrainUiEvent.Technique(technique.id.value))
+                    })
+                }
             }
         }
         state.review?.let { review ->
@@ -212,6 +245,26 @@ fun TrainScreen(state: TrainUiState, onEvent: (TrainUiEvent) -> Unit) {
                 ),
                 onClick = { onEvent(TrainUiEvent.Library) },
                 modifier = Modifier.testTag("TrainLibrary")
+            )
+            LinkRow(
+                icon = IteraIcons.Prediction,
+                title = stringResource(
+                    R.string.prediction_history
+                ),
+                sub = stringResource(R.string.prediction_return),
+                onClick = {
+                    onEvent(TrainUiEvent.Experiments)
+                }
+            )
+            LinkRow(
+                icon = IteraIcons.DeepWork,
+                title = stringResource(
+                    R.string.breath_title
+                ),
+                sub = stringResource(R.string.breath_sub),
+                onClick = {
+                    onEvent(TrainUiEvent.Breathing)
+                }
             )
         }
     }
@@ -380,7 +433,11 @@ fun LibraryScreen(state: LibraryUiState, onEvent: (LibraryUiEvent) -> Unit, onBa
             Spacer(Modifier.height(18.dp))
         }
         item {
-            Text(stringResource(R.string.library_sub), style = Itera.type.body, color = c.ink2)
+            Text(
+                stringResource(R.string.library_sub, state.catalogCount),
+                style = Itera.type.body,
+                color = c.ink2
+            )
             Spacer(Modifier.height(18.dp))
         }
         stickyHeader {
@@ -584,6 +641,16 @@ fun TechniqueDetailScreen(
             enabled = !locked && !state.busy,
             modifier = Modifier.testTag("PracticeNow")
         )
+        if (t.id.value in setOf("pomodoro", "deep_work")) {
+            IteraButton(stringResource(R.string.breath_title), {
+                onEvent(TechniqueDetailUiEvent.Breathing)
+            }, kind = com.wivernz.itera.core.designsystem.component.ButtonKind.Ghost)
+        }
+        if (t.id.value in setOf("daily_reflection", "prediction_testing")) {
+            IteraButton(stringResource(R.string.prediction_history), {
+                onEvent(TechniqueDetailUiEvent.Experiments)
+            }, kind = com.wivernz.itera.core.designsystem.component.ButtonKind.Ghost)
+        }
         if (state.practiceFailed) {
             Text(
                 stringResource(R.string.error_generic),

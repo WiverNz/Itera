@@ -36,6 +36,15 @@ class MarkdownJournalWriter(
     private val copy: JournalCopy,
     private val skills: Map<TechniqueId, Skill>
 ) {
+    /** A complete paired record appears once, with localized metadata supplied by the adapter. */
+    fun prediction(writer: Writer, title: String, fields: List<Pair<String, String>>) {
+        writer.write("---\n\n## ${inline(title)}\n\n")
+        fields.filter { it.second.isNotBlank() }.forEach { (label, value) ->
+            writer.write("**${inline(label)}**\n")
+            quote(writer, value)
+            writer.write("\n")
+        }
+    }
     fun render(
         days: List<JournalDay>,
         techniques: List<JournalTechnique>,
@@ -132,7 +141,11 @@ class MarkdownJournalWriter(
                     }
                 }
             } else {
-                authoredText(result).forEach { quote(writer, it) }
+                if (a.techniqueId.value !=
+                    "prediction_testing"
+                ) {
+                    authoredText(result).forEach { quote(writer, it) }
+                }
             }
             a.note?.takeIf { it.isNotBlank() }?.let { quote(writer, it) }
             writer.write("\n")

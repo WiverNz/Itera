@@ -22,7 +22,9 @@ object CatalogKeys {
         "information_diet" to "diet",
         "premortem" to "premortem",
         "one_percent_improvement" to "onepct",
-        "daily_reflection" to "reflect"
+        "daily_reflection" to "reflect",
+        "environment_design" to "environment",
+        "prediction_testing" to "prediction"
     )
 
     fun name(id: String) = "t_${SLUGS[id]}_name"
@@ -83,8 +85,8 @@ object CatalogValidator {
         Skill.FOCUS to 4,
         Skill.PLANNING to 3,
         Skill.LEARNING to 2,
-        Skill.HABITS to 3,
-        Skill.REFLECTION to 2
+        Skill.HABITS to 4,
+        Skill.REFLECTION to 3
     )
 
     fun validate(
@@ -95,7 +97,7 @@ object CatalogValidator {
         val techniques = catalog.techniques.techniques
         val byId = techniques.associateBy { it.id }
         // 1. exactly the frozen ids
-        if (techniques.size != 14 || byId.keys != FROZEN_IDS) add("ids: ${byId.keys}")
+        if (techniques.size != FROZEN_IDS.size || byId.keys != FROZEN_IDS) add("ids: ${byId.keys}")
         // enums parse
         techniques.forEach { t ->
             if (Skill.entries.none { it.name == t.skill }) add("${t.id}: skill ${t.skill}")
@@ -108,7 +110,11 @@ object CatalogValidator {
         }
         // 2. introDay 1..13, no gaps, no duplicates
         val introDays = techniques.mapNotNull { it.introDay }
-        if (introDays.sorted() != (1..13).toList()) add("introDay: ${introDays.sorted()}")
+        if (introDays.sorted() !=
+            catalog.curriculum.days.filter { it.newTechnique != null }.map { it.day }
+        ) {
+            add("introDay: ${introDays.sorted()}")
+        }
         // 3. skill counts
         val counts = techniques.groupingBy { it.skill }.eachCount()
         SKILL_COUNTS.forEach { (skill, n) ->
@@ -154,10 +160,10 @@ object CatalogValidator {
             add("missing string $it")
         }
         CatalogKeys.arrayKeys(catalog).filterNot(arrayExists).forEach { add("missing array $it") }
-        // 7. curriculum days 1..14, known techniques, combination steps already introduced
+        // 7. contiguous authored curriculum days, known techniques, combination steps already introduced
         val days = catalog.curriculum.days
         if (days.map { it.day } != (1..days.size).toList() ||
-            days.size != 14
+            days.size != (introDays.maxOrNull() ?: 0)
         ) {
             add("curriculum days")
         }

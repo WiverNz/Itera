@@ -6,6 +6,9 @@ import androidx.room.Query
 /** Whole-table deletes for the two reset tiers (ADR-0014). */
 @Dao
 interface ResetDao {
+    @Query("DELETE FROM prediction_experiment")
+    suspend fun deletePredictions()
+
     @Query("DELETE FROM review_attempt")
     suspend fun deleteReviewAttempts()
 

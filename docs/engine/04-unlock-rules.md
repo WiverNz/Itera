@@ -34,14 +34,16 @@ There is **no** performance gate: the user cannot fail to unlock the next techni
 | 12 | Premortem | Reflection | `PREMORTEM` |
 | 13 | 1% improvement | Habits | `TEMPLATE` |
 | 14 | - (first combination day) | - | `COMBINATION` |
+| 15 | Environment Design | Habits | `TEMPLATE` |
+| 16 | Prediction Testing | Reflection | dedicated durable flow |
 
 Daily reflection is unlocked at seed time because it runs every evening from Day 1.
 
-Counts check out against the IA board's dots: Focus 4 (Pomodoro, 5-second, Deep Work, Information diet), Planning 3 (Eisenhower, Two-list, 80/20), Learning 2 (Feynman, Spaced repetition), Habits 3 (2-minute, Habit stacking, 1%), Reflection 2 (Daily reflection, Premortem). Total 14.
+Counts check out against the IA board's dots: Focus 4 (Pomodoro, 5-second, Deep Work, Information diet), Planning 3 (Eisenhower, Two-list, 80/20), Learning 2 (Feynman, Spaced repetition), Habits 4 (2-minute, Habit stacking, 1%, Environment Design), Reflection 3 (Daily reflection, Premortem, Prediction Testing). Total 16.
 
 ## 3. What a locked technique can do
 
-Locked techniques are **visible**. The library shows all 14 from day one: "All 14 techniques. Your program unlocks them in order - you can open any of them to peek."
+Locked techniques are **visible**. The library shows all 16 from day one: "All 16 techniques. Your program unlocks them in order - you can open any of them to peek."
 
 | Surface | Locked behaviour |
 | --- | --- |
@@ -75,3 +77,7 @@ Unlock and mastery are independent axes:
 - an unlocked technique never re-locks when a day is abandoned;
 - `programDay` does not advance on an abandoned day, so the same technique is offered again the next day;
 - the plan engine never selects a locked technique across 1 000 generated days with random preference combinations.
+
+## Milestone 015 catch-up
+
+Content version 3 adds missing technique-state rows and unlocks the new techniques when their introductory day has already been reached. Train shows unlocked new techniques with no completed introduction under additional introductions. Their technique pages remain available for practice. No program day is rewound and no stored plan is regenerated. Seeing, preparing or reopening an experiment never completes its introduction; submitting evidence and an outcome does.

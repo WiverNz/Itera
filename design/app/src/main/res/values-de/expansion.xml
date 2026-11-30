@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="t_environment_name">Umgebung gestalten</string>
+    <string name="t_environment_short">Den nächsten Schritt leichter machen</string>
+    <string name="t_environment_why">Eine kleine Änderung in deiner Umgebung kann den Einstieg erleichtern oder Ablenkungen weniger bequem machen. Probiere eine umkehrbare Änderung aus und prüfe die Wirkung. Vorbereitung ersetzt die Aufgabe nicht: Eine perfekte Umgebung ist nicht nötig.</string>
+    <string name="t_environment_task">Wähle ein Verhalten, das du erleichtern oder verringern möchtest. Finde ein Hindernis oder einen Auslöser, ändere jetzt eine Kleinigkeit und halte fest, was du getan hast. Prüfe es bei der nächsten Gelegenheit; auch keine Verbesserung ist eine Erkenntnis.</string>
+    <string name="t_prediction_name">Annahmen überprüfen</string>
+    <string name="t_prediction_short">Eine Annahme mit Erfahrung vergleichen</string>
+    <string name="t_prediction_why">Notiere vor einem kleinen, sicheren Versuch eine konkrete Annahme. Vergleiche sie später mit deinen Beobachtungen. Bestätigte, widerlegte, gemischte und unklare Ergebnisse sind gleichwertig. Es geht um Lernen aus Erfahrung, nicht um erzwungenes positives Denken.</string>
+    <string name="t_prediction_task">Wähle eine alltägliche Aufgabe, notiere deine Erwartung und plane einen kleinen sicheren Versuch mit beobachtbarem Ergebnis. Speichere vor dem Handeln. Kehre mit deinen Beobachtungen zurück; nur die abgeschlossene Auswertung zählt als Übung.</string>
+    <string name="exercise_environment_design_behavior_label">Welches Verhalten möchtest du erleichtern oder verringern?</string>
+    <string name="exercise_environment_design_behavior_placeholder">Den Bericht anfangen oder seltener Nachrichten prüfen</string>
+    <string name="exercise_environment_design_obstacle_label">Hindernis oder Auslöser</string>
+    <string name="exercise_environment_design_obstacle_placeholder">Die Datei ist schwer zu finden; eine Verknüpfung lenkt ab</string>
+    <string name="exercise_environment_design_change_label">Eine kleine Änderung der Umgebung</string>
+    <string name="exercise_environment_design_change_placeholder">Die Datei bei der ersten Überschrift öffnen, abends Kleidung bereitlegen oder eine ablenkende Verknüpfung verschieben</string>
+    <string name="exercise_environment_design_applied_label">Was hast du tatsächlich geändert?</string>
+    <string name="exercise_environment_design_applied_placeholder">Setze die Änderung zuerst um. Wichtige Funktionen und Notfallzugang müssen erreichbar bleiben. Beende die Vorbereitung und beginne die Aufgabe.</string>
+    <string name="exercise_environment_design_evaluation_label">Hat es geholfen? · optional</string>
+    <string name="exercise_environment_design_evaluation_placeholder">Bei der nächsten Gelegenheit: leichter, unverändert, schwerer oder noch nicht ausprobiert. Was würdest du anpassen?</string>
+    <string name="expansion_catchup">Neue Techniken entdecken</string>
+    <string name="expansion_catchup_hint">Probiere die Einführung aus, wenn es passt. Dein bisheriger Fortschritt bleibt erhalten.</string>
+    <string name="breath_title">Atempause</string>
+    <string name="breath_sub">Eine freiwillige Pause vor der Arbeit</string>
+    <string name="breath_safety">Atme sanft und in einem angenehmen Tempo, ohne die Luft anzuhalten. Nutze die Anleitung nur sicher in Ruhe. Bei Schwindel, Atemnot oder Unwohlsein höre auf und atme normal. Du kannst auch einfach mit normaler Atmung pausieren.</string>
+    <string name="breath_in">Sanft einatmen</string>
+    <string name="breath_out">Sanft ausatmen</string>
+    <string name="breath_start">Pause starten</string>
+    <string name="breath_stop">Beenden</string>
+    <string name="breath_done">Wieder normal atmen</string>
+    <string name="breath_1">1 Minute</string>
+    <string name="breath_2">2 Minuten</string>
+    <string name="breath_3">3 Minuten</string>
+    <string name="prediction_history">Gespeicherte Versuche</string>
+    <string name="prediction_new">Neuer Versuch</string>
+    <string name="prediction_resume">Versuch fortsetzen</string>
+    <string name="prediction_finish">Auswertung speichern</string>
+    <string name="prediction_credit">Die Auswertung zählt einmal als Übung. Planen und erneutes Öffnen zählen nicht.</string>
+    <string name="prediction_return">Keine Frist. Kehre zurück, wenn du Beobachtungen hast.</string>
+    <string name="train_introductions">Einführungen und Übung</string>
+    <string name="exercise_prediction_testing_outcome_label">Annahmen überprüfen</string>
+    <string name="exercise_prediction_testing_outcome_placeholder">Wähle eine alltägliche Aufgabe, notiere deine Erwartung und plane einen kleinen sicheren Versuch mit beobachtbarem Ergebnis. Speichere vor dem Handeln. Kehre mit deinen Beobachtungen zurück; nur die abgeschlossene Auswertung zählt als Übung.</string>
+</resources>

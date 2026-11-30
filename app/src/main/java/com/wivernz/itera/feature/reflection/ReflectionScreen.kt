@@ -77,7 +77,8 @@ internal val REFLECTION_CHIPS: List<List<Pair<String, Int>>> = listOf(
 fun ReflectionRoute(
     vm: ReflectionViewModel,
     onClose: () -> Unit,
-    onFinished: (ReflectionEffect.Finished) -> Unit
+    onFinished: (ReflectionEffect.Finished) -> Unit,
+    onPrediction: () -> Unit = {}
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val toToday = LocalVoiceToToday.current
@@ -101,6 +102,10 @@ fun ReflectionRoute(
             onChip = vm::toggleChip,
             onNext = vm::next,
             onSkip = vm::skipTonight,
+            onPrediction = {
+                vm.onClose()
+                onPrediction()
+            },
             onClose = {
                 vm.onClose()
                 onClose()
@@ -134,7 +139,8 @@ fun ReflectionScreen(
     onChip: (Int, String, (Set<String>) -> String) -> Unit,
     onNext: () -> Unit,
     onSkip: () -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    onPrediction: () -> Unit = {}
 ) {
     val c = Itera.colors
     val accent = Skill.REFLECTION.colors(c.isDark).content
@@ -177,6 +183,11 @@ fun ReflectionScreen(
         )
         VoiceCommandAction(Modifier.align(Alignment.End))
         Text(stringResource(R.string.reflection_title), style = Itera.type.display, color = c.ink)
+        IteraButton(
+            stringResource(R.string.t_prediction_name),
+            onPrediction,
+            kind = ButtonKind.Ghost
+        )
         state.lookBack?.let { LookBack(it, accent) }
         if (state.failed) {
             Text(

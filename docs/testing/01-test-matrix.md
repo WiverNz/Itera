@@ -204,3 +204,12 @@ Ownership follows D-15: each test belongs to the issue that builds the thing it 
 ## Coverage gate
 
 `domain` at 85 % lines, enforced in CI (issue 039). No gate elsewhere.
+
+## Milestone 015 expansion
+
+- Catalog: sixteen IDs, 4/3/2/4/3 skills, original compatibility snapshot, authored 15/16 and original Day 14 combination.
+- Upgrade: reconciliation at Days 1/7/14/15/16/30, preserved stored plans, additive populated Room 1→2 migration and database reopen.
+- Exercises: Environment Design requires an applied change; prediction preparation is frozen, survives a later day, and earns no credit. All four outcome types earn equal, exactly-once completion; concurrent duplicate submissions retain one activity.
+- Data: experiment history, four-language paired journal export and both reset tiers.
+- UI: prediction preparation/ready/comparison/result; Environment Design; breathing idle/running. Existing headless locale/theme/large-text audit and golden matrix applies.
+- Manual release gate: owner reviews both themes, four languages, 2x text, keyboard/scrolling, TalkBack labels/order/live announcements, motion disabled and interruption behavior on a device. Synthetic renders do not close these checks.

@@ -31,6 +31,7 @@ private fun previewTechnique() = Technique(
 private fun TrainPreview() = IteraTheme {
     TrainScreen(
         TrainUiState(
+            catalogCount = 16,
             loading = false,
             nodes = listOf(TrainNode(1, previewTechnique(), TrainNodeState.TODAY))
         ),
@@ -44,6 +45,7 @@ private fun TrainPreview() = IteraTheme {
 private fun LibraryPreview() = IteraTheme {
     LibraryScreen(
         LibraryUiState(
+            catalogCount = 16,
             rows = listOf(LibraryRow(previewTechnique(), false, MasteryLevel.NONE))
         ),
         {

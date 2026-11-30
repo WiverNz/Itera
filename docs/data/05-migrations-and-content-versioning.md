@@ -80,3 +80,11 @@ A user who sideloads an older APK over a newer database hits Room's downgrade pa
 - [ ] Does `CatalogValidationTest` still pass?
 - [ ] Does `CatalogCompatibilityTest` still pass?
 - [ ] Are new tables assigned to a reset tier (ADR-0014)?
+
+## Milestone 015: schema 2, content 3
+
+`MIGRATION_1_2` adds only `prediction_experiment`; existing rows, IDs and serialized result payloads are untouched. The exported Room schema is `app/schemas/com.wivernz.itera.data.database.IteraDatabase/2.json`. The migration test opens populated version 1 and reopens version 2 after storing a prepared experiment.
+
+Both catalog assets use content version 3. The two new IDs are `environment_design` and `prediction_testing`. Days 15 and 16 are authored introductions; existing generated days, including untouched plans, take precedence over new generation. Generator version 2 describes new plans only. Content reconciliation adds/unlocks missing states without resetting existing practice. Train catch-up choices expose introductions missed by returning users.
+
+Prediction records survive ordinary daily expiry and calendar changes. Preparation becomes immutable at `preparedAt`; only observation/review fields remain editable. Completion and the corresponding ordinary practice activity are written in one transaction, with repeat completion returning the existing record. Both reset tiers delete all experiments, including unfinished ones; reset confirmation names them. Journal export includes paired preparation and evidence once, with localized labels.

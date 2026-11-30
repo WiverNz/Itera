@@ -147,3 +147,7 @@ Do it when **any two** of these become true; not before:
 4. `feature` exceeds roughly 15 000 lines.
 
 The split, when it comes, is: `:core:designsystem`, `:core:data`, `:core:domain`, `:feature:*`, `:app`. The package tree above already matches that shape, so the move is file relocation plus `build.gradle.kts` files - no code changes.
+
+## Milestone 015 packages
+
+`feature/prediction` owns experiment and saved-record screens/ViewModels. `domain/training/PredictionExperiments` serializes preparation, closure and credited review through `TransactionRunner`; `domain/model/PredictionExperiment` enforces immutable preparation. The Room entity/DAO and `RoomPredictionRepository` remain in data. `domain/focus/BreathingPause` is pure monotonic pacing state; its optional Compose host owns ephemeral animation/lifecycle state and stores no sessions.

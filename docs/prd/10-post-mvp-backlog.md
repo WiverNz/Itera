@@ -1,8 +1,8 @@
 # Post-MVP backlog
 
-Not scheduled. Recorded so MVP scope arguments have somewhere to put things, and so the MVP's seams are justified.
+Milestone 015 is now authorized: standalone Environment Design and Prediction Testing, plus optional Breathing Pause. Five skills remain; the catalogue expands to sixteen. BLUF and Communication remain deferred. See ADR-0024 and milestone 015; public release requires manual review.
 
-Research proposal (expanded 2026-11-26): [bounded post-MVP expansion](../proposals/prediction-testing/proposal.md), with an [evidence review](../proposals/prediction-testing/research.md) and [staged roadmap](../proposals/prediction-testing/milestone.md). Recommendation: first evaluate Environment Design examples within existing techniques, then optional Prediction Testing within Reflection; consider a no-hold breathing pause separately and defer BLUF/Communication. Preserve five skills and fourteen techniques. **Direction approved: Environment Design curriculum work and a Prediction Testing prototype are in [milestone 014](../issues/014-environment-design-and-prediction-prototype.md). Production Prediction Testing requires prototype approval. Breathing pause is future-only; BLUF remains deferred.** See [ADR-0023](../architecture/adr/0023-prediction-testing-proposal.md). Existing paths are retained to avoid duplicating the original proposal.
+Research proposal (expanded 2026-11-26): [bounded post-MVP expansion](../proposals/prediction-testing/proposal.md), with an [evidence review](../proposals/prediction-testing/research.md) and [staged roadmap](../proposals/prediction-testing/milestone.md). Recommendation: first evaluate Environment Design examples within existing techniques, then optional Prediction Testing within Reflection; consider a no-hold breathing pause separately and defer BLUF/Communication. The original extension-only direction was implemented in [milestone 014](../issues/014-environment-design-and-prediction-prototype.md). **Superseded by the owner’s production request and [ADR-0024](../architecture/adr/0024-discoverable-practice-expansion.md); milestone 014 remains historical.** See [ADR-0023](../architecture/adr/0023-prediction-testing-proposal.md). Existing paths are retained to avoid duplicating the original proposal.
 
 ## 1. Already seamed for
 
@@ -15,7 +15,7 @@ These have a deliberate hook in the MVP and need no rework to start.
 | Adaptive spaced repetition (SM-2 style) | `ReviewScheduler.next()` is one pure function (ADR-0012) | Two additive columns, a new scheduler, and a design decision about what the five drawn ladder nodes then mean |
 | Multi-module build | The package tree already matches (ADR-0001) | Build files and a convention plugin, when a split trigger fires |
 | Russian localisation | Every string externalised, plurals declared, pseudo-locales verified | Translation and a review pass |
-| More curriculum days | Day 15+ is generated; authored days would simply extend the curriculum asset | Content writing only |
+| More curriculum days | Day 17+ is generated; Days 15/16 are authored, with catch-up access for existing users | Content writing only |
 
 ## 2. Product candidates
 

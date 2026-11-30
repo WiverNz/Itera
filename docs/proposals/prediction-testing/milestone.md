@@ -1,5 +1,7 @@
 # Post-MVP roadmap and milestone scopes
 
+> Scope update (2026-11-30): the owner supersedes the extension-only recommendation below. [Milestone 015](../../issues/015-discoverable-techniques.md) implements standalone Environment Design and Prediction Testing plus optional Breathing Pause under [ADR-0024](../../architecture/adr/0024-discoverable-practice-expansion.md). Research limitations remain applicable. Manual review remains outstanding; BLUF is deferred. The earlier proposal below records the decision history.
+
 Status: **staged direction approved, 2026-11-27**. [Milestone 014](../../issues/014-environment-design-and-prediction-prototype.md) implements Stage A and prepares the Stage B interactive prototype for review. Stage B production work below is not authorized until prototype approval. Stage C is future-only; Stage D remains deferred.
 
 Depends on the shipped daily flow, exercise infrastructure, history/export and privacy contracts. Review [research](research.md), [proposal](proposal.md) and [ADR-0023](../../architecture/adr/0023-prediction-testing-proposal.md) first. The Stage B production backlog remains proposed; current implementation and actual checks are tracked in milestone 014.

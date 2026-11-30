@@ -64,15 +64,15 @@ Today is the default and the only tab that pushes. The others are pulled on dema
 
 Focus, Planning, Learning, Habits, Reflection. Each technique feeds exactly one skill.
 
-## The 14 techniques
+## The 16 techniques
 
 | Skill | Techniques |
 | --- | --- |
 | Focus | 5-second rule, Pomodoro, Deep Work, Information diet |
 | Planning | Eisenhower matrix, 80/20 principle, Two-list strategy |
 | Learning | Feynman technique, Spaced repetition |
-| Habits | 2-minute rule, Habit stacking, 1% improvement |
-| Reflection | Daily reflection, Premortem |
+| Habits | 2-minute rule, Habit stacking, 1% improvement, Environment Design |
+| Reflection | Daily reflection, Premortem, Prediction Testing |
 
 ## Progression
 
@@ -100,3 +100,5 @@ Program days advance **when the user trains**, not by calendar. Missing a day ne
 ## Who this is not for
 
 Someone looking for a task manager, a note app, a habit tracker with charts, or a social accountability product. Itera stores only what a training log needs. It will not grow a project hierarchy, tags, or collaboration.
+
+Milestone 015 adds Environment Design (Habits) and Prediction Testing (Reflection), with optional Breathing Pause separate from the catalog. See ADR-0024.

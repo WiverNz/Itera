@@ -112,3 +112,11 @@ Prototype only: `ui/screens/Prediction.kt`, route `prediction`, with `data/Predi
 The screen uses existing Itera components, progressive preparation/review pages and local atomic draft storage excluded from backup. It preserves the pre-action prediction and allows all evidence directions. See [014](../issues/014-environment-design-and-prediction-prototype.md) for the review walkthrough, single-record prototype limitation and outstanding visual/accessibility gates. No desktop capture is used at the owner's request.
 
 Environment Design content is mirrored in the existing prototype HabitStack/intro/result and reflection surfaces; there are no additional curriculum screens.
+
+## Milestone 015 additions
+
+Production `feature/prediction/PredictionScreen.kt` corresponds to `design/.../ui/expansion/PredictionScreen.kt`; the prototype adapter keeps multiple atomic local records while production uses Room. Environment Design uses production's existing template runner; `ui/expansion/EnvironmentScreen.kt` mirrors its five fields. Breathing Pause is mirrored in `ui/expansion/BreathingPauseScreen.kt`.
+
+Navigation: Train → Technique library → Habits → Environment Design; Train → Technique library → Reflection → Prediction Testing. Locked details remain readable. Once unlocked, Practice opens the exercise. Train also offers missing new introductions and Saved experiments. History → Saved experiments opens full preparation/evidence records. Daily reflection offers an optional Prediction Testing link without changing ordinary reflection completion. Train → Breathing Pause and Focus technique detail → Breathing Pause open the transient tool.
+
+Experiments have four presentation states: prepare, ready/resume, review and read-only result. Confidence controls are optional and collapsed during preparation. Save and leave retains work; beginning freezes the original prediction/action/evidence. No outcome is presented as better than another.

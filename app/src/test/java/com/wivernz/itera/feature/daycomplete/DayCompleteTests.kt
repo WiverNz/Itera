@@ -142,7 +142,8 @@ class DayCompleteViewModelTest {
             DayCompleteViewModel.tomorrow(programDay + 1, curriculum, byId)
         assertEquals("pomodoro", (preview(1) as TomorrowPreview.Technique).techniqueId)
         assertEquals(TomorrowPreview.Combination, preview(13))
-        assertEquals(TomorrowPreview.Practice, preview(14))
+        assertEquals("environment_design", (preview(14) as TomorrowPreview.Technique).techniqueId)
+        assertEquals("prediction_testing", (preview(15) as TomorrowPreview.Technique).techniqueId)
         assertEquals(TomorrowPreview.Practice, preview(20))
     }
 

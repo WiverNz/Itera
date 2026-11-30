@@ -32,7 +32,7 @@ class DatabaseCreationTest {
         val db = open()
         val id = db.trainingDayDao().insert(dayEntity())
         val seeds = db.techniqueStateDao().observeAll().first()
-        assertEquals(14, seeds.size)
+        assertEquals(16, seeds.size)
         assertEquals(
             setOf(
                 "two_minute_rule",
@@ -62,7 +62,7 @@ class DatabaseCreationTest {
             id,
             reopened.trainingDayDao().findByDate(fixtureDate.toEpochDay())?.id
         )
-        assertEquals(14, reopened.techniqueStateDao().observeAll().first().size)
+        assertEquals(16, reopened.techniqueStateDao().observeAll().first().size)
         reopened.close()
     }
 }

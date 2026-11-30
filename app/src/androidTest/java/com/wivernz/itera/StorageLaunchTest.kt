@@ -24,7 +24,7 @@ class StorageLaunchTest {
             assertNotNull(graph.logger())
             assertNotNull(graph.io())
             runBlocking {
-                assertEquals(14, graph.database().techniqueStateDao().observeAll().first().size)
+                assertEquals(16, graph.database().techniqueStateDao().observeAll().first().size)
                 assertTrue(graph.preferences().preferences.first().currentProgramDay >= 1)
                 graph.focus().observe().first()
             }

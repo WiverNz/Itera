@@ -198,7 +198,7 @@ class ProgressPerformanceTest {
             val elapsedMs = (System.nanoTime() - began) / 1_000_000
             assertEquals(14, summary.windowDays)
             assertEquals(1500, summary.activityCount)
-            assertEquals(14, techniques2.size)
+            assertEquals(16, techniques2.size)
             assertTrue("took $elapsedMs ms", elapsedMs < 300)
         } finally {
             h.close()

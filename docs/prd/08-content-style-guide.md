@@ -2,7 +2,7 @@
 
 Voice, terminology and the review checklist live in `docs/ux/09-copy-deck.md`. This document is for the person writing or reviewing **technique content**.
 
-> **The 14 techniques are already written, in four languages.** `design/app/src/main/res/values*/strings.xml` holds them. This guide governs review of that content and the writing of anything new (D-04).
+> **The 16 techniques are already written, in four languages.** The localized resource files under `design/app/src/main/res/values*/` hold them, including `expansion.xml`. This guide governs review of that content and the writing of anything new (D-04).
 
 ## 1. The four strings
 

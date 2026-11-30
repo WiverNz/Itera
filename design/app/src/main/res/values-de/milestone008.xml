@@ -11,8 +11,8 @@
     <string name="settings_archive">Thema archivieren</string>
     <string name="settings_reset">Programm zurücksetzen</string>
     <string name="settings_erase">Alles löschen</string>
-    <string name="settings_reset_body">Trainingsverlauf, Notizen, Reflexionen und Wiederholungen löschen und zu Tag 1 zurückkehren. Einstellungen, Lernthemen und Gewohnheitsketten bleiben erhalten. Dies kann nicht rückgängig gemacht werden.</string>
-    <string name="settings_erase_body">Alle lokalen Trainingsdaten, Notizen, Reflexionen, Wiederholungen, Lernthemen, Gewohnheitsketten und Einstellungen löschen. Zur Begrüßung zurückkehren. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="settings_reset_body">Trainingsverlauf, Notizen, Reflexionen, Annahmen-Experimente und Wiederholungen löschen und zu Tag 1 zurückkehren. Einstellungen, Lernthemen und Gewohnheitsketten bleiben erhalten. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="settings_erase_body">Alle lokalen Trainingsdaten, Notizen, Reflexionen, Annahmen-Experimente, Wiederholungen, Lernthemen, Gewohnheitsketten und Einstellungen löschen. Zur Begrüßung zurückkehren. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="settings_reset_done">Programm zurückgesetzt. Bereit für Tag 1.</string>
     <string name="settings_erased">Alle lokalen Daten gelöscht.</string>
     <string name="settings_working">Daten werden aktualisiert…</string>

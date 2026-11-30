@@ -99,6 +99,7 @@ class RoomPracticeRecordRepository @Inject constructor(
  */
 class RoomDataResetRepository @Inject constructor(private val dao: ResetDao) : DataResetRepository {
     val deletes: List<Pair<String, suspend () -> Unit>> = listOf(
+        "prediction_experiment" to dao::deletePredictions,
         "review_attempt" to dao::deleteReviewAttempts,
         "focus_session" to dao::deleteFocusSessions,
         "reflection_entry" to dao::deleteReflections,

@@ -1,5 +1,7 @@
 # Post-MVP expansion: product, UX and integration proposal
 
+> Scope update (2026-11-30): the owner supersedes the extension-only recommendation below. [Milestone 015](../../issues/015-discoverable-techniques.md) implements standalone Environment Design and Prediction Testing plus optional Breathing Pause under [ADR-0024](../../architecture/adr/0024-discoverable-practice-expansion.md). Research limitations remain applicable. Manual review remains outstanding; BLUF is deferred. The earlier proposal below records the decision history.
+
 Status: **direction approved; staged implementation, 2026-11-27**. Stage 1 Environment Design is approved for the existing curriculum; Stage 2 Prediction Testing is approved for an interactive prototype only. Production Prediction Testing remains gated on prototype review. See [milestone 014](../../issues/014-environment-design-and-prediction-prototype.md) for implementation scope and verification. Read the [research](research.md), [ADR-0023](../../architecture/adr/0023-prediction-testing-proposal.md) and [staged roadmap](milestone.md) together.
 
 ## Combined recommendation and roadmap

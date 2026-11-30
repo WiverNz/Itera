@@ -56,13 +56,18 @@ data class TrainUiState(
     val review: ReviewItem? = null,
     val moreReviews: Int = 0,
     val unlockedCount: Int = 0,
-    val catalogCount: Int = 14,
+    val catalogCount: Int = 0,
     val loading: Boolean = true,
-    val failed: Boolean = false
+    val failed: Boolean = false,
+    val curriculumLength: Int = 16,
+    val catchUp: List<Technique> = emptyList()
 )
 sealed interface TrainUiEvent {
     data class OpenDay(val day: Int) : TrainUiEvent
     data object Review : TrainUiEvent
+    data class Technique(val id: String) : TrainUiEvent
+    data object Breathing : TrainUiEvent
+    data object Experiments : TrainUiEvent
     data object Library : TrainUiEvent
     data object Refresh : TrainUiEvent
 }
@@ -70,6 +75,9 @@ sealed interface TrainEffect {
     data class Exercise(val activity: PlanActivity) : TrainEffect
     data object History : TrainEffect
     data class HistoryDay(val date: LocalDate) : TrainEffect
+    data class Technique(val id: String) : TrainEffect
+    data object Breathing : TrainEffect
+    data object Experiments : TrainEffect
     data object Library : TrainEffect
 }
 fun trainNodes(
@@ -86,8 +94,8 @@ fun trainNodes(
                 ActivitySource.PROGRAM
         }
         val id =
-            authored?.newTechniqueId
-                ?: stored?.takeIf { it.exerciseType != ExerciseType.COMBINATION }?.techniqueId
+            stored?.takeIf { it.exerciseType != ExerciseType.COMBINATION }?.techniqueId
+                ?: authored?.newTechniqueId
         TrainNode(
             n,
             techniques.firstOrNull { it.id == id },
@@ -97,7 +105,7 @@ fun trainNodes(
                     day -> TrainNodeState.TODAY
                 else -> TrainNodeState.FUTURE
             },
-            n == 14
+            authored?.combination?.isNotEmpty() == true
         )
     }
 }
@@ -150,7 +158,18 @@ class TrainViewModel @Inject constructor(
                             it.unlocked
                         },
                         techniques.size,
-                        loading = false
+                        loading = false,
+                        curriculumLength = curriculum.days.size,
+                        catchUp = techniques.filter { technique ->
+                            technique.id.value in setOf(
+                                "environment_design",
+                                "prediction_testing"
+                            ) &&
+                                facts.any {
+                                    it.techniqueId == technique.id && it.unlocked &&
+                                        it.level == com.wivernz.itera.domain.model.MasteryLevel.NONE
+                                }
+                        }
                     )
                 }
             )
@@ -161,6 +180,13 @@ class TrainViewModel @Inject constructor(
     }
     fun onEvent(event: TrainUiEvent) {
         when (event) {
+            is TrainUiEvent.Technique -> viewModelScope.launch {
+                channel.send(TrainEffect.Technique(event.id))
+            }
+            TrainUiEvent.Breathing -> viewModelScope.launch { channel.send(TrainEffect.Breathing) }
+            TrainUiEvent.Experiments -> viewModelScope.launch {
+                channel.send(TrainEffect.Experiments)
+            }
             TrainUiEvent.Refresh -> refresh.value++
             TrainUiEvent.Library -> viewModelScope.launch { channel.send(TrainEffect.Library) }
             is TrainUiEvent.OpenDay -> {

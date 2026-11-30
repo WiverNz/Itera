@@ -8,6 +8,7 @@ package com.wivernz.itera.data.database
 object ResetTiers {
     val program =
         setOf(
+            "prediction_experiment",
             "training_day",
             "plan_activity",
             "focus_session",

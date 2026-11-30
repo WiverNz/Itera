@@ -121,6 +121,18 @@ data class FocusSession(
 @SerialName("DayComplete")
 data class DayComplete(val dayId: Long) : AppRoute
 
+@Serializable
+@SerialName("Prediction")
+data class Prediction(val activityId: Long = 0, val recordId: Long = 0) : AppRoute
+
+@Serializable
+@SerialName("PredictionHistory")
+data object PredictionHistory : AppRoute
+
+@Serializable
+@SerialName("BreathingPause")
+data object BreathingPause : AppRoute
+
 object RouteCodec {
     const val EXTRA = "itera.deeplink"
     fun encode(route: AppRoute): String = Json.encodeToString(AppRoute.serializer(), route)

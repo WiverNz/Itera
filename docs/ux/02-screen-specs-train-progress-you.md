@@ -14,7 +14,7 @@
 | --- | --- |
 | Title | "Train" in `display` |
 | Sub | `body` `ink2` |
-| Week block | `spacedBy(10)`: `SectionTitle("Week {n} - {name}", "Day {d} of 14")`, then `ProgressBar(programDay / 14f, ink)` |
+| Week block | `spacedBy(10)`: `SectionTitle("Week {n} - {name}", "Day {d} of {authoredLength}")`, then `ProgressBar(programDay / authoredLength, ink)` |
 | Week names | 1 Foundations, 2 Depth, 3+ Combine. `week = (programDay - 1) / 7 + 1` |
 | Day rows | `spacedBy(2)`, showing the seven days of the current week |
 | Today's row | radius 20 on `surface`, clickable to Today, padding h14 v12, `spacedBy(14)`: day label in `caption` Bold `accent` at `width(52)`, `TechniqueToken(40)`, a column with the technique name in `label` and "Today · {Skill}" in `caption` `ink2`, trailing `Chevron` 18 `ink2` |
@@ -41,7 +41,7 @@ Full-screen, no bottom bar. `ScreenColumn(gap = 18)`.
 
 Sort: `compareBy({ !isUnlocked }, { unlockDay ?: 0 })` - unlocked first, then by unlock day.
 
-All 14 are always listed, including locked ones, and locked rows are tappable.
+All 16 are always listed, including locked ones, and locked rows are tappable.
 
 ## 3. Technique detail - `TechniqueDetailScreen` (Train.kt)
 

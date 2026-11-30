@@ -10,7 +10,7 @@ A user can:
 4. use the specialised tools for the techniques that need them,
 5. complete a two-minute evening reflection and close the day,
 6. receive spaced-repetition reviews when due,
-7. see honest progress across five skills and 14 techniques,
+7. see honest progress across five skills and 16 techniques,
 8. receive local reminders,
 9. export their journal,
 10. use the whole app in English, Russian, German or Spanish, switching at any time,
@@ -19,7 +19,7 @@ A user can:
 
 ## Technique coverage
 
-All 14 techniques exist in the content model and are all reachable in the first release.
+The original MVP has fourteen techniques. Milestone 015 extends the current content model to sixteen, all discoverable and reachable through the introductory program or catch-up access.
 
 ### Dedicated interactive experiences
 

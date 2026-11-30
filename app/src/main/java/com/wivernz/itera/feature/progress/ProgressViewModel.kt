@@ -23,7 +23,8 @@ data class ProgressUiState(
     val summary: ProgressSummary? = null,
     val startedOn: LocalDate? = null,
     val loading: Boolean = true,
-    val failed: Boolean = false
+    val failed: Boolean = false,
+    val catalogCount: Int = 0
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -31,12 +32,20 @@ data class ProgressUiState(
 class ProgressViewModel @Inject constructor(
     observe: ObserveProgressUseCase,
     preferences: PreferencesRepository,
-    analytics: Analytics
+    analytics: Analytics,
+    catalog: com.wivernz.itera.domain.repository.TechniqueCatalogRepository
 ) : ViewModel() {
     private val refresh = MutableStateFlow(0)
     val state = refresh.flatMapLatest {
         combine(observe(), preferences.preferences) { summary, prefs ->
-            ProgressUiState(summary, prefs.programStartedOn, loading = false)
+            ProgressUiState(
+                summary,
+                prefs.programStartedOn,
+                loading = false,
+                catalogCount = catalog.catalog().count {
+                    !it.retired
+                }
+            )
         }.catch { emit(ProgressUiState(loading = false, failed = true)) }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProgressUiState())
     init {

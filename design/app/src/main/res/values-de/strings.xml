@@ -271,7 +271,7 @@
     <string name="train_library">Bibliothek</string>
     <string name="train_library_sub">Alle %1$d Techniken · %2$d freigeschaltet</string>
     <string name="library_title">Bibliothek</string>
-    <string name="library_sub">Alle 14 Techniken. Dein Programm schaltet sie der Reihe nach frei - reinschauen kannst du in jede.</string>
+    <string name="library_sub">Alle %1$d Techniken. Dein Programm schaltet sie der Reihe nach frei - reinschauen kannst du in jede.</string>
     <string name="filter_all">Alle</string>
     <string name="not_started">Noch nicht begonnen</string>
     <string name="detail_why">Warum es hilft</string>

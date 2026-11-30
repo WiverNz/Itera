@@ -271,7 +271,7 @@
     <string name="train_library">Biblioteca</string>
     <string name="train_library_sub">%1$d técnicas · %2$d desbloqueadas</string>
     <string name="library_title">Biblioteca</string>
-    <string name="library_sub">Las 14 técnicas. Tu programa las desbloquea en orden, pero puedes echar un vistazo a cualquiera.</string>
+    <string name="library_sub">Las %1$d técnicas. Tu programa las desbloquea en orden, pero puedes echar un vistazo a cualquiera.</string>
     <string name="filter_all">Todas</string>
     <string name="not_started">Sin empezar</string>
     <string name="detail_why">Por qué ayuda</string>

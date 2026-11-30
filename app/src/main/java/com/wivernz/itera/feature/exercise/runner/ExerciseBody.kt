@@ -7,6 +7,7 @@ import com.wivernz.itera.domain.model.Technique
 sealed interface ExerciseBody {
     /** Q-04: a template with no blocks goes intro -> result with "I did it". */
     data object Generic : ExerciseBody
+    data object Prediction : ExerciseBody
     data object Template : ExerciseBody
     data class Focus(val minutes: Int) : ExerciseBody
     data object Eisenhower : ExerciseBody
@@ -21,7 +22,9 @@ sealed interface ExerciseBody {
 /** ADR-0007: the one place an exercise type selects its body. */
 fun bodyFor(type: ExerciseType, technique: Technique?): ExerciseBody = when (type) {
     ExerciseType.TEMPLATE ->
-        if (technique?.template?.blocks.isNullOrEmpty()) {
+        if (technique?.id?.value == "prediction_testing") {
+            ExerciseBody.Prediction
+        } else if (technique?.template?.blocks.isNullOrEmpty()) {
             ExerciseBody.Generic
         } else {
             ExerciseBody.Template

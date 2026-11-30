@@ -24,7 +24,7 @@ enum class Mastery(@StringRes val title: Int) {
 }
 
 /** Which interactive screen runs the exercise of a technique. */
-enum class ExerciseKind { TwoMinute, Focus, Eisenhower, Feynman, Premortem, HabitStack, Pareto, Review, Reflection, Generic }
+enum class ExerciseKind { TwoMinute, Focus, Eisenhower, Feynman, Premortem, HabitStack, Pareto, Review, Reflection, Environment, Prediction, Generic }
 
 enum class Technique(
     val skill: Skill,
@@ -48,6 +48,8 @@ enum class Technique(
     InfoDiet(Skill.Focus, R.string.t_diet_name, R.string.t_diet_short, R.string.t_diet_why, R.string.t_diet_task, 5, ExerciseKind.Generic),
     Premortem(Skill.Reflection, R.string.t_premortem_name, R.string.t_premortem_short, R.string.t_premortem_why, R.string.t_premortem_task, 10, ExerciseKind.Premortem),
     OnePercent(Skill.Habits, R.string.t_onepct_name, R.string.t_onepct_short, R.string.t_onepct_why, R.string.t_onepct_task, 5, ExerciseKind.Generic),
+    Environment(Skill.Habits, R.string.t_environment_name, R.string.t_environment_short, R.string.t_environment_why, R.string.t_environment_task, 5, ExerciseKind.Environment),
+    Prediction(Skill.Reflection, R.string.t_prediction_name, R.string.t_prediction_short, R.string.t_prediction_why, R.string.t_prediction_task, 5, ExerciseKind.Prediction),
     DailyReflection(Skill.Reflection, R.string.t_reflect_name, R.string.t_reflect_short, R.string.t_reflect_why, R.string.t_reflect_task, 2, ExerciseKind.Reflection);
 
     val icon: ImageVector
@@ -65,6 +67,8 @@ enum class Technique(
             InfoDiet -> IteraIcons.InfoDiet
             Premortem -> IteraIcons.Premortem
             OnePercent -> IteraIcons.OnePercent
+            Environment -> IteraIcons.Environment
+            Prediction -> IteraIcons.Prediction
             DailyReflection -> IteraIcons.Reflection
         }
 
@@ -84,6 +88,8 @@ enum class Technique(
             InfoDiet -> listOf(DeepWork, TwoList, Pomodoro)
             Premortem -> listOf(TwoList, DailyReflection, Pareto)
             OnePercent -> listOf(HabitStack, DailyReflection, TwoMinute)
+            Environment -> listOf(HabitStack, InfoDiet, Prediction)
+            Prediction -> listOf(DailyReflection, Premortem, Environment)
             DailyReflection -> listOf(Premortem, OnePercent, Feynman)
         }
 }
@@ -103,12 +109,18 @@ object Program {
     const val WEEK_LENGTH = 7
 
     /** Technique introduced on [day], or null on combination days. */
-    fun techniqueFor(day: Int): Technique? = days.getOrNull(day - 1)
+    val authoredLength = 16
+
+    fun techniqueFor(day: Int): Technique? = when (day) {
+        15 -> Technique.Environment
+        16 -> Technique.Prediction
+        else -> days.getOrNull(day - 1)
+    }
 
     fun unlocked(day: Int): Set<Technique> =
-        (days.take(day.coerceAtMost(days.size)) + Technique.DailyReflection).toSet()
+        ((1..day.coerceAtMost(authoredLength)).mapNotNull(::techniqueFor) + Technique.DailyReflection).toSet()
 
-    fun unlockDay(t: Technique): Int? = days.indexOf(t).takeIf { it >= 0 }?.plus(1)
+    fun unlockDay(t: Technique): Int? = (1..authoredLength).firstOrNull { techniqueFor(it) == t }
 }
 
 enum class Quadrant { DoNow, Schedule, Delegate, Drop }

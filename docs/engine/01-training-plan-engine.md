@@ -164,10 +164,7 @@ programDay = 14
 
 ## 5. Regeneration
 
-A plan is regenerated only when:
-
-- the day has no completed activity **and** `generatorVersion` is lower than the current one (an app update changed the engine); or
-- the user explicitly resets the program (ADR-0014).
+An existing plan always wins, including an untouched plan created by an older generator. Milestone 015 removes automatic regeneration on generator-version changes. Explicit reset deletes program data under ADR-0014; ordinary content upgrades never do.
 
 A plan is **never** regenerated because preferences changed mid-day. Changing the evening time updates the reflection's `scheduledAtMinutes` in place; changing pace or focus areas takes effect from the next generated day. This keeps "the plan is stable for a given day" (original issue 007's requirement).
 
@@ -181,13 +178,13 @@ A plan is **never** regenerated because preferences changed mid-day. Changing th
 
 Budget never changes *which* curriculum technique appears; it only changes the optional secondary activity. The curriculum is the product.
 
-## 7. Past the end of the curriculum (Day 15+)
+## 7. Past the end of the curriculum (Day 17+)
 
-The authored curriculum is 14 days. From `programDay = 15`:
+The authored curriculum extends through Day 16. From `programDay = 17`:
 
 ```
 if (programDay > curriculum.days.size) {
-    isCombinationDay := (programDay - 14) % 3 == 0
+    isCombinationDay := (programDay - firstAuthoredCombinationDay) % 3 == 0
     if (isCombinationDay) emit a generated combination (section 7.1)
     else emit a PRACTICE_PROMPT-style program activity for the technique
          chosen by practiceTechnique(), source = PROGRAM
@@ -198,7 +195,7 @@ This matches the IA board: "Week 3+ - Combine. Daily chains built only from tech
 
 ### 7.1 Generated combinations
 
-Pick 3 techniques, all at `PRACTICED` or better, one each from three *different* skills, ordered Planning -> Focus/Learning -> Reflection, preferring the user's `focusAreas`. Deterministic tiebreak by `introDay`. If fewer than 3 qualify, fall back to a single `PROGRAM` practice activity.
+Pick 3 techniques, all at `PRACTICED` or better, one each from three *different* skills, ordered Planning -> Focus/Learning/Habits -> Reflection, preferring the user's `focusAreas`. Deterministic tiebreak by `introDay`. If fewer than 3 qualify, fall back to a single `PROGRAM` practice activity.
 
 ## 8. Weekly look-back
 
@@ -213,4 +210,6 @@ Pick 3 techniques, all at `PRACTICED` or better, one each from three *different*
 - review cap per pace;
 - no locked technique ever emitted;
 - exactly one reflection, at most one optional activity;
-- Day 15+ generation for every pace.
+- Day 17+ generation for every pace.
+- Days 15/16 introductions and catch-up entry for returning users.
+- Durable Prediction Testing is optional in daily plans, so waiting for evidence never blocks training. It is excluded from single-sitting generated combinations. Environmental practice uses its full template, never the generic tap-to-log shortcut.

@@ -59,7 +59,7 @@ Thirteen groups: A first run, B daily loop, C reliability, D program mechanics, 
 
 - [ ] **F1** All four tabs are reachable, keep independent back stacks, and restore scroll position.
 - [ ] **F2** Re-tapping the active tab pops that tab to its root.
-- [ ] **F3** Library lists all 14 techniques, filters by skill, and sorts unlocked before locked.
+- [ ] **F3** Library lists all 16 techniques, filters by skill, and sorts unlocked before locked.
 - [ ] **F4** Technique detail shows the mastery ladder, the next-level hint, recent practice with notes, and related techniques.
 - [ ] **F5** "Practice now" creates a manual activity and opens it directly.
 - [ ] **F6** History navigates months, bounded by the program start and the current month.

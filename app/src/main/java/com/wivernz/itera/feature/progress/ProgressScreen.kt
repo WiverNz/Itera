@@ -211,7 +211,7 @@ fun ProgressScreen(
         LinkRow(
             IteraIcons.Eisenhower,
             stringResource(R.string.train_library),
-            stringResource(R.string.library_sub),
+            stringResource(R.string.library_sub, state.catalogCount),
             library
         )
     }

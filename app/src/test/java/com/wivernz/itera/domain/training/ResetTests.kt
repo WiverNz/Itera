@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:max-line-length")
+
 package com.wivernz.itera.domain.training
 
 import com.wivernz.itera.data.database.IteraDatabase
@@ -46,6 +48,9 @@ private suspend fun populated(): EngineHarness {
     // Day 7: the Feynman review falls due and is graded
     h.nextMorning()
     h.trainFullDay()
+    h.db.predictionDao().save(
+        com.wivernz.itera.data.database.entity.PredictionEntity(prediction = "Synthetic prediction", confidenceBefore = -1, action = "Try", evidence = "Observe", outcome = "", comparison = -1, confidenceAfter = -1, lesson = "", preparedAt = 100, completedAt = null, closed = false, activityId = null)
+    )
     h.focusTimer.cleared = 0
     h.reminders.calls.clear()
     return h
@@ -86,7 +91,7 @@ class ResetProgramUseCaseTest {
             assertEquals(eraseOnly.getValue("habit_stack"), h.db.count("habit_stack"))
             assertTrue(h.db.count("event_log") >= eraseOnly.getValue("event_log"))
             val states = h.states.all()
-            assertEquals(14, states.size)
+            assertEquals(16, states.size)
             assertEquals(
                 listOf("daily_reflection"),
                 states.filter {

@@ -2,7 +2,7 @@
 
 Two JSON assets under `app/src/main/assets/catalog/`, parsed by `kotlinx.serialization` (ADR-0005). Structure lives in JSON; prose lives in string resources.
 
-> **The content already exists.** `design/app/src/main/java/com/itera/app/model/Model.kt` defines all 14 techniques with their skill, minutes, exercise kind and related list, and `design/app/src/main/res/values*/strings.xml` holds their text in four languages. Issue 008 ports that data into this format rather than authoring it (D-04).
+> **The content already exists.** `design/app/src/main/java/com/itera/app/model/Model.kt` defines the original 14 techniques (expanded to 16 in milestone 015) with their skill, minutes, exercise kind and related list, and `design/app/src/main/res/values*/strings.xml` holds their text in four languages. Issue 008 ports that data into this format rather than authoring it (D-04).
 
 ## 1. `techniques.v1.json`
 
@@ -109,7 +109,7 @@ Every block's label, placeholder and suggestion list is a **string-resource key 
 
 Each combination step's prompt and hint are string resources: `combination_day14_step1_prompt`, `..._hint`.
 
-## 3. The 14 technique ids
+## 3. Stable technique ids (16 in content version 3)
 
 Frozen. Any change is a breaking content change.
 
@@ -131,6 +131,9 @@ Frozen. Any change is a breaking content change.
 | `information_diet` | FOCUS | 11 | `TEMPLATE` | 5 | deep_work, two_list, pomodoro |
 | `premortem` | REFLECTION | 12 | `PREMORTEM` | 10 | two_list, daily_reflection, pareto |
 | `one_percent_improvement` | HABITS | 13 | `TEMPLATE` | 5 | habit_stacking, daily_reflection, two_minute |
+
+| `environment_design` | HABITS | 15 | `TEMPLATE` | 5 | habit_stacking, information_diet, prediction_testing |
+| `prediction_testing` | REFLECTION | 16 | `TEMPLATE` (dedicated body) | 5 active minutes over two visits | daily_reflection, premortem, environment_design |
 
 ## 4. String resource naming
 
@@ -171,13 +174,13 @@ class AssetTechniqueCatalogRepository(
 
 `CatalogValidationTest` (JVM, reads the real asset) asserts:
 
-1. exactly 14 techniques, ids matching the frozen table;
-2. `introDay` values are 1..13 with no gaps and no duplicates;
-3. skill counts are Focus 4, Planning 3, Learning 2, Habits 3, Reflection 2;
+1. exactly the registered stable IDs (currently 16 techniques), ids matching the frozen table;
+2. `introDay` values match authored introduction days exactly, with no duplicates; Day 14 remains a combination;
+3. skill counts are Focus 4, Planning 3, Learning 2, Habits 4, Reflection 3;
 4. every `related` id exists and no technique relates to itself;
 5. `template` is present exactly when `exerciseType == TEMPLATE`, and every `completionRule` references an existing block key;
 6. every derived string-resource key resolves;
-7. the curriculum covers days 1..14 with no gaps; every referenced technique exists and its `introDay` is at or before the day it is used in a combination;
+7. the curriculum covers days 1..maximum intro day (currently 16) with no gaps; every referenced technique exists and its `introDay` is at or before the day it is used in a combination;
 8. `contentVersion` matches between the two files.
 
 This test is what makes a release-build catalog failure impossible.

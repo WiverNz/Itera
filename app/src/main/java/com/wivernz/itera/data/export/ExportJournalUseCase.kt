@@ -49,7 +49,8 @@ class ExportJournalUseCase @Inject constructor(
     private val mastery: ObserveTechniqueProgressUseCase,
     private val analytics: Analytics,
     private val clock: Clock,
-    @param:IoDispatcher private val io: CoroutineDispatcher
+    @param:IoDispatcher private val io: CoroutineDispatcher,
+    private val predictions: com.wivernz.itera.domain.repository.PredictionRepository
 ) : JournalExporter {
     override suspend fun export(range: ExportRange, locale: Locale): File = withContext(io) {
         val today = LocalDate.now(clock)
@@ -102,6 +103,74 @@ class ExportJournalUseCase @Inject constructor(
                         }
                         month = month.minusMonths(1)
                     }
+                }
+                val confidenceLabels =
+                    listOf(
+                        R.string.pt_c0,
+                        R.string.pt_c1,
+                        R.string.pt_c2,
+                        R.string.pt_c3,
+                        R.string.pt_c4
+                    )
+                val comparisons =
+                    listOf(
+                        R.string.pt_supported,
+                        R.string.pt_contradicted,
+                        R.string.pt_mixed,
+                        R.string.pt_inconclusive
+                    )
+                predictions.observe().first().filter { r ->
+                    range == ExportRange.ALL ||
+                        listOfNotNull(r.preparedAt, r.completedAt).any { millis ->
+                            val date = java.time.Instant.ofEpochMilli(
+                                millis
+                            ).atZone(clock.zone).toLocalDate()
+                            start != null && date in start..today
+                        }
+                }.forEach { r ->
+                    fun date(millis: Long?) = millis?.let {
+                        java.time.Instant.ofEpochMilli(
+                            it
+                        ).atZone(clock.zone).toLocalDate().toString()
+                    }.orEmpty()
+                    writer.prediction(
+                        stream,
+                        localized.getString(R.string.t_prediction_name),
+                        listOf(
+                            localized.getString(R.string.pt_prepared_on, date(r.preparedAt)) to
+                                localized.getString(
+                                    when {
+                                        r.closed -> R.string.pt_closed
+                                        r.completedAt != null -> R.string.pt_reviewed
+                                        else -> R.string.prediction_resume
+                                    }
+                                ),
+                            localized.getString(R.string.pt_prediction) to r.prediction,
+                            localized.getString(R.string.pt_before) to
+                                localized.getString(
+                                    confidenceLabels.getOrElse(r.confidenceBefore) {
+                                        R.string.pt_not_rated
+                                    }
+                                ),
+                            localized.getString(R.string.pt_action) to r.action,
+                            localized.getString(R.string.pt_evidence) to r.evidence,
+                            localized.getString(R.string.pt_reviewed) to date(r.completedAt),
+                            localized.getString(R.string.pt_actual) to r.outcome,
+                            localized.getString(R.string.pt_compare) to
+                                (
+                                    comparisons.getOrNull(r.comparison)?.let {
+                                        localized.getString(it)
+                                    }.orEmpty()
+                                    ),
+                            localized.getString(R.string.pt_after) to
+                                localized.getString(
+                                    confidenceLabels.getOrElse(r.confidenceAfter) {
+                                        R.string.pt_not_rated
+                                    }
+                                ),
+                            localized.getString(R.string.pt_lesson) to r.lesson
+                        )
+                    )
                 }
                 writer.techniques(
                     stream,

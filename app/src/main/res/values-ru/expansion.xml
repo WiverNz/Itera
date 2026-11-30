@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="t_environment_name">Организация среды</string>
+    <string name="t_environment_short">Сделай первый шаг проще</string>
+    <string name="t_environment_why">Небольшое изменение обстановки может убрать препятствие или сделать отвлечение менее удобным. Попробуй одно обратимое изменение и оцени результат. Подготовка не заменяет дело: идеальная обстановка не нужна.</string>
+    <string name="t_environment_task">Выбери действие, которое хочешь упростить или сократить. Найди одно препятствие или провоцирующий фактор, измени что-то в обстановке и запиши, что сделал. Оцени результат при следующей возможности: отсутствие улучшения тоже полезно.</string>
+    <string name="t_prediction_name">Проверка предположений</string>
+    <string name="t_prediction_short">Сравни ожидание с реальным опытом</string>
+    <string name="t_prediction_why">До небольшого безопасного опыта запиши конкретное предположение. Затем сравни его с тем, что произошло. Подтверждение, опровержение, смешанные и неясные результаты одинаково допустимы. Цель — учиться на опыте, а не заставлять себя мыслить позитивно.</string>
+    <string name="t_prediction_task">Выбери обычную задачу, запиши ожидание и придумай небольшой безопасный опыт с наблюдаемым результатом. Сохрани запись до действия. Вернись, когда появятся наблюдения; практикой считается только завершённый разбор.</string>
+    <string name="exercise_environment_design_behavior_label">Что хочешь упростить или сократить?</string>
+    <string name="exercise_environment_design_behavior_placeholder">Начать отчёт или реже проверять сообщения</string>
+    <string name="exercise_environment_design_obstacle_label">Препятствие или провоцирующий фактор</string>
+    <string name="exercise_environment_design_obstacle_placeholder">Документ трудно найти; ярлык отвлекает</string>
+    <string name="exercise_environment_design_change_label">Одно небольшое изменение среды</string>
+    <string name="exercise_environment_design_change_placeholder">Открой файл на первом заголовке, подготовь одежду вечером или убери отвлекающий ярлык</string>
+    <string name="exercise_environment_design_applied_label">Что ты действительно изменил?</string>
+    <string name="exercise_environment_design_applied_placeholder">Сначала внеси изменение. Сохрани доступ к важным и экстренным функциям. Заверши подготовку и попробуй начать дело.</string>
+    <string name="exercise_environment_design_evaluation_label">Помогло ли это? · необязательно</string>
+    <string name="exercise_environment_design_evaluation_placeholder">При следующей возможности: легче, без изменений, сложнее или ещё не пробовал. Что можно скорректировать?</string>
+    <string name="expansion_catchup">Новые техники для знакомства</string>
+    <string name="expansion_catchup_hint">Пройди введение, когда удобно. Твой прогресс сохранён.</string>
+    <string name="breath_title">Пауза для дыхания</string>
+    <string name="breath_sub">Необязательная пауза перед работой</string>
+    <string name="breath_safety">Дыши спокойно, в удобном темпе, без задержек. Пробуй только в безопасной обстановке, в покое. При головокружении, нехватке воздуха или дискомфорте остановись и дыши как обычно. Можно просто сделать паузу с обычным дыханием.</string>
+    <string name="breath_in">Спокойно вдохни</string>
+    <string name="breath_out">Спокойно выдохни</string>
+    <string name="breath_start">Начать паузу</string>
+    <string name="breath_stop">Остановить</string>
+    <string name="breath_done">Дыши как обычно</string>
+    <string name="breath_1">1 минута</string>
+    <string name="breath_2">2 минуты</string>
+    <string name="breath_3">3 минуты</string>
+    <string name="prediction_history">Сохранённые опыты</string>
+    <string name="prediction_new">Новый опыт</string>
+    <string name="prediction_resume">Продолжить опыт</string>
+    <string name="prediction_finish">Сохранить разбор</string>
+    <string name="prediction_credit">Разбор засчитывается как одна практика. Подготовка и повторное открытие не засчитываются.</string>
+    <string name="prediction_return">Срока нет. Вернись, когда появятся наблюдения.</string>
+    <string name="train_introductions">Знакомство и практика</string>
+    <string name="exercise_prediction_testing_outcome_label">Проверка предположений</string>
+    <string name="exercise_prediction_testing_outcome_placeholder">Выбери обычную задачу, запиши ожидание и придумай небольшой безопасный опыт с наблюдаемым результатом. Сохрани запись до действия. Вернись, когда появятся наблюдения; практикой считается только завершённый разбор.</string>
+</resources>

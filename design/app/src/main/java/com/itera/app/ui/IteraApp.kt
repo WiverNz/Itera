@@ -95,6 +95,9 @@ object Routes {
     const val HABIT_STACK = "habit-stack"
     const val COMBINATION = "combination"
     const val PREDICTION = "prediction"
+    const val PREDICTION_HISTORY = "prediction-history"
+    const val ENVIRONMENT = "environment"
+    const val BREATHING = "breathing"
     const val REFLECTION = "reflection"
     const val DAY_COMPLETE = "day-complete"
 
@@ -114,6 +117,8 @@ object Routes {
         ExerciseKind.Pareto -> COMBINATION
         ExerciseKind.Review -> REVIEW
         ExerciseKind.Reflection -> REFLECTION
+        ExerciseKind.Environment -> ENVIRONMENT
+        ExerciseKind.Prediction -> PREDICTION
         ExerciseKind.Generic -> result(t)
     }
 }
@@ -138,6 +143,7 @@ fun NavController.backToToday() {
 @Composable
 fun IteraApp(vm: AppViewModel) {
     val predictionVm: com.itera.app.data.PredictionViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val expansionVm: com.itera.app.ui.expansion.ExpansionPredictionModel = androidx.lifecycle.viewmodel.compose.viewModel()
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
@@ -195,19 +201,21 @@ fun IteraApp(vm: AppViewModel) {
                     onToday = { nav.switchTab(Routes.TODAY) },
                     onReview = { nav.navigate(Routes.REVIEW) },
                     onLibrary = { nav.navigate(Routes.LIBRARY) },
+                    onBreathing = { nav.navigate(Routes.BREATHING) },
+                    onExperiments = { nav.navigate(Routes.PREDICTION_HISTORY) },
                     onTechnique = { t -> nav.navigate(Routes.detail(t)) },
                 )
             }
             composable(Routes.PROGRESS) {
                 ProgressScreen(vm, onHistory = { nav.navigate(Routes.HISTORY) }, onLibrary = { nav.navigate(Routes.LIBRARY) })
             }
-            composable(Routes.YOU) { ProfileScreen(vm) { erased -> predictionVm.erase(); nav.navigate(if (erased) Routes.WELCOME else Routes.TODAY) { popUpTo(nav.graph.id) { inclusive = true } } } }
+            composable(Routes.YOU) { ProfileScreen(vm) { erased -> predictionVm.erase(); expansionVm.erase(); nav.navigate(if (erased) Routes.WELCOME else Routes.TODAY) { popUpTo(nav.graph.id) { inclusive = true } } } }
 
             // secondary
             composable(Routes.LIBRARY) {
                 LibraryScreen(vm, onBack = { nav.popBackStack() }, onTechnique = { t -> nav.navigate(Routes.detail(t)) })
             }
-            composable(Routes.HISTORY) { HistoryScreen(vm, onBack = { nav.popBackStack() }, onPrediction = { nav.navigate(Routes.PREDICTION) }) }
+            composable(Routes.HISTORY) { HistoryScreen(vm, onBack = { nav.popBackStack() }, onPrediction = { nav.navigate(Routes.PREDICTION_HISTORY) }) }
             composable(Routes.DETAIL, listOf(techArg)) { e ->
                 val t = technique(e)
                 TechniqueDetailScreen(
@@ -216,7 +224,8 @@ fun IteraApp(vm: AppViewModel) {
                     onBack = { nav.popBackStack() },
                     onPractice = { nav.navigate(Routes.intro(t)) },
                     onTechnique = { other -> nav.navigate(Routes.detail(other)) },
-                    onPrediction = { nav.navigate(Routes.PREDICTION) },
+                    onPrediction = { nav.navigate(Routes.PREDICTION_HISTORY) },
+                    onBreathing = { nav.navigate(Routes.BREATHING) },
                 )
             }
 
@@ -227,7 +236,7 @@ fun IteraApp(vm: AppViewModel) {
                     vm = vm,
                     technique = t,
                     onClose = { nav.popBackStack() },
-                    onStart = { nav.navigate(Routes.practice(t)) },
+                    onStart = { if (t == Technique.Prediction) expansionVm.open(); nav.navigate(Routes.practice(t)) },
                 )
             }
             composable(Routes.RESULT, listOf(techArg)) { e ->
@@ -284,12 +293,21 @@ fun IteraApp(vm: AppViewModel) {
             }
 
             composable(Routes.PREDICTION) {
-                com.itera.app.ui.screens.PredictionRoute(onClose = { nav.popBackStack() }, vm = predictionVm)
+                androidx.compose.runtime.LaunchedEffect(Unit) { if (expansionVm.state.record.id == 0L) expansionVm.open() }
+                com.itera.app.ui.expansion.ExpansionPredictionRoute(expansionVm, { nav.popBackStack() }, { vm.record(Technique.Prediction) })
             }
+
+            composable(Routes.PREDICTION_HISTORY) {
+                com.itera.app.ui.expansion.ExpansionPredictionHistory(expansionVm, vm.isUnlocked(Technique.Prediction), { nav.popBackStack() }, { nav.navigate(Routes.PREDICTION) })
+            }
+            composable(Routes.ENVIRONMENT) {
+                com.itera.app.ui.expansion.EnvironmentScreen({ nav.popBackStack() }, { nav.navigate(Routes.result(Technique.Environment)) })
+            }
+            composable(Routes.BREATHING) { com.itera.app.ui.theme.IteraTheme(dark = true) { com.itera.app.ui.expansion.BreathingPauseRoute { nav.popBackStack() } } }
 
             // evening
             composable(Routes.REFLECTION) {
-                ReflectionScreen(vm, onClose = { nav.popBackStack() }, onPrediction = { nav.navigate(Routes.PREDICTION) }, onDone = {
+                ReflectionScreen(vm, onClose = { nav.popBackStack() }, onPrediction = { nav.navigate(Routes.detail(Technique.Prediction)) }, onDone = {
                     nav.navigate(Routes.DAY_COMPLETE) { popUpTo(Routes.TODAY) }
                 })
             }

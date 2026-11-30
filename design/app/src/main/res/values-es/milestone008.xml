@@ -11,8 +11,8 @@
     <string name="settings_archive">Archivar tema</string>
     <string name="settings_reset">Reiniciar programa</string>
     <string name="settings_erase">Borrar todo</string>
-    <string name="settings_reset_body">Borra el historial de práctica, notas, reflexiones y repasos y vuelve al Día 1. Conserva los ajustes, temas de aprendizaje y cadenas de hábitos. No se puede deshacer.</string>
-    <string name="settings_erase_body">Borra todo el historial local, notas, reflexiones, repasos, temas de aprendizaje, cadenas de hábitos y ajustes. Vuelve a la bienvenida. No se puede deshacer.</string>
+    <string name="settings_reset_body">Borra el historial de práctica, notas, reflexiones, experimentos de comprobación y repasos y vuelve al Día 1. Conserva los ajustes, temas de aprendizaje y cadenas de hábitos. No se puede deshacer.</string>
+    <string name="settings_erase_body">Borra todo el historial local, notas, reflexiones, experimentos de comprobación, repasos, temas de aprendizaje, cadenas de hábitos y ajustes. Vuelve a la bienvenida. No se puede deshacer.</string>
     <string name="settings_reset_done">Programa reiniciado. Listo para el Día 1.</string>
     <string name="settings_erased">Todos los datos locales se han borrado.</string>
     <string name="settings_working">Actualizando tus datos…</string>

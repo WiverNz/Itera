@@ -1,6 +1,6 @@
 # ADR-0023: Bounded post-MVP extensions before new techniques or skills
 
-Status: **accepted in stages (2026-11-26)**. Environment Design curriculum extensions and a Prediction Testing interactive prototype are authorized. Production Prediction Testing still requires prototype approval. Breathing pause remains future-only; BLUF remains deferred.
+Status: **superseded by [ADR-0024](0024-discoverable-practice-expansion.md) (2026-11-30)** for technique count, production authorization and breathing scope. The owner now authorizes standalone production techniques and optional breathing support. The historical decision below and milestone 014 remain unchanged as records; outstanding manual visual/accessibility approval is not implied. BLUF remains deferred.
 
 ## Approved implementation boundary
 

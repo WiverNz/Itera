@@ -447,3 +447,7 @@ Decisions the voice documents left to implementation; none changes a product rul
 The user approved Environment Design inside the existing curriculum and a Prediction Testing interactive prototype only. See [ADR-0023](architecture/adr/0023-prediction-testing-proposal.md) and [014](issues/014-environment-design-and-prediction-prototype.md). Production remains five skills/fourteen techniques with schema 1; content version 2 changes prose and optional reflection guidance. Existing result payloads, IDs, training days and progress rules remain unchanged.
 
 Prediction Testing uses prototype-only local atomic storage excluded from backup; it is not a production persistence precedent. It gives no training credit. Breathing pause is future-only; BLUF/Communication remain deferred. The user instructed no display capture, so Android semantic/interaction checks may proceed, while visual sign-off remains an explicit prototype approval gate.
+
+## Milestone 015 expansion decision
+
+The owner's 2026-11-30 production request supersedes the fourteen-technique limit and the prototype-only authorization in ADR-0023. ADR-0024 authorizes sixteen techniques in the existing five skills, durable Prediction Testing and an optional Breathing Pause. Milestone 014 remains a historical record. The four-state production/prototype flow replaces the seven-screen experiment prototype. Manual visual and spoken accessibility acceptance is still outstanding; implementation authorization does not close that gate.

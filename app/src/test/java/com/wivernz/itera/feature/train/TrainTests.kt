@@ -221,9 +221,9 @@ class LibraryViewModelTest : TrainTestBase() {
         val vm = library()
         val stop = vm.state.subscribe()
         try {
-            val all = vm.state.await { it.rows.size == 14 && it.unlockedCount == 2 }
-            assertEquals(12, all.rows.count { !it.unlocked })
-            for ((skill, count) in Skill.entries.zip(listOf(4, 3, 2, 3, 2))) {
+            val all = vm.state.await { it.rows.size == 16 && it.unlockedCount == 2 }
+            assertEquals(14, all.rows.count { !it.unlocked })
+            for ((skill, count) in Skill.entries.zip(listOf(4, 3, 2, 4, 3))) {
                 vm.onEvent(LibraryUiEvent.Filter(skill))
                 val s = vm.state.await { it.filter == skill }
                 assertEquals(count, s.rows.size)
@@ -239,15 +239,15 @@ class LibraryViewModelTest : TrainTestBase() {
         val vm = library()
         val stop = vm.state.subscribe()
         try {
-            val s = vm.state.await { it.rows.size == 14 && it.unlockedCount == 10 }
+            val s = vm.state.await { it.rows.size == 16 && it.unlockedCount == 10 }
             assertEquals(
-                listOf("daily_reflection", "two_minute_rule", "pomodoro", "eisenhower_matrix", "five_second_rule", "habit_stacking", "feynman_technique", "two_list_strategy", "deep_work", "pareto_principle", "spaced_repetition", "information_diet", "premortem", "one_percent_improvement"),
+                listOf("daily_reflection", "two_minute_rule", "pomodoro", "eisenhower_matrix", "five_second_rule", "habit_stacking", "feynman_technique", "two_list_strategy", "deep_work", "pareto_principle", "spaced_repetition", "information_diet", "premortem", "one_percent_improvement", "environment_design", "prediction_testing"),
                 s.rows.map {
                     it.technique.id.value
                 }
             )
             h.unlock(20)
-            assertEquals(14, vm.state.await { it.unlockedCount == 14 }.rows.size)
+            assertEquals(16, vm.state.await { it.unlockedCount == 16 }.rows.size)
         } finally {
             stop()
         }

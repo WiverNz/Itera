@@ -459,3 +459,7 @@ Enforced by the engine and covered by unit tests (`docs/testing/01-test-matrix.m
 7. A technique is practisable only when `unlocked`; the engine never emits a locked technique into a plan.
 8. `stageIndex` never decreases below 0 and never exceeds 4.
 9. `ActivityResult`'s concrete type always matches the activity's `exerciseType`.
+
+## Milestone 015: PredictionExperiment
+
+A durable prospective record separate from `TrainingDay`: stable ID; prediction/situation; optional before confidence; bounded action; observable evidence criterion; frozen preparation timestamp; actual outcome; neutral comparison (confirmed/contradicted/mixed/inconclusive); optional after confidence and lesson; completion/closure state; optional credited activity ID. `edited` preserves the original preparation after the experiment begins and all fields after completion or closure. `PredictionExperiments` performs transitions and exactly-once completion in a database transaction. See schema 2 and ADR-0024. Breathing Pause is transient monotonic state and is not a persisted domain record.

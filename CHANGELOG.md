@@ -2,6 +2,14 @@
 
 Versions follow `docs/delivery/03-release-checklist.md` section 2. Releases 1.0.0-1.0.17 were internal draft builds made while milestones 001-013 were implemented; their GitHub drafts carry generated notes.
 
+## Unreleased — milestone 015 (manual review required)
+
+- Added standalone Environment Design (Habits, Day 15) and Prediction Testing (Reflection, Day 16), with all sixteen techniques discoverable in four languages.
+- Added durable prediction preparation, neutral outcome review, saved experiments, journal export and exactly-once practice credit.
+- Added optional 1–3 minute Breathing Pause, without breath holds, practice rewards or stored sessions.
+- Room schema 2 is additive; content version 3 preserves existing days, history and progress and offers catch-up access.
+- Public release remains blocked on manual visual, language and spoken accessibility review. No release/tag is authorized by this entry.
+
 ## 1.0.18 - first public release (planned; tag with `scripts/release.ps1 patch`)
 
 Milestone 011, release readiness. Includes every MVP milestone: 001-010, 012 and 013.

@@ -84,6 +84,8 @@ fun TrainScreen(
     onReview: () -> Unit,
     onLibrary: () -> Unit,
     onTechnique: (Technique) -> Unit,
+    onBreathing: () -> Unit = {},
+    onExperiments: () -> Unit = {},
 ) {
     val c = Itera.colors
     val week = (vm.programDay - 1) / Program.WEEK_LENGTH + 1
@@ -91,7 +93,7 @@ fun TrainScreen(
         when (week) {
             1 -> R.string.week_foundations
             2 -> R.string.week_depth
-            else -> R.string.week_combine
+            else -> if (vm.programDay <= Program.authoredLength) R.string.train_introductions else R.string.week_combine
         },
     )
     val firstDay = (week - 1) * Program.WEEK_LENGTH + 1
@@ -100,9 +102,12 @@ fun TrainScreen(
     ScreenColumn(gap = 18.dp) {
         Text(stringResource(R.string.train_title), style = Itera.type.display, color = c.ink)
         Text(stringResource(R.string.train_sub), style = Itera.type.body, color = c.ink2)
+        listOf(Technique.Environment, Technique.Prediction).filter { vm.isUnlocked(it) && vm.practiceCount(it) == 0 }.forEach { t ->
+            IteraButton(stringResource(t.title), { onTechnique(t) })
+        }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SectionTitle(stringResource(R.string.train_week, week, weekName), if (vm.programDay <= 14) stringResource(R.string.train_day_of, vm.programDay, Program.COMBINATION_DAY) else stringResource(R.string.day_n, vm.programDay))
-            if (vm.programDay <= 14) ProgressBar(vm.programDay.toFloat() / Program.COMBINATION_DAY, c.ink)
+            SectionTitle(stringResource(R.string.train_week, week, weekName), if (vm.programDay <= Program.authoredLength) stringResource(R.string.train_day_of, vm.programDay, Program.authoredLength) else stringResource(R.string.day_n, vm.programDay))
+            if (vm.programDay <= Program.authoredLength) ProgressBar(vm.programDay.toFloat() / Program.authoredLength, c.ink)
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             for (day in firstDay until firstDay + Program.WEEK_LENGTH) {
@@ -128,7 +133,7 @@ fun TrainScreen(
                         Column(Modifier.weight(1f)) {
                             if (stacked) Text(label, style = dayStyle, color = c.accent)
                             Text(title, style = Itera.type.label, color = c.ink)
-                            Text(stringResource(R.string.nav_today) + " · " + stringResource((t?.skill ?: Skill.Planning).title), style = Itera.type.caption, color = c.ink2)
+                            Text(stringResource(R.string.nav_today) + " Р’В· " + stringResource((t?.skill ?: Skill.Planning).title), style = Itera.type.caption, color = c.ink2)
                         }
                         Icon(IteraIcons.Chevron, null, tint = c.ink2, modifier = Modifier.size(18.dp))
                       }
@@ -170,6 +175,8 @@ fun TrainScreen(
                 Icon(IteraIcons.Chevron, null, tint = c.ink2, modifier = Modifier.size(18.dp))
             }
         }
+        LinkRow(IteraIcons.Prediction, stringResource(R.string.prediction_history), stringResource(R.string.prediction_return), onExperiments)
+        LinkRow(IteraIcons.DeepWork, stringResource(R.string.breath_title), stringResource(R.string.breath_sub), onBreathing)
         LinkRow(IteraIcons.Eisenhower, stringResource(R.string.train_library), stringResource(R.string.train_library_sub, Technique.entries.size, unlocked), onLibrary)
     }
 }
@@ -205,7 +212,7 @@ fun LibraryScreen(vm: AppViewModel, onBack: () -> Unit, onTechnique: (Technique)
     LazyColumn(Modifier.fillMaxSize().background(c.bg).windowInsetsPadding(WindowInsets.safeDrawing), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp)) {
         item { TopBar("", onBack, IteraIcons.Back); Spacer(Modifier.height(18.dp)) }
         item { Text(stringResource(R.string.library_title), style = Itera.type.display, color = c.ink); Spacer(Modifier.height(18.dp)) }
-        item { Text(stringResource(R.string.library_sub), style = Itera.type.body, color = c.ink2); Spacer(Modifier.height(18.dp)) }
+        item { Text(stringResource(R.string.library_sub, Technique.entries.size), style = Itera.type.body, color = c.ink2); Spacer(Modifier.height(18.dp)) }
         stickyHeader { Row(Modifier.fillMaxWidth().background(c.bg).horizontalScroll(rememberScrollState()).padding(bottom = 18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ChoiceChip(stringResource(R.string.filter_all), filter == null, onClick = { filter = null }, singleSelect = true)
             Skill.entries.forEach { s -> ChoiceChip(stringResource(s.title), filter == s, onClick = { filter = s }, singleSelect = true) }
@@ -265,6 +272,7 @@ fun TechniqueDetailScreen(
     onPractice: () -> Unit,
     onTechnique: (Technique) -> Unit,
     onPrediction: () -> Unit = {},
+    onBreathing: () -> Unit = {},
 ) {
     val c = Itera.colors
     val sc = technique.skill.colors(c.isDark)
@@ -309,7 +317,8 @@ fun TechniqueDetailScreen(
             icon = if (locked) IteraIcons.Lock else IteraIcons.Play,
             enabled = !locked,
         )
-        if (technique == Technique.DailyReflection) {
+        if (technique == Technique.Pomodoro || technique == Technique.DeepWork) IteraButton(stringResource(R.string.breath_title), onBreathing, kind = ButtonKind.Ghost)
+        if (technique == Technique.DailyReflection || technique == Technique.Prediction) {
             IteraButton(stringResource(R.string.pt_entry), onPrediction, kind = ButtonKind.Secondary)
         }
         if (!locked) Column {

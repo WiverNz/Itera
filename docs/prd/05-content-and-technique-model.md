@@ -11,7 +11,7 @@ The machine-readable format is `docs/data/04-technique-catalog-format.md`. This 
 | short description | library row, hero subtitle |
 | full explanation | "Why it helps" |
 | skill | exactly one (section 2) |
-| intro day | its position in the 14-day curriculum |
+| intro day | its authored position in the curriculum (currently through Day 16) |
 | exercise type | which UI body runs it |
 | estimated duration | "About 5 min" |
 | review eligibility | whether completing it schedules a spaced review |
@@ -28,8 +28,8 @@ Each technique feeds exactly one skill (R-03). This keeps progress explainable -
 | **Focus** | 4 | 5-second rule, Pomodoro, Deep Work, Information diet |
 | **Planning** | 3 | Eisenhower matrix, 80/20 principle, Two-list strategy |
 | **Learning** | 2 | Feynman technique, Spaced repetition |
-| **Habits** | 3 | 2-minute rule, Habit stacking, 1% improvement |
-| **Reflection** | 2 | Daily reflection, Premortem |
+| **Habits** | 4 | 2-minute rule, Habit stacking, 1% improvement, Environment Design |
+| **Reflection** | 3 | Daily reflection, Premortem, Prediction Testing |
 
 Two placements differ from the bootstrap draft and are deliberate:
 
@@ -73,4 +73,4 @@ Each technique needs eight strings: name, short, explanation, intro, instruction
 4. Bump `contentVersion` in both files.
 5. Run `CatalogValidationTest` and `CatalogCompatibilityTest`.
 
-No schema migration, no code change, unless it needs a new exercise type.
+No schema migration is required for a template-only addition. Prediction Testing (ADR-0024) uses a dedicated body selected by its stable ID and a durable Room record; its completed practice uses the existing TEMPLATE payload family. Environment Design uses required behavior/obstacle/change/applied blocks plus optional evaluation. Breathing Pause is a separate support tool, not technique 17.

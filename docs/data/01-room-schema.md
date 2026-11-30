@@ -289,3 +289,7 @@ Room.databaseBuilder(context, IteraDatabase::class.java, "itera.db")
 ## 8. Backup
 
 `android:allowBackup="true"` stays, but `data_extraction_rules.xml` **excludes** `itera.db` and the DataStore file from cloud backup and includes them in device-to-device transfer. Reason: restoring a half-stale program onto a device that has since trained would corrupt `programDay`. Device transfer is a full-state move and is safe.
+
+## Schema 2 addition (milestone 015)
+
+`prediction_experiment` stores `id` (auto-generated Long), `prediction`, `confidenceBefore` (-1 means omitted; otherwise 0–4), `action`, `evidence`, `outcome`, `comparison` (-1 before review; 0 confirmed, 1 contradicted, 2 mixed, 3 inconclusive), `confidenceAfter`, `lesson`, nullable millisecond `preparedAt`/`completedAt`, `closed`, and nullable `activityId`. Text is local user-authored content, never telemetry. There is intentionally no cascading foreign key to a daily plan: experiments outlive daily expiry. The completion transaction records its practice activity ID. Program reset explicitly removes the table. See ADR-0024 and migration/versioning documentation.

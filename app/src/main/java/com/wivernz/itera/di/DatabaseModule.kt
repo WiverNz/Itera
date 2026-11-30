@@ -50,5 +50,12 @@ object DatabaseModule {
 
     @Provides fun eventLogDao(db: IteraDatabase) = db.eventLogDao()
 
+    @Provides fun predictionDao(db: IteraDatabase) = db.predictionDao()
+
+    @Provides @Singleton
+    fun predictions(
+        repository: com.wivernz.itera.data.repository.RoomPredictionRepository
+    ): com.wivernz.itera.domain.repository.PredictionRepository = repository
+
     @Provides fun resetDao(db: IteraDatabase) = db.resetDao()
 }

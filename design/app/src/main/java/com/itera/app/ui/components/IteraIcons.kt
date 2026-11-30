@@ -37,6 +37,8 @@ object IteraIcons {
     val HabitStack: ImageVector by lazy { icon("HabitStack", "M5.5,15 h13 a1.5,1.5 0 0,1 1.5,1.5 v2 a1.5,1.5 0 0,1 -1.5,1.5 h-13 a1.5,1.5 0 0,1 -1.5,-1.5 v-2 a1.5,1.5 0 0,1 1.5,-1.5 z", "M8,9 h8 a1.5,1.5 0 0,1 1.5,1.5 v2 a1.5,1.5 0 0,1 -1.5,1.5 h-8 a1.5,1.5 0 0,1 -1.5,-1.5 v-2 a1.5,1.5 0 0,1 1.5,-1.5 z", "M10.5,3.5 h3 a1.5,1.5 0 0,1 1.5,1.5 v1.5 a1.5,1.5 0 0,1 -1.5,1.5 h-3 a1.5,1.5 0 0,1 -1.5,-1.5 v-1.5 a1.5,1.5 0 0,1 1.5,-1.5 z") }
     val Pareto: ImageVector by lazy { icon("Pareto", "M3.5,12 a8.5,8.5 0 1,0 17,0 a8.5,8.5 0 1,0 -17,0", "M12 3.5V12h8.5") }
     val TwoList: ImageVector by lazy { icon("TwoList", "M4 6h6", "M4 10h6", "M4 14h6", "M14 6h6", "M14 10h6", "M14 14h6", "M13 19l8-16") }
+    val Environment: ImageVector by lazy { icon("Environment", "M4 4h16v16H4z", "M4 10h16", "M10 10v10", "M14 6h3") }
+    val Prediction: ImageVector by lazy { icon("Prediction", "M4 5h9v14H4z", "M7 9h3", "M7 13h3", "M15 12l2 2 4-5") }
     val Reflection: ImageVector by lazy { icon("Reflection", "M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z") }
     val Spaced: ImageVector by lazy { icon("Spaced", "M4.5 12a7.5 7.5 0 0 1 13-5.1", "M18 3v4h-4", "M19.5 12a7.5 7.5 0 0 1-13 5.1", "M6 21v-4h4") }
     val Today: ImageVector by lazy { icon("Today", "M8,12 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0", "M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4") }

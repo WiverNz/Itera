@@ -143,6 +143,53 @@ class MarkdownJournalWriterTest {
 
 @RunWith(RobolectricTestRunner::class)
 class ExportJournalUseCaseTest {
+    @Test fun predictionExportKeepsPairedEvidenceOnceInEveryLanguage() = runBlocking {
+        val h =
+            EngineHarness(
+                initialPreferences = com.wivernz.itera.domain.model.UserPreferences(
+                    onboardingCompleted = true,
+                    currentProgramDay = 16
+                )
+            )
+        try {
+            h.ensureToday()
+            val repository = com.wivernz.itera.data.repository.RoomPredictionRepository(
+                h.db.predictionDao()
+            )
+            val service = com.wivernz.itera.domain.training.PredictionExperiments(
+                repository,
+                h.plans,
+                h.states,
+                h.ensureToday,
+                h.complete,
+                h.tx,
+                h.clock
+            )
+            val ready = service.save(
+                service.open().copy(
+                    prediction = "Synthetic prospective assumption",
+                    action = "Small action",
+                    evidence = "Observable result"
+                ),
+                true
+            )
+            h.nextMorning()
+            service.finish(ready.copy(outcome = "Synthetic actual outcome", comparison = 0))
+            for (language in listOf("en", "ru", "de", "es")) {
+                val exporter = exporter(h)
+                val file = exporter.export(ExportRange.ALL, Locale.forLanguageTag(language))
+                val text = file.readText()
+                assertEquals(1, Regex("Synthetic prospective assumption").findAll(text).count())
+                assertEquals(1, Regex("Synthetic actual outcome").findAll(text).count())
+                assertTrue(text.contains(h.today.toString().replace("-", "\\-")))
+                assertTrue(text.contains(h.today.minusDays(1).toString().replace("-", "\\-")))
+                exporter.cleanup(file)
+            }
+        } finally {
+            h.close()
+        }
+    }
+
     @Test fun allRangeBoundariesIncludeToday() {
         val today = LocalDate.of(2026, 9, 26)
         assertEquals(
@@ -190,8 +237,12 @@ class ExportJournalUseCaseTest {
         }
     }
 }
-fun exporter(h: EngineHarness) =
-    ExportJournalUseCase(ApplicationProvider.getApplicationContext(), h.prefs, h.progress, h.db.trainingDayDao(), h.catalog, h.observeTechniques, h.analytics, h.clock, Dispatchers.IO)
+fun exporter(h: EngineHarness) = ExportJournalUseCase(
+    ApplicationProvider.getApplicationContext(), h.prefs, h.progress, h.db.trainingDayDao(), h.catalog, h.observeTechniques, h.analytics, h.clock, Dispatchers.IO,
+    com.wivernz.itera.data.repository.RoomPredictionRepository(
+        h.db.predictionDao()
+    )
+)
 
 @RunWith(RobolectricTestRunner::class)
 class ExportPerformanceTest {

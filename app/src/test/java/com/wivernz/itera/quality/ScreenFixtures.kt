@@ -31,7 +31,7 @@ import java.time.YearMonth
 
 /** Synthetic, resource-backed content; no personal data or screenshot-only production paths. */
 internal val auditScreens =
-    listOf("Welcome", "Goals", "Rhythm", "FirstWeek", "Today", "Intro", "Result", "FocusSetup", "FocusTimer", "Reflection", "DayComplete", "EisenhowerEntry", "EisenhowerBoard", "Feynman", "FeynmanFeedback", "Review", "ReviewRevealed", "Premortem", "HabitStack", "Combination", "Train", "Library", "Technique", "Progress", "History", "You", "Topics", "VoicePermission", "VoiceDenied", "VoiceListening", "VoiceUnavailable")
+    listOf("PredictionPrepare", "PredictionReady", "PredictionCompare", "PredictionReviewed", "BreathingPause", "BreathingRunning", "EnvironmentDesign", "Welcome", "Goals", "Rhythm", "FirstWeek", "Today", "Intro", "Result", "FocusSetup", "FocusTimer", "Reflection", "DayComplete", "EisenhowerEntry", "EisenhowerBoard", "Feynman", "FeynmanFeedback", "Review", "ReviewRevealed", "Premortem", "HabitStack", "Combination", "Train", "Library", "Technique", "Progress", "History", "You", "Topics", "VoicePermission", "VoiceDenied", "VoiceListening", "VoiceUnavailable")
 
 @Composable
 internal fun AuditScreen(name: String) {
@@ -57,6 +57,105 @@ internal fun AuditScreen(name: String) {
     val feynman = FeynmanActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
     val today = LocalDate.of(2026, 9, 27)
     when (name) {
+        "PredictionPrepare", "PredictionReady", "PredictionCompare", "PredictionReviewed" -> {
+            val record = PredictionExperiment(
+                prediction = if (name ==
+                    "PredictionPrepare"
+                ) {
+                    ""
+                } else {
+                    "A rough outline may be difficult to start."
+                },
+                action = "Try one heading for two minutes.",
+                evidence = "Observe whether I write a heading.",
+                preparedAt = if (name == "PredictionPrepare") null else 1795953600000L,
+                outcome = if (name in
+                    listOf("PredictionCompare", "PredictionReviewed")
+                ) {
+                    "I wrote a heading, but needed more time for the outline."
+                } else {
+                    ""
+                },
+                comparison = if (name == "PredictionReviewed") 2 else -1,
+                completedAt = if (name == "PredictionReviewed") 1796040000000L else null
+            )
+            com.wivernz.itera.feature.prediction.PredictionScreen(
+                com.wivernz.itera.feature.prediction.PredictionUiState(
+                    record,
+                    loading = false,
+                    reviewing =
+                    name == "PredictionCompare"
+                ),
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {}
+            )
+        }
+        "BreathingPause", "BreathingRunning" -> NightSurface {
+            BreathingPauseScreen(
+                com.wivernz.itera.domain.focus.BreathingPause(
+                    startedAt = if (name ==
+                        "BreathingRunning"
+                    ) {
+                        0L
+                    } else {
+                        null
+                    }
+                ),
+                2000L,
+                false,
+                {},
+                {},
+                {},
+                {}
+            )
+        }
+        "EnvironmentDesign" -> {
+            val labels =
+                listOf(
+                    R.string.exercise_environment_design_behavior_label,
+                    R.string.exercise_environment_design_obstacle_label,
+                    R.string.exercise_environment_design_change_label,
+                    R.string.exercise_environment_design_applied_label,
+                    R.string.exercise_environment_design_evaluation_label
+                )
+            val hints =
+                listOf(
+                    R.string.exercise_environment_design_behavior_placeholder,
+                    R.string.exercise_environment_design_obstacle_placeholder,
+                    R.string.exercise_environment_design_change_placeholder,
+                    R.string.exercise_environment_design_applied_placeholder,
+                    R.string.exercise_environment_design_evaluation_placeholder
+                )
+            val keys = listOf("behavior", "obstacle", "change", "applied", "evaluation")
+            ExerciseRunScreen(
+                ExerciseRunnerUiState(
+                    loading = false,
+                    techniqueId = "environment_design",
+                    name = stringResource(R.string.t_environment_name),
+                    skill = Skill.HABITS,
+                    body = ExerciseBody.Template,
+                    blocks = keys.mapIndexed { i, key ->
+                        ExerciseBlock.TextInput(
+                            key,
+                            stringResource(labels[i]),
+                            stringResource(hints[i]),
+                            2,
+                            6
+                        )
+                    },
+                    gate = com.wivernz.itera.feature.exercise.template.CompletionGate.FillBlocks
+                ),
+                AuditTemplateActions,
+                {
+                },
+                {}
+            )
+        }
         "Welcome" -> WelcomeScreen(true, false, {}, {})
         "Goals" -> GoalsScreen(listOf(Skill.FOCUS, Skill.LEARNING), {}, {}, {})
         "Rhythm" -> RhythmScreen(
@@ -203,6 +302,7 @@ internal fun AuditScreen(name: String) {
         )
         "Train" -> TrainScreen(
             TrainUiState(
+                catalogCount = 16,
                 loading = false,
                 nodes = listOf(
                     TrainNode(
@@ -218,6 +318,7 @@ internal fun AuditScreen(name: String) {
         )
         "Library" -> LibraryScreen(
             LibraryUiState(
+                catalogCount = 16,
                 rows = listOf(LibraryRow(technique, false, MasteryLevel.NONE))
             ),
             {
@@ -233,7 +334,7 @@ internal fun AuditScreen(name: String) {
             },
             {}
         )
-        "Progress" -> ProgressScreen(emptyProgress(), {}, {}, {})
+        "Progress" -> ProgressScreen(emptyProgress().copy(catalogCount = 16), {}, {}, {})
         "History" -> HistoryScreen(
             HistoryUiState(
                 YearMonth.from(today),
@@ -265,4 +366,16 @@ internal fun AuditScreen(name: String) {
             ScreenColumn { VoiceStatusPanel(voice, state, true, {}) }
         }
     }
+}
+
+private object AuditTemplateActions : com.wivernz.itera.feature.exercise.template.TemplateActions {
+    override fun onText(key: String, text: String) = Unit
+    override fun onPendingItem(key: String, text: String) = Unit
+    override fun onAddItem(block: ExerciseBlock.Checklist) = Unit
+    override fun onToggleItem(key: String, itemId: String) = Unit
+    override fun onChoiceOption(key: String, index: Int, text: String) = Unit
+    override fun onChoose(key: String, index: Int) = Unit
+    override fun onListItem(key: String, primary: Boolean, index: Int, text: String) = Unit
+    override fun onToggleChip(key: String, option: String, max: Int) = Unit
+    override fun onChipCustom(key: String, text: String) = Unit
 }

@@ -33,9 +33,10 @@ import com.wivernz.itera.data.database.entity.TrainingDayEntity
         LearningTopicEntity::class,
         TechniqueStateEntity::class,
         HabitStackEntity::class,
-        EventLogEntity::class
+        EventLogEntity::class,
+        com.wivernz.itera.data.database.entity.PredictionEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class IteraDatabase : RoomDatabase() {
@@ -49,5 +50,6 @@ abstract class IteraDatabase : RoomDatabase() {
     abstract fun techniqueStateDao(): TechniqueStateDao
     abstract fun habitStackDao(): HabitStackDao
     abstract fun eventLogDao(): EventLogDao
+    abstract fun predictionDao(): com.wivernz.itera.data.database.dao.PredictionDao
     abstract fun resetDao(): ResetDao
 }

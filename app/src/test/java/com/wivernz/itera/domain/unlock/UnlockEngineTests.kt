@@ -87,6 +87,6 @@ class ContentReconcilerTest {
         assertNotNull(rows["information_diet"])
         assertNull(rows.getValue("information_diet").unlockedAt)
         assertTrue(rows.getValue("premortem").unlocked)
-        assertEquals(14, rows.size)
+        assertEquals(16, rows.size)
     }
 }

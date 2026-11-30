@@ -35,7 +35,9 @@ class UnlockRulesTest {
             val expected = (
                 order.take(
                     day.coerceAtMost(13)
-                ) + "daily_reflection"
+                ) + "daily_reflection" +
+                    (if (day >= 15) listOf("environment_design") else emptyList()) +
+                    (if (day >= 16) listOf("prediction_testing") else emptyList())
                 ).map(::TechniqueId).toSet()
             assertEquals("day $day", expected, UnlockRules.unlockedSet(catalog, day))
             assertTrue(TechniqueId("daily_reflection") in UnlockRules.unlockedSet(catalog, day))

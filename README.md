@@ -7,7 +7,7 @@
 
 A native Android app that teaches productivity techniques through daily practice, not through another list of things to do.
 
-> **Status: release candidate (1.0.18).**
+> **Status: milestone 015 implementation; public release gated on manual visual and accessibility review.**
 > Every MVP milestone is implemented and release readiness (011) is complete for the GitHub sideload release; Google Play is not yet approved. The first public release is tagged by the owner; see the [changelog](CHANGELOG.md) for downloads and known limitations, and the issue index for [milestone status](docs/issues/README.md#current-status-2026-10-21).
 
 ## What it is
@@ -27,21 +27,23 @@ Each day has three touchpoints:
 - **During the day (optional):** a focus block with a Pomodoro or Deep Work timer.
 - **Evening:** a two-minute reflection on what went well, what didn't, and what changes tomorrow.
 
-Daily reflection is available from Day 1. The other thirteen techniques unlock one per program day, on Days 1-13. Day 14 is the first combination day, where several techniques are chained together. From Day 15, every third day is a generated combination and the others are practice days. Spaced reviews bring earlier material back.
+Daily reflection is available from Day 1. The original thirteen introductions remain on Days 1–13. Day 14 remains the first combination. Environment Design follows on Day 15 and Prediction Testing on Day 16. Generated practice starts on Day 17, with combinations on Days 17, 20, 23 and so on. Spaced reviews bring earlier material back.
 
 Program days advance when you train, not by the calendar. Missing a day never resets anything and never shows a warning.
 
-## The fourteen techniques
+## The sixteen techniques
 
 | Skill | Techniques |
 | --- | --- |
 | Focus | 5-second rule, Pomodoro, Deep Work, Information diet |
 | Planning | Eisenhower matrix, 80/20 principle, Two-list strategy |
 | Learning | Feynman technique, Spaced repetition |
-| Habits | 2-minute rule, Habit stacking, 1% improvement |
-| Reflection | Daily reflection, Premortem |
+| Habits | 2-minute rule, Habit stacking, 1% improvement, Environment Design |
+| Reflection | Daily reflection, Premortem, Prediction Testing |
 
-All fourteen are visible in the library from the start. Locked ones can be opened and read before they unlock. The unlock order is in [`docs/engine/04-unlock-rules.md`](docs/engine/04-unlock-rules.md).
+All sixteen are visible in the library from the start. Locked ones can be opened and read before they unlock. The unlock order is in [`docs/engine/04-unlock-rules.md`](docs/engine/04-unlock-rules.md).
+
+Returning users keep their existing plans, program day and history. Train offers catch-up entry points for the new techniques once unlocked. Prediction experiments can be resumed across days from Train → Saved experiments; only an evidence review counts as practice. Train → Breathing pause opens an optional 1–3 minute guide with no practice credit. See [milestone 015](docs/issues/015-discoverable-techniques.md) for validation and review gates.
 
 ## Key features
 

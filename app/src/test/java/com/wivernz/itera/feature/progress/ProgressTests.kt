@@ -43,7 +43,7 @@ open class ProgressTestBase {
 @RunWith(RobolectricTestRunner::class)
 class ProgressViewModelTest : ProgressTestBase() {
     @Test fun firstDayGapsAndWindowCapReadRealFacts() = runBlocking {
-        val vm = main.track(ProgressViewModel(h.observeProgress, h.prefs, h.analytics))
+        val vm = main.track(ProgressViewModel(h.observeProgress, h.prefs, h.analytics, h.catalog))
         val stop = vm.state.subscribe()
         try {
             val first = vm.state.await { !it.loading }.summary!!

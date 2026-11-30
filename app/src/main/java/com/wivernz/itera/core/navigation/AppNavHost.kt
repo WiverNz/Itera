@@ -158,6 +158,9 @@ fun AppNavHost(
             composable<Train> { destination(Train, actions) }
             composable<Progress> { destination(Progress, actions) }
             composable<You> { destination(You, actions) }
+            composable<Prediction> { destination(it.toRoute<Prediction>(), actions) }
+            composable<PredictionHistory> { destination(PredictionHistory, actions) }
+            composable<BreathingPause> { NightSurface { destination(BreathingPause, actions) } }
             composable<Library> { destination(Library, actions) }
             composable<History> { destination(History, actions) }
             composable<HistoryDate> { destination(it.toRoute<HistoryDate>(), actions) }

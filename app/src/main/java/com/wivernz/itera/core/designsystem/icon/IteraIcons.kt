@@ -98,6 +98,12 @@ object IteraIcons {
             "M13 19l8-16"
         )
     }
+    val Environment: ImageVector by lazy {
+        icon("Environment", "M4 4h16v16H4z", "M4 10h16", "M10 10v10", "M14 6h3")
+    }
+    val Prediction: ImageVector by lazy {
+        icon("Prediction", "M4 5h9v14H4z", "M7 9h3", "M7 13h3", "M15 12l2 2 4-5")
+    }
     val Reflection: ImageVector by lazy {
         icon("Reflection", "M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z")
     }

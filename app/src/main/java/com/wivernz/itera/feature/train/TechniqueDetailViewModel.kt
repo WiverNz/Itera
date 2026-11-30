@@ -59,12 +59,16 @@ data class TechniqueDetailUiState(
     val practiceFailed: Boolean = false
 )
 sealed interface TechniqueDetailUiEvent {
+    data object Breathing : TechniqueDetailUiEvent
+    data object Experiments : TechniqueDetailUiEvent
     data object Practice : TechniqueDetailUiEvent
     data class Related(val id: TechniqueId) : TechniqueDetailUiEvent
     data object Retry : TechniqueDetailUiEvent
     data object Returned : TechniqueDetailUiEvent
 }
 sealed interface TechniqueDetailEffect {
+    data object Breathing : TechniqueDetailEffect
+    data object Experiments : TechniqueDetailEffect
     data class Practice(val activityId: Long, val technique: String, val body: ExerciseBody) :
         TechniqueDetailEffect
     data class Related(val id: TechniqueId) : TechniqueDetailEffect
@@ -128,6 +132,12 @@ class TechniqueDetailViewModel @Inject constructor(
     }
     fun onEvent(event: TechniqueDetailUiEvent) {
         when (event) {
+            TechniqueDetailUiEvent.Breathing -> viewModelScope.launch {
+                channel.send(TechniqueDetailEffect.Breathing)
+            }
+            TechniqueDetailUiEvent.Experiments -> viewModelScope.launch {
+                channel.send(TechniqueDetailEffect.Experiments)
+            }
             TechniqueDetailUiEvent.Retry -> retry.value++
             TechniqueDetailUiEvent.Returned -> if (departed) {
                 departed = false
@@ -147,6 +157,13 @@ class TechniqueDetailViewModel @Inject constructor(
         local.value = true to false
         viewModelScope.launch {
             try {
+                if (id.value == "prediction_testing") {
+                    departed = true
+                    channel.send(
+                        TechniqueDetailEffect.Practice(0, id.value, ExerciseBody.Prediction)
+                    )
+                    return@launch
+                }
                 val activityId = pendingId ?: addPractice(id).getOrThrow().also {
                     pendingId = it
                     saved["pendingPractice"] = it

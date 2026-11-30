@@ -153,3 +153,7 @@ Progress is a single `combine` of six `Flow`s, each backed by an indexed aggrega
 `SkillLevelTest`: each band boundary from both sides - score 0, 1, 3, 4, 9, 10, 19, 20 - and a case proving that concentrating practices into one day scores lower than spreading them.
 
 `ProgressSummaryTest`: window arithmetic across a month boundary, a DST change, the window cap at 14, and an empty database (all `STARTING`, 0 of 1 days, no crash).
+
+## Milestone 015 exercise facts
+
+Environment Design uses ordinary template completion after an applied change. Prediction Testing earns a first introduction and one use only when actual evidence plus an outcome are saved. Preparation, reopening, confidence choices and closing without evidence earn nothing. All outcomes have identical credit. Completed experiments participate in the ordinary three-distinct-days and six-uses-over-fourteen-days thresholds. Prediction is not forced into synchronous generated combinations, so its independent flow does not grant Integrated status. Breathing Pause contributes no mastery facts. The fourteen-day regularity window and Applied span remain unchanged; they are not catalog counts.

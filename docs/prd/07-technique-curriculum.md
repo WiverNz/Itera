@@ -1,16 +1,16 @@
 # Technique curriculum
 
-The 14-day program. Source of truth for the content in `curriculum.v1.json`; engine behaviour is in `docs/engine/01-training-plan-engine.md`.
+The authored program through Day 16 (content version 3). Source of truth for the content in `curriculum.v1.json`; engine behaviour is in `docs/engine/01-training-plan-engine.md`.
 
 ## 1. Shape
 
 - **Week 1 - Foundations**: small wins. Six techniques plus the first review.
 - **Week 2 - Depth**: longer focus and learning. Six techniques, ending in the first combination.
-- **Week 3 onwards - Combine**: daily chains built only from techniques already met, plus spaced reviews at 1, 4, 9, 21 and 60 days.
+- **Days 15–16 - Extend**: Environment Design and Prediction Testing. From Day 17, practice and combinations of techniques already met, plus spaced reviews at 1, 4, 9, 21 and 60 days.
 
 Daily reflection runs every evening from Day 1 and is never "the day's technique".
 
-## 2. The 14 days
+## 2. Authored days
 
 | Day | Technique | Skill | Type | Also that day |
 | --- | --- | --- | --- | --- |
@@ -28,6 +28,8 @@ Daily reflection runs every evening from Day 1 and is never "the day's technique
 | 12 | Premortem | Reflection | reasons + mitigation | |
 | 13 | 1% improvement | Habits | template | |
 | 14 | **First combination** | - | combination | Eisenhower -> 80/20 -> Deep Work -> tonight's reflection. **weekly look-back** |
+| 15 | Environment Design | Habits | applied environment-change template | next-opportunity evaluation is optional |
+| 16 | Prediction Testing | Reflection | durable preparation and evidence review | review may happen on a later calendar day |
 
 Day 14 is the first combination (R-07).
 
@@ -46,11 +48,11 @@ Day 14 is the first combination (R-07).
 | Premortem on Day 12 | The hardest reflective exercise, once the reflection habit is two weeks old |
 | Combination on Day 14 | Three techniques the user has met, used as one move |
 
-## 4. Day 15 onwards
+## 4. Day 17 onwards
 
 Generated, not authored:
 
-- Every third day (Days 17, 20, 23, ...) is a **combination**: three techniques at `PRACTICED` or better, one each from three different skills, ordered Planning -> Focus/Learning -> Reflection, preferring the user's focus areas, with a deterministic tiebreak by intro day.
+- Every third day (Days 17, 20, 23, ...) is a **combination**: three techniques at `PRACTICED` or better, one each from three different skills, ordered Planning -> Focus/Learning/Habits -> Reflection, preferring the user's focus areas, with a deterministic tiebreak by intro day.
 - Other days are a **deepening practice** of a technique chosen by the practice-prompt rule (lowest non-zero mastery, then oldest last use, then focus-area membership).
 - Reviews continue on the ladder regardless.
 - If fewer than three techniques qualify for a combination, the day falls back to a single practice.

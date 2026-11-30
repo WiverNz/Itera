@@ -35,7 +35,8 @@ data class LibraryUiState(
     val rows: List<LibraryRow> = emptyList(),
     val filter: Skill? = null,
     val unlockedCount: Int = 0,
-    val failed: Boolean = false
+    val failed: Boolean = false,
+    val catalogCount: Int = 0
 )
 sealed interface LibraryUiEvent {
     data class Filter(val skill: Skill?) : LibraryUiEvent
@@ -85,7 +86,8 @@ class LibraryViewModel @Inject constructor(
                 skill,
                 facts.count {
                     it.unlocked
-                }
+                },
+                catalogCount = techniques.count { !it.retired }
             )
         }.catch { emit(LibraryUiState(failed = true)) }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LibraryUiState())

@@ -17,6 +17,8 @@ fun techniqueIcon(techniqueId: String): ImageVector = when (techniqueId) {
     "information_diet" -> IteraIcons.InfoDiet
     "premortem" -> IteraIcons.Premortem
     "one_percent_improvement" -> IteraIcons.OnePercent
+    "environment_design" -> IteraIcons.Environment
+    "prediction_testing" -> IteraIcons.Prediction
     "daily_reflection" -> IteraIcons.Reflection
     else -> IteraIcons.OnePercent
 }

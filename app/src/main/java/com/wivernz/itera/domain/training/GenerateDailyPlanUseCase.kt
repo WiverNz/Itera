@@ -46,10 +46,7 @@ class GenerateDailyPlanUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(date: LocalDate): TrainingDay {
         // 1. An existing plan for the date wins.
-        plans.dayByDate(date)?.let { existing ->
-            if (!isStale(existing)) return existing
-            plans.deleteDay(existing.id)
-        }
+        plans.dayByDate(date)?.let { return it }
         // 2. Roll over earlier days first; a rolled-over COMPLETE day advances the program.
         rollOver(date)
         advance.reconcile()
@@ -110,14 +107,6 @@ class GenerateDailyPlanUseCase @Inject constructor(
             reminders.onPlanGenerated(day.id)
         }
         return day
-    }
-
-    private suspend fun isStale(day: TrainingDay): Boolean {
-        val untouched = day.activities.none {
-            it.state == ActivityState.COMPLETED || it.state == ActivityState.IN_PROGRESS
-        }
-        val version = plans.generatorVersion(day.id) ?: GENERATOR_VERSION
-        return untouched && version < GENERATOR_VERSION
     }
 
     private suspend fun inputs(

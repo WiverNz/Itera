@@ -350,7 +350,7 @@ class GenerateDailyPlanUseCaseTest {
 
     @Test fun day15PlusForEveryPace() {
         ProgramPace.entries.forEach { pace ->
-            for (day in 15..30) {
+            for (day in 17..30) {
                 val plan = PlanComposer.compose(
                     inputs(
                         day,
@@ -496,7 +496,7 @@ class GenerateDailyPlanUseCaseTest {
         }
     }
 
-    @Test fun olderGeneratorVersionIsRegeneratedOnlyWhenUntouched() = runTest {
+    @Test fun olderGeneratorVersionIsPreservedEvenWhenUntouched() = runTest {
         val h = EngineHarness()
         try {
             h.db.trainingDayDao().insert(
@@ -508,9 +508,9 @@ class GenerateDailyPlanUseCaseTest {
                     createdAt = 0
                 )
             )
-            val regenerated = h.generate(h.today)
-            assertEquals(3, regenerated.activities.size)
-            assertEquals(GENERATOR_VERSION, h.plans.generatorVersion(regenerated.id))
+            val preserved = h.generate(h.today)
+            assertEquals(0, preserved.activities.size)
+            assertEquals(0, h.plans.generatorVersion(preserved.id))
         } finally {
             h.close()
         }

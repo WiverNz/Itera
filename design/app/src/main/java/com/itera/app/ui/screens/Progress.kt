@@ -1,5 +1,7 @@
 package com.itera.app.ui.screens
 
+import com.itera.app.model.Technique
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -139,7 +141,7 @@ fun ProgressScreen(vm: AppViewModel, onHistory: () -> Unit, onLibrary: () -> Uni
             }
         }
         LinkRow(IteraIcons.Progress, stringResource(R.string.progress_history), pluralStringResource(R.plurals.history_activities, vm.log.size, vm.log.size), onHistory)
-        LinkRow(IteraIcons.Eisenhower, stringResource(R.string.train_library), stringResource(R.string.library_sub), onLibrary)
+        LinkRow(IteraIcons.Eisenhower, stringResource(R.string.train_library), stringResource(R.string.library_sub, Technique.entries.size), onLibrary)
     }
 }
 

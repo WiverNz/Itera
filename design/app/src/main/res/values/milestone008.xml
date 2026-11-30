@@ -11,8 +11,8 @@
     <string name="settings_archive">Archive topic</string>
     <string name="settings_reset">Reset program</string>
     <string name="settings_erase">Erase everything</string>
-    <string name="settings_reset_body">Delete your training history, notes, reflections and reviews and return to Day 1. Keep your settings, learning topics and habit stacks. This cannot be undone.</string>
-    <string name="settings_erase_body">Delete all local training history, notes, reflections, reviews, learning topics, habit stacks and settings. Return to Welcome. This cannot be undone.</string>
+    <string name="settings_reset_body">Delete your training history, notes, reflections, prediction experiments and reviews and return to Day 1. Keep your settings, learning topics and habit stacks. This cannot be undone.</string>
+    <string name="settings_erase_body">Delete all local training history, notes, reflections, prediction experiments, reviews, learning topics, habit stacks and settings. Return to Welcome. This cannot be undone.</string>
     <string name="settings_reset_done">Program reset. Ready for Day 1.</string>
     <string name="settings_erased">All local data erased.</string>
     <string name="settings_working">Updating your data…</string>

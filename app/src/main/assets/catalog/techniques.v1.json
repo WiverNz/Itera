@@ -1,5 +1,5 @@
 {
-  "contentVersion": 2,
+  "contentVersion": 3,
   "techniques": [
     {
       "id": "daily_reflection",
@@ -7,7 +7,11 @@
       "exerciseType": "REFLECTION",
       "estimatedMinutes": 2,
       "reviewEligible": false,
-      "related": ["premortem", "one_percent_improvement", "feynman_technique"],
+      "related": [
+        "premortem",
+        "one_percent_improvement",
+        "feynman_technique"
+      ],
       "defaults": {}
     },
     {
@@ -17,13 +21,31 @@
       "exerciseType": "TEMPLATE",
       "estimatedMinutes": 5,
       "reviewEligible": false,
-      "related": ["five_second_rule", "habit_stacking", "eisenhower_matrix"],
+      "related": [
+        "five_second_rule",
+        "habit_stacking",
+        "eisenhower_matrix"
+      ],
       "defaults": {},
       "template": {
-        "completionRule": { "type": "requireChecked", "key": "tasks", "count": 2 },
+        "completionRule": {
+          "type": "requireChecked",
+          "key": "tasks",
+          "count": 2
+        },
         "blocks": [
-          { "type": "instruction", "key": "how", "emphasis": true },
-          { "type": "checklist", "key": "tasks", "minItems": 2, "maxItems": 5, "withStopwatch": true }
+          {
+            "type": "instruction",
+            "key": "how",
+            "emphasis": true
+          },
+          {
+            "type": "checklist",
+            "key": "tasks",
+            "minItems": 2,
+            "maxItems": 5,
+            "withStopwatch": true
+          }
         ]
       }
     },
@@ -34,8 +56,15 @@
       "exerciseType": "FOCUS_TIMER",
       "estimatedMinutes": 30,
       "reviewEligible": false,
-      "related": ["deep_work", "five_second_rule", "eisenhower_matrix"],
-      "defaults": { "focusMinutes": 25, "breakMinutes": 5 }
+      "related": [
+        "deep_work",
+        "five_second_rule",
+        "eisenhower_matrix"
+      ],
+      "defaults": {
+        "focusMinutes": 25,
+        "breakMinutes": 5
+      }
     },
     {
       "id": "eisenhower_matrix",
@@ -44,7 +73,11 @@
       "exerciseType": "EISENHOWER",
       "estimatedMinutes": 10,
       "reviewEligible": false,
-      "related": ["pareto_principle", "two_list_strategy", "two_minute_rule"],
+      "related": [
+        "pareto_principle",
+        "two_list_strategy",
+        "two_minute_rule"
+      ],
       "defaults": {}
     },
     {
@@ -54,9 +87,18 @@
       "exerciseType": "TEMPLATE",
       "estimatedMinutes": 2,
       "reviewEligible": false,
-      "related": ["two_minute_rule", "pomodoro", "habit_stacking"],
+      "related": [
+        "two_minute_rule",
+        "pomodoro",
+        "habit_stacking"
+      ],
       "defaults": {},
-      "template": { "completionRule": { "type": "always" }, "blocks": [] }
+      "template": {
+        "completionRule": {
+          "type": "always"
+        },
+        "blocks": []
+      }
     },
     {
       "id": "habit_stacking",
@@ -65,7 +107,11 @@
       "exerciseType": "HABIT_STACK",
       "estimatedMinutes": 5,
       "reviewEligible": false,
-      "related": ["one_percent_improvement", "two_minute_rule", "daily_reflection"],
+      "related": [
+        "one_percent_improvement",
+        "two_minute_rule",
+        "daily_reflection"
+      ],
       "defaults": {}
     },
     {
@@ -75,7 +121,11 @@
       "exerciseType": "FEYNMAN",
       "estimatedMinutes": 15,
       "reviewEligible": true,
-      "related": ["spaced_repetition", "deep_work", "daily_reflection"],
+      "related": [
+        "spaced_repetition",
+        "deep_work",
+        "daily_reflection"
+      ],
       "defaults": {}
     },
     {
@@ -85,9 +135,18 @@
       "exerciseType": "TEMPLATE",
       "estimatedMinutes": 10,
       "reviewEligible": false,
-      "related": ["pareto_principle", "eisenhower_matrix", "premortem"],
+      "related": [
+        "pareto_principle",
+        "eisenhower_matrix",
+        "premortem"
+      ],
       "defaults": {},
-      "template": { "completionRule": { "type": "always" }, "blocks": [] }
+      "template": {
+        "completionRule": {
+          "type": "always"
+        },
+        "blocks": []
+      }
     },
     {
       "id": "deep_work",
@@ -96,8 +155,14 @@
       "exerciseType": "FOCUS_TIMER",
       "estimatedMinutes": 50,
       "reviewEligible": false,
-      "related": ["pomodoro", "information_diet", "pareto_principle"],
-      "defaults": { "focusMinutes": 50 }
+      "related": [
+        "pomodoro",
+        "information_diet",
+        "pareto_principle"
+      ],
+      "defaults": {
+        "focusMinutes": 50
+      }
     },
     {
       "id": "pareto_principle",
@@ -106,12 +171,25 @@
       "exerciseType": "TEMPLATE",
       "estimatedMinutes": 10,
       "reviewEligible": false,
-      "related": ["eisenhower_matrix", "deep_work", "two_list_strategy"],
+      "related": [
+        "eisenhower_matrix",
+        "deep_work",
+        "two_list_strategy"
+      ],
       "defaults": {},
       "template": {
-        "completionRule": { "type": "requireBlocks", "keys": ["steps"] },
+        "completionRule": {
+          "type": "requireBlocks",
+          "keys": [
+            "steps"
+          ]
+        },
         "blocks": [
-          { "type": "pickOne", "key": "steps", "itemCount": 3 }
+          {
+            "type": "pickOne",
+            "key": "steps",
+            "itemCount": 3
+          }
         ]
       }
     },
@@ -122,12 +200,26 @@
       "exerciseType": "TEMPLATE",
       "estimatedMinutes": 5,
       "reviewEligible": true,
-      "related": ["feynman_technique", "habit_stacking", "daily_reflection"],
+      "related": [
+        "feynman_technique",
+        "habit_stacking",
+        "daily_reflection"
+      ],
       "defaults": {},
       "template": {
-        "completionRule": { "type": "requireBlocks", "keys": ["item"] },
+        "completionRule": {
+          "type": "requireBlocks",
+          "keys": [
+            "item"
+          ]
+        },
         "blocks": [
-          { "type": "textInput", "key": "item", "minLines": 2, "maxLines": 6 }
+          {
+            "type": "textInput",
+            "key": "item",
+            "minLines": 2,
+            "maxLines": 6
+          }
         ]
       }
     },
@@ -138,9 +230,18 @@
       "exerciseType": "TEMPLATE",
       "estimatedMinutes": 5,
       "reviewEligible": false,
-      "related": ["deep_work", "two_list_strategy", "pomodoro"],
+      "related": [
+        "deep_work",
+        "two_list_strategy",
+        "pomodoro"
+      ],
       "defaults": {},
-      "template": { "completionRule": { "type": "always" }, "blocks": [] }
+      "template": {
+        "completionRule": {
+          "type": "always"
+        },
+        "blocks": []
+      }
     },
     {
       "id": "premortem",
@@ -149,7 +250,11 @@
       "exerciseType": "PREMORTEM",
       "estimatedMinutes": 10,
       "reviewEligible": false,
-      "related": ["two_list_strategy", "daily_reflection", "pareto_principle"],
+      "related": [
+        "two_list_strategy",
+        "daily_reflection",
+        "pareto_principle"
+      ],
       "defaults": {}
     },
     {
@@ -159,9 +264,105 @@
       "exerciseType": "TEMPLATE",
       "estimatedMinutes": 5,
       "reviewEligible": false,
-      "related": ["habit_stacking", "daily_reflection", "two_minute_rule"],
+      "related": [
+        "habit_stacking",
+        "daily_reflection",
+        "two_minute_rule"
+      ],
       "defaults": {},
-      "template": { "completionRule": { "type": "always" }, "blocks": [] }
+      "template": {
+        "completionRule": {
+          "type": "always"
+        },
+        "blocks": []
+      }
+    },
+    {
+      "id": "environment_design",
+      "skill": "HABITS",
+      "introDay": 15,
+      "exerciseType": "TEMPLATE",
+      "estimatedMinutes": 5,
+      "reviewEligible": false,
+      "related": [
+        "habit_stacking",
+        "information_diet",
+        "prediction_testing"
+      ],
+      "defaults": {},
+      "template": {
+        "completionRule": {
+          "type": "requireBlocks",
+          "keys": [
+            "behavior",
+            "obstacle",
+            "change",
+            "applied"
+          ]
+        },
+        "blocks": [
+          {
+            "type": "textInput",
+            "key": "behavior",
+            "minLines": 2,
+            "maxLines": 6
+          },
+          {
+            "type": "textInput",
+            "key": "obstacle",
+            "minLines": 2,
+            "maxLines": 6
+          },
+          {
+            "type": "textInput",
+            "key": "change",
+            "minLines": 2,
+            "maxLines": 6
+          },
+          {
+            "type": "textInput",
+            "key": "applied",
+            "minLines": 2,
+            "maxLines": 6
+          },
+          {
+            "type": "textInput",
+            "key": "evaluation",
+            "minLines": 2,
+            "maxLines": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "prediction_testing",
+      "skill": "REFLECTION",
+      "introDay": 16,
+      "exerciseType": "TEMPLATE",
+      "estimatedMinutes": 5,
+      "reviewEligible": false,
+      "related": [
+        "daily_reflection",
+        "premortem",
+        "environment_design"
+      ],
+      "defaults": {},
+      "template": {
+        "completionRule": {
+          "type": "requireBlocks",
+          "keys": [
+            "outcome"
+          ]
+        },
+        "blocks": [
+          {
+            "type": "textInput",
+            "key": "outcome",
+            "minLines": 2,
+            "maxLines": 6
+          }
+        ]
+      }
     }
   ]
 }

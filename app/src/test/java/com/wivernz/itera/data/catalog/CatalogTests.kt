@@ -119,11 +119,11 @@ class CatalogValidationTest {
         )
         types.forEach { (id, t) -> assertEquals(id, t, byId.getValue(id).exerciseType) }
         val days = shipped().curriculum.days
-        assertEquals((1..14).toList(), days.map { it.day })
+        assertEquals((1..16).toList(), days.map { it.day })
         assertEquals(listOf(7, 14), days.filter { it.weeklyLookBack }.map { it.day })
         assertEquals(
             listOf("eisenhower_matrix", "pareto_principle", "deep_work", "daily_reflection"),
-            days.last().combination.map { it.technique }
+            days.single { it.day == 14 }.combination.map { it.technique }
         )
     }
 
@@ -281,7 +281,7 @@ class CatalogParsingTest {
             }
         )
         assertEquals(25, techniques.getValue("pomodoro").defaults.focusMinutes)
-        val steps = testCatalogRepository().curriculum().days.last().combination
+        val steps = testCatalogRepository().curriculum().days.single { it.day == 14 }.combination
         assertEquals("combination_day14_step3_prompt", steps[2].prompt)
     }
 }
@@ -394,7 +394,7 @@ class CatalogCachingTest {
         testCatalogRepository(fileAssets, cache = cache).catalog()
         assertNotNull(cache.entry)
         assertEquals(
-            14,
+            16,
             testCatalogRepository(broken, failFast = false, cache = cache).catalog().size
         )
     }

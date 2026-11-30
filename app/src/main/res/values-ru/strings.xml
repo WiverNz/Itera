@@ -56,7 +56,7 @@
     <string name="train_library">Библиотека</string>
     <string name="train_library_sub">Всего техник: %1$d · открыто: %2$d</string>
     <string name="library_title">Библиотека</string>
-    <string name="library_sub">Все 14 техник. Программа открывает их по порядку, но заглянуть можно в любую.</string>
+    <string name="library_sub">Все %1$d техник. Программа открывает их по порядку, но заглянуть можно в любую.</string>
     <string name="filter_all">Все</string>
     <string name="detail_why">Зачем это нужно</string>
     <string name="detail_level">Твой уровень</string>

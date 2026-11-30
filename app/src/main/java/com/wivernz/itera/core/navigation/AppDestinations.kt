@@ -50,10 +50,23 @@ fun AppDestination(route: AppRoute, actions: NavigationActions) {
 @Composable
 private fun Destination(route: AppRoute, actions: NavigationActions) {
     when (route) {
+        is Prediction -> com.wivernz.itera.feature.prediction.PredictionRoute(
+            hiltViewModel(),
+            actions.back
+        )
+        PredictionHistory -> com.wivernz.itera.feature.prediction.PredictionHistoryRoute(
+            hiltViewModel(),
+            actions.back
+        ) {
+            actions.navigate(Prediction(recordId = it))
+        }
+        BreathingPause -> com.wivernz.itera.feature.focus.BreathingPauseRoute(actions.back)
         Progress -> ProgressRoute(hiltViewModel(), {
             actions.navigate(History)
         }, { actions.navigate(Library) })
-        History, is HistoryDate -> HistoryRoute(hiltViewModel(), actions.back)
+        History, is HistoryDate -> HistoryRoute(hiltViewModel(), actions.back) {
+            actions.navigate(PredictionHistory)
+        }
         You -> YouRoute(hiltViewModel(), actions.reset) { dismiss ->
             ExportRoute(hiltViewModel(), dismiss)
         }
@@ -76,6 +89,9 @@ private fun Destination(route: AppRoute, actions: NavigationActions) {
         Train -> TrainRoute(hiltViewModel()) { effect ->
             actions.navigate(
                 when (effect) {
+                    is TrainEffect.Technique -> TechniqueDetail(effect.id)
+                    TrainEffect.Breathing -> BreathingPause
+                    TrainEffect.Experiments -> PredictionHistory
                     TrainEffect.Library -> Library
                     TrainEffect.History -> History
                     is TrainEffect.HistoryDay -> HistoryDate(effect.date.toString())
@@ -100,6 +116,8 @@ private fun Destination(route: AppRoute, actions: NavigationActions) {
         is TechniqueDetail -> TechniqueDetailRoute(hiltViewModel(), actions.back) { effect ->
             actions.navigate(
                 when (effect) {
+                    TechniqueDetailEffect.Breathing -> BreathingPause
+                    TechniqueDetailEffect.Experiments -> PredictionHistory
                     is TechniqueDetailEffect.Related -> TechniqueDetail(effect.id.value)
                     is TechniqueDetailEffect.Practice -> effect.body.route(
                         effect.activityId,
@@ -111,6 +129,7 @@ private fun Destination(route: AppRoute, actions: NavigationActions) {
         is Reflection -> ReflectionRoute(
             hiltViewModel(),
             onClose = actions.back,
+            onPrediction = { actions.navigate(TechniqueDetail("prediction_testing")) },
             onFinished = {
                 if (it.dayComplete) {
                     actions.navigate(
@@ -164,6 +183,7 @@ private fun runnerNavigation(actions: NavigationActions) = ExerciseRunnerNavigat
 /** Where each exercise body lives; the selection itself is `bodyFor` (ADR-0007). */
 fun ExerciseBody.route(activityId: Long, technique: String): AppRoute = when (this) {
     ExerciseBody.Generic -> ExerciseResult(activityId, technique)
+    ExerciseBody.Prediction -> Prediction(activityId)
     ExerciseBody.Template -> ExerciseRun(activityId, technique)
     is ExerciseBody.Focus -> FocusSession(activityId, minutes, technique)
     ExerciseBody.Eisenhower -> Eisenhower(activityId)

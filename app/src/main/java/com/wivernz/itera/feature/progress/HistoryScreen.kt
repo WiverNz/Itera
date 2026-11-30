@@ -79,10 +79,10 @@ import com.wivernz.itera.domain.model.practiceSummary
 import kotlinx.coroutines.launch
 
 @Composable
-fun HistoryRoute(vm: HistoryViewModel, back: () -> Unit) {
+fun HistoryRoute(vm: HistoryViewModel, back: () -> Unit, onPredictions: () -> Unit = {}) {
     val state by vm.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.refresh() }
-    HistoryScreen(state, vm::move, vm::refresh, back)
+    HistoryScreen(state, vm::move, vm::refresh, back, onPredictions)
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -91,7 +91,8 @@ fun HistoryScreen(
     state: HistoryUiState,
     move: (Long) -> Unit,
     retry: () -> Unit,
-    back: () -> Unit
+    back: () -> Unit,
+    onPredictions: () -> Unit = {}
 ) {
     val c = Itera.colors
     val locale = currentLocale()
@@ -125,6 +126,11 @@ fun HistoryScreen(
         item(key = "calendar") {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 TopBar("", back, IteraIcons.Back)
+                com.wivernz.itera.core.designsystem.component.IteraButton(
+                    stringResource(R.string.prediction_history),
+                    onPredictions,
+                    kind = com.wivernz.itera.core.designsystem.component.ButtonKind.Ghost
+                )
                 Text(
                     stringResource(R.string.history_title),
                     style = Itera.type.display,
