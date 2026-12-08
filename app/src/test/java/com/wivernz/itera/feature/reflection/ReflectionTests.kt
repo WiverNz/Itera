@@ -142,6 +142,79 @@ class ReflectionViewModelTest {
     @get:Rule val main = MainDispatcherRule()
     private val h = EngineHarness()
 
+    @Test fun failedDoneAndSkipReleaseButtonsAndCanRetryWithoutLosingAnswers() {
+        for (skipping in listOf(false, true)) {
+            runBlocking { h.ensureToday() }
+            val id =
+                runBlocking {
+                    h.addManual(
+                        com.wivernz.itera.domain.model.TechniqueId("daily_reflection")
+                    ).getOrThrow()
+                }
+            var fail = true
+            val tx = object : com.wivernz.itera.domain.repository.TransactionRunner {
+                override suspend fun <T> inTransaction(block: suspend () -> T): T {
+                    if (fail) throw java.io.IOException("synthetic storage failure")
+                    return h.tx.inTransaction(block)
+                }
+            }
+            val completion = com.wivernz.itera.domain.training.CompleteActivityUseCase(
+                h.plans, h.states, h.records, h.scheduleReview, h.advance, tx, h.reminders, h.analytics, h.clock, h.checks,
+                com.wivernz.itera.analytics.ProgressionEvents(
+                    h.observeTechniques,
+                    h.observeProgress,
+                    h.analytics
+                )
+            )
+            val skip = com.wivernz.itera.domain.training.SkipActivityUseCase(
+                h.plans,
+                tx,
+                h.advance,
+                h.reminders,
+                h.analytics,
+                h.clock
+            )
+            val vm = main.track(
+                ReflectionViewModel(
+                    androidx.lifecycle.SavedStateHandle(
+                        mapOf("activityId" to id)
+                    ),
+                    h.plans, h.catalog, h.progress,
+                    completion, skip, h.saveDraft, h.analytics, com.wivernz.itera.TestLogger()
+                )
+            )
+            vm.state.await { !it.loading }
+            vm.toggleChip(0, "cleared") { it.joinToString(" · ") }
+            vm.toggleChip(0, "learned") { it.joinToString(" · ") }
+            vm.next()
+            vm.setAnswer(1, "A late start\nAn interruption")
+            vm.next()
+            vm.toggleChip(2, "phone_away") { it.joinToString(" · ") }
+            vm.toggleChip(2, "start_earlier") { it.joinToString(" · ") }
+            val answers = vm.state.value.answers
+            if (skipping) vm.skipTonight() else vm.next()
+            val failed = vm.state.await { it.failed && !it.saving }
+            assertEquals(answers, failed.answers)
+            fail = false
+            if (skipping) vm.skipTonight() else vm.next()
+            vm.effects.awaitFirst()
+            val stored = runBlocking { h.plans.activity(id) }!!
+            assertEquals(
+                if (skipping) ActivityState.SKIPPED else ActivityState.COMPLETED,
+                stored.state
+            )
+            assertNull(runBlocking { h.plans.draft(id) })
+            if (!skipping) {
+                val result = stored.result as ActivityResult.Reflection
+                assertEquals(
+                    answers,
+                    listOf(result.wentWell, result.didNotGoWell, result.tomorrowChange)
+                )
+                assertEquals(listOf("cleared", "learned"), result.wentWellChips)
+            }
+        }
+    }
+
     @After fun close() {
         main.clearViewModels()
         h.close()
@@ -308,17 +381,21 @@ class ReflectionScreenTest {
         assertTrue(skipped)
     }
 
-    @Test fun nightSurfaceIsDarkUnderLightTheme() {
+    @Test fun reflectionUsesSelectedTheme() {
         var dark = false
+        var selected by mutableStateOf(false)
         compose.setContent {
-            IteraTheme(dark = false) {
-                NightSurface {
+            IteraTheme(dark = selected) {
+                androidx.compose.runtime.CompositionLocalProvider {
                     dark = Itera.colors.isDark
                     ReflectionScreen(ReflectionUiState(loading = false), { _, _ ->
                     }, { _, _, _ -> }, {}, {}, {})
                 }
             }
         }
+        compose.waitForIdle()
+        assertFalse(dark)
+        compose.runOnIdle { selected = true }
         compose.waitForIdle()
         assertTrue(dark)
     }

@@ -34,7 +34,8 @@ class PredictionViewModelTest {
                 h.ensureToday,
                 h.complete,
                 h.tx,
-                h.clock
+                h.clock,
+                h.prefs
             )
             val saved = SavedStateHandle()
             val vm = main.track(PredictionViewModel(saved, records, experiments))

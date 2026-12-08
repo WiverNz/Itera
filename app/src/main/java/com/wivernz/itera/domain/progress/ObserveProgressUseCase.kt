@@ -57,10 +57,15 @@ class ObserveProgressUseCase @Inject constructor(
 class ObserveTechniqueProgressUseCase @Inject constructor(
     private val progress: ProgressRepository,
     private val states: TechniqueStateRepository,
-    private val catalog: TechniqueCatalogRepository
+    private val catalog: TechniqueCatalogRepository,
+    private val preferences: PreferencesRepository
 ) {
     operator fun invoke(): Flow<List<TechniqueProgress>> =
-        combine(states.observeAll(), progress.observeTechniqueFacts()) { stateRows, factRows ->
+        combine(states.observeAll(), progress.observeTechniqueFacts(), preferences.preferences) {
+                stateRows,
+                factRows,
+                prefs
+            ->
             val stateById = stateRows.associateBy { it.techniqueId }
             val factById = factRows.associateBy { it.techniqueId }
             catalog.catalog().filter { !it.retired }.map { technique ->
@@ -79,7 +84,7 @@ class ObserveTechniqueProgressUseCase @Inject constructor(
                 )
                 TechniqueProgress(
                     techniqueId = technique.id,
-                    unlocked = state?.unlocked == true,
+                    unlocked = state?.unlocked == true || prefs.unlockAllTechniques,
                     unlocksOnDay = technique.introDay,
                     level = level,
                     distinctPracticeDays = distinctDays,

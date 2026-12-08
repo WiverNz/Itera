@@ -105,6 +105,10 @@ class CompleteActivityUseCase @Inject constructor(
             settleCombinationSteps(day, result as ActivityResult.Combination)
         }
 
+        // Manual activities were authorized when created. Only actual completion earns this unlock.
+        if (activity.source == ActivitySource.MANUAL) {
+            states.unlock(activity.techniqueId, now, day.programDay)
+        }
         // 1. First completion of an unlocked technique -> MasteryLevel.MET. The Day-1 generic focus block is
         //    attached to a still-locked Pomodoro and therefore grants nothing.
         if (activity.exerciseType != ExerciseType.COMBINATION && isUnlocked(activity.techniqueId)) {

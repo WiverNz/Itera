@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="t_environment_name">Diseño del entorno</string>
-    <string name="t_environment_short">Facilita el siguiente paso</string>
-    <string name="t_environment_why">Un pequeño cambio en tu entorno puede quitar un obstáculo o hacer menos cómoda una distracción. Prueba un cambio reversible y observa si ayuda. Prepararte no sustituye la tarea: no esperes un entorno perfecto.</string>
-    <string name="t_environment_task">Elige una conducta que quieras facilitar o reducir. Identifica un obstáculo o desencadenante, haz un pequeño cambio ahora y anota lo que hiciste. Evalúalo en la próxima ocasión; que no mejore también aporta información.</string>
+    <string name="t_environment_short">Cambia tu entorno para que empezar sea más fácil.</string>
+    <string name="t_environment_why">Si siempre encuentras el mismo obstáculo, cambia una cosa a tu alrededor. Deja un libro junto al sillón o aleja el móvil mientras trabajas, por ejemplo. Pruébalo antes de decidir si te ayuda.</string>
+    <string name="t_environment_task">Elige una conducta, identifica un obstáculo y cambia una cosa de tu entorno. Marca la tarea solo después de hacer el cambio. Puedes valorar el resultado en la próxima ocasión.</string>
     <string name="t_prediction_name">Comprobación de suposiciones</string>
-    <string name="t_prediction_short">Compara una suposición con la experiencia</string>
-    <string name="t_prediction_why">Antes de una pequeña prueba segura, anota una predicción concreta. Después compárala con lo que observaste. Los resultados confirmados, contradichos, mixtos o no concluyentes son igualmente válidos. Se trata de aprender, no de forzar pensamientos positivos.</string>
-    <string name="t_prediction_task">Elige una tarea cotidiana, anota qué esperas y prepara una pequeña prueba segura con un resultado observable. Guarda antes de actuar. Vuelve cuando tengas observaciones; solo la revisión completada cuenta como práctica.</string>
+    <string name="t_prediction_short">Compara lo que esperabas con lo que ocurrió.</string>
+    <string name="t_prediction_why">Si una expectativa te frena en una situación cotidiana, compruébala con una prueba pequeña y segura. Por ejemplo: «Si pido una aclaración, mi compañero se molestará». Decide qué observarás y compáralo después con tu expectativa.</string>
+    <string name="t_prediction_task">Anota tu predicción, una acción pequeña y segura y en qué te fijarás. Guarda antes de probar. Vuelve después, describe lo ocurrido y compara el resultado con tu predicción.</string>
     <string name="exercise_environment_design_behavior_label">Conducta que quieres facilitar o reducir</string>
     <string name="exercise_environment_design_behavior_placeholder">Empezar el informe o revisar menos los mensajes</string>
     <string name="exercise_environment_design_obstacle_label">Obstáculo o desencadenante</string>
@@ -20,9 +20,9 @@
     <string name="exercise_environment_design_evaluation_placeholder">En la próxima ocasión: más fácil, igual, más difícil o aún no lo probaste. ¿Qué ajustarías?</string>
     <string name="expansion_catchup">Nuevas técnicas para explorar</string>
     <string name="expansion_catchup_hint">Haz la introducción cuando te venga bien. Tu progreso se conserva.</string>
-    <string name="breath_title">Pausa para respirar</string>
-    <string name="breath_sub">Una pausa opcional antes de trabajar</string>
-    <string name="breath_safety">Respira suavemente a un ritmo cómodo, sin retener el aire. Hazlo solo en reposo y en un lugar seguro. Si sientes mareo, falta de aire o malestar, detente y respira normalmente. También puedes descansar respirando como siempre.</string>
+    <string name="breath_title">Ejercicios de respiración</string>
+    <string name="breath_sub">Respiración cuadrada o una pausa suave, cuando quieras</string>
+    <string name="breath_safety">Practica en reposo y en un lugar seguro. No fuerces el ritmo ni las retenciones. Si notas mareo, falta de aire o malestar, para y respira con normalidad. Puedes elegir el modo sin retenciones o simplemente descansar.</string>
     <string name="breath_in">Inspira suavemente</string>
     <string name="breath_out">Espira suavemente</string>
     <string name="breath_start">Iniciar pausa</string>

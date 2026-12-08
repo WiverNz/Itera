@@ -50,6 +50,7 @@ data class YouUiState(
 )
 sealed interface YouUiEvent {
     data class Name(val text: String) : YouUiEvent
+    data class UnlockAll(val enabled: Boolean) : YouUiEvent
     data class Change(val key: SettingKey, val value: SettingValue, val minute: Int = 0) :
         YouUiEvent
     data class Permission(val granted: Boolean) : YouUiEvent
@@ -137,6 +138,9 @@ class YouViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 when (event) {
+                    is YouUiEvent.UnlockAll -> preferences.update {
+                        it.copy(unlockAllTechniques = event.enabled)
+                    }
                     is YouUiEvent.Name -> preferences.update { it.copy(displayName = event.text) }
                     is YouUiEvent.Change -> {
                         preferences.update { changePreference(it, event, local.value.permission) }

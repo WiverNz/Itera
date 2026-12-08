@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unlock_all_title">Открыть все техники</string>
+    <string name="unlock_all_description">Занимайся любой техникой, не проходя предыдущие упражнения.</string>
+    <string name="breath_box">Дыхание по квадрату</string>
+    <string name="breath_gentle">Без задержек</string>
+    <string name="breath_box_how">Вдох на 4 секунды, задержка на 4, выдох на 4 и ещё задержка на 4. Повторяй по подсказкам. Можно попробовать во время спокойного перерыва или перед работой.</string>
+    <string name="breath_gentle_how">Мягкий вдох на 4 секунды и выдох на 4, без задержек. Следуй подсказкам во время короткой паузы между делами.</string>
+    <string name="breath_hold_in">Задержи дыхание после вдоха</string>
+    <string name="breath_hold_out">Задержи дыхание после выдоха</string>
+</resources>

@@ -34,6 +34,29 @@ import org.robolectric.RobolectricTestRunner
 class DataStorePreferencesRepositoryTest {
     @get:Rule val folder = TemporaryFolder()
 
+    @Test fun unlockOverrideSurvivesStoreRestartAndOldStoresDefaultOff() =
+        kotlinx.coroutines.runBlocking {
+            val file = folder.root.resolve("unlock.preferences_pb")
+            suspend fun visit(change: Boolean?, expected: Boolean) {
+                val job = SupervisorJob()
+                val scope = CoroutineScope(job + Dispatchers.IO)
+                val store = PreferenceDataStoreFactory.create(scope = scope, produceFile = { file })
+                try {
+                    val repo = DataStorePreferencesRepository(store, TestLogger())
+                    assertEquals(expected, repo.preferences.first().unlockAllTechniques)
+                    change?.let { enabled ->
+                        repo.update { it.copy(unlockAllTechniques = enabled) }
+                    }
+                } finally {
+                    job.cancel()
+                    job.join()
+                }
+            }
+            visit(true, false)
+            visit(false, true)
+            visit(null, false)
+        }
+
     @Test fun defaultsRoundTripAndAtomicUpdate() = runTest {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         val store = PreferenceDataStoreFactory.create(

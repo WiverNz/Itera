@@ -31,7 +31,7 @@ Applies to every issue. An issue that does not meet all applicable items is not 
 - [ ] The comparison is recorded in the issue: screen, device, themes, deviations and their reasons.
 - [ ] No hex colour literal outside `core/designsystem/theme/Color.kt`.
 - [ ] Only tokens from `docs/ux/04-design-system.md` are used.
-- [ ] The three night-surface screens stay dark in light theme.
+- [ ] Focus and Day complete retain their intentional night surfaces; Daily Reflection and breathing respect the selected theme.
 - [ ] Previews exist for the screen and for any new reusable component, in both themes, plus a `fontScale = 2f` preview for dense screens.
 - [ ] Motion matches the prototype's specs exactly, and is fully removed when animations are off.
 

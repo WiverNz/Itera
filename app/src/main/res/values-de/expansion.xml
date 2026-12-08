@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="t_environment_name">Umgebung gestalten</string>
-    <string name="t_environment_short">Den nächsten Schritt leichter machen</string>
-    <string name="t_environment_why">Eine kleine Änderung in deiner Umgebung kann den Einstieg erleichtern oder Ablenkungen weniger bequem machen. Probiere eine umkehrbare Änderung aus und prüfe die Wirkung. Vorbereitung ersetzt die Aufgabe nicht: Eine perfekte Umgebung ist nicht nötig.</string>
-    <string name="t_environment_task">Wähle ein Verhalten, das du erleichtern oder verringern möchtest. Finde ein Hindernis oder einen Auslöser, ändere jetzt eine Kleinigkeit und halte fest, was du getan hast. Prüfe es bei der nächsten Gelegenheit; auch keine Verbesserung ist eine Erkenntnis.</string>
+    <string name="t_environment_short">Gestalte deine Umgebung so, dass der Start leichter wird.</string>
+    <string name="t_environment_why">Wenn dir immer dasselbe im Weg steht, ändere eine Sache in deiner Umgebung. Lege etwa ein Buch neben den Sessel oder das Handy beim Arbeiten außer Reichweite. Probiere es aus, bevor du den Nutzen beurteilst.</string>
+    <string name="t_environment_task">Wähle eine Handlung, benenne ein Hindernis und ändere eine Sache in deiner Umgebung. Markiere die Änderung erst nach dem Umsetzen als erledigt. Bewerten kannst du sie beim nächsten Mal.</string>
     <string name="t_prediction_name">Annahmen überprüfen</string>
-    <string name="t_prediction_short">Eine Annahme mit Erfahrung vergleichen</string>
-    <string name="t_prediction_why">Notiere vor einem kleinen, sicheren Versuch eine konkrete Annahme. Vergleiche sie später mit deinen Beobachtungen. Bestätigte, widerlegte, gemischte und unklare Ergebnisse sind gleichwertig. Es geht um Lernen aus Erfahrung, nicht um erzwungenes positives Denken.</string>
-    <string name="t_prediction_task">Wähle eine alltägliche Aufgabe, notiere deine Erwartung und plane einen kleinen sicheren Versuch mit beobachtbarem Ergebnis. Speichere vor dem Handeln. Kehre mit deinen Beobachtungen zurück; nur die abgeschlossene Auswertung zählt als Übung.</string>
+    <string name="t_prediction_short">Vergleiche eine Erwartung mit dem tatsächlichen Verlauf.</string>
+    <string name="t_prediction_why">Wenn dich eine Erwartung im Alltag zurückhält, prüfe sie mit einem kleinen, sicheren Versuch. Etwa: „Meine Kollegin wird genervt sein, wenn ich nachfrage.“ Überlege, was du beobachten kannst, und vergleiche es danach mit deiner Erwartung.</string>
+    <string name="t_prediction_task">Notiere deine Erwartung, eine kleine sichere Handlung und worauf du achten wirst. Speichere vor dem Versuch. Kehre danach zurück, beschreibe den Verlauf und vergleiche ihn mit deiner Erwartung.</string>
     <string name="exercise_environment_design_behavior_label">Welches Verhalten möchtest du erleichtern oder verringern?</string>
     <string name="exercise_environment_design_behavior_placeholder">Den Bericht anfangen oder seltener Nachrichten prüfen</string>
     <string name="exercise_environment_design_obstacle_label">Hindernis oder Auslöser</string>
@@ -20,9 +20,9 @@
     <string name="exercise_environment_design_evaluation_placeholder">Bei der nächsten Gelegenheit: leichter, unverändert, schwerer oder noch nicht ausprobiert. Was würdest du anpassen?</string>
     <string name="expansion_catchup">Neue Techniken entdecken</string>
     <string name="expansion_catchup_hint">Probiere die Einführung aus, wenn es passt. Dein bisheriger Fortschritt bleibt erhalten.</string>
-    <string name="breath_title">Atempause</string>
-    <string name="breath_sub">Eine freiwillige Pause vor der Arbeit</string>
-    <string name="breath_safety">Atme sanft und in einem angenehmen Tempo, ohne die Luft anzuhalten. Nutze die Anleitung nur sicher in Ruhe. Bei Schwindel, Atemnot oder Unwohlsein höre auf und atme normal. Du kannst auch einfach mit normaler Atmung pausieren.</string>
+    <string name="breath_title">Atemübungen</string>
+    <string name="breath_sub">Box-Atmung oder eine sanfte Pause, jederzeit</string>
+    <string name="breath_safety">Übe nur in Ruhe an einem sicheren Ort. Erzwinge weder Tempo noch Atempausen. Bei Schwindel, Luftnot oder Unwohlsein höre auf und atme normal weiter. Du kannst ohne Atempausen üben oder einfach eine Pause machen.</string>
     <string name="breath_in">Sanft einatmen</string>
     <string name="breath_out">Sanft ausatmen</string>
     <string name="breath_start">Pause starten</string>

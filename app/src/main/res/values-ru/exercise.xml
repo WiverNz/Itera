@@ -45,7 +45,7 @@
     <string name="fey_topic">Тема</string>
     <string name="fey_from_list">Из твоего списка для изучения</string>
     <string name="fey_change">Сменить тему</string>
-    <string name="fey_instruction">Объясни любознательному двенадцатилетнему. Если используешь термин - дай ему определение.</string>
+    <string name="fey_instruction">Объясни идею человеку, который с ней не знаком. Пиши простыми словами, а нужные термины поясняй. Заметь, что труднее всего объяснить.</string>
     <string name="fey_your_expl">Твоё объяснение</string>
     <string name="fey_hint">Начни с самого простого верного предложения.</string>
     <string name="fey_no_notes">Без конспектов и подсказок</string>
@@ -114,7 +114,7 @@
     <string name="focus_channel_desc">Показывает идущий таймер фокуса</string>
     <string name="focus_notification_paused">На паузе</string>
     <string name="eis_entry_title">Что у тебя сейчас в делах?</string>
-    <string name="eis_entry_sub">Запиши 5-7 настоящих задач, по одной в строке.</string>
+    <string name="eis_entry_sub">Запиши 4–7 реальных задач, каждую с новой строки. Затем ты распределишь их и выберешь, чем заняться.</string>
     <string name="eis_entry_hint">Одна задача в строке</string>
     <string name="eis_entry_cta">Разложить</string>
     <string name="eis_pick_first">Сначала выбери задачу</string>

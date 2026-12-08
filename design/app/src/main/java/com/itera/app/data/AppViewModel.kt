@@ -33,6 +33,7 @@ class AppViewModel : ViewModel() {
     var eveningTime by mutableStateOf(LocalTime.of(21, 0))
     var dailyMinutes by mutableStateOf(15)
     var themeMode by mutableStateOf(ThemeMode.System)
+    var unlockAllTechniques by mutableStateOf(false)
     var pace by mutableStateOf(1) // 0 gentle, 1 standard, 2 intense
     val notifications = mutableStateListOf(true, true, true, true)
     var systemRecognition by mutableStateOf(false)
@@ -135,7 +136,7 @@ class AppViewModel : ViewModel() {
         techniques.filter { it !in integrated && practiceCount(it) > 0 }.forEach { integrated.add(it) }
     }
 
-    fun isUnlocked(t: Technique): Boolean = t in Program.unlocked(programDay)
+    fun isUnlocked(t: Technique): Boolean = unlockAllTechniques || t in Program.unlocked(programDay) || practiceCount(t) > 0
 
     fun practicedOn(date: LocalDate): List<Skill> =
         log.filter { it.date == date }.map { it.technique.skill }.distinct()

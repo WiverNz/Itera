@@ -32,7 +32,7 @@ internal fun SystemBarAppearance(dark: Boolean) {
     }
 }
 
-/** Focus, evening reflection and day complete always use the night palette. */
+/** Focus and day complete always use the night palette. */
 @Composable
 fun NightSurface(content: @Composable () -> Unit) {
     IteraTheme(dark = true, content = content)

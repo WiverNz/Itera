@@ -1,5 +1,9 @@
 # Functional requirements
 
+## Usability follow-up (2026-12-07)
+
+FR-10/11: the optional Unlock all techniques preference grants immediate manual access without curriculum or progress changes. FR-36 includes this default-off Program setting. Breathing remains an independent support tool: gentle no-hold pacing or four-phase Box Breathing, with no training credit.
+
 Each requirement links to the document that specifies it fully. `FR-` ids are referenced by issue acceptance criteria and by the test matrix.
 
 ## Daily training plan

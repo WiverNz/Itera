@@ -22,7 +22,9 @@ sealed interface ActivityResult {
     data class Eisenhower(
         val items: List<EisenhowerItem>,
         // the "Do now" item carried into the next step
-        val chosenItemId: String?
+        val chosenItemId: String?,
+        // Unsorted entry draft; optional so existing stored payloads remain readable.
+        val entryText: String? = null
     ) : ActivityResult
 
     data class Feynman(

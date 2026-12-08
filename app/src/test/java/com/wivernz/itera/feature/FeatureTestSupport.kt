@@ -147,7 +147,8 @@ fun EngineHarness.reflectionViewModel(activityId: Long) = tracked(
         complete,
         skip,
         saveDraft,
-        analytics
+        analytics,
+        com.wivernz.itera.TestLogger()
     )
 )
 

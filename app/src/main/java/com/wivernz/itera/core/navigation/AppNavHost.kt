@@ -160,7 +160,7 @@ fun AppNavHost(
             composable<You> { destination(You, actions) }
             composable<Prediction> { destination(it.toRoute<Prediction>(), actions) }
             composable<PredictionHistory> { destination(PredictionHistory, actions) }
-            composable<BreathingPause> { NightSurface { destination(BreathingPause, actions) } }
+            composable<BreathingPause> { destination(BreathingPause, actions) }
             composable<Library> { destination(Library, actions) }
             composable<History> { destination(History, actions) }
             composable<HistoryDate> { destination(it.toRoute<HistoryDate>(), actions) }
@@ -189,7 +189,7 @@ fun AppNavHost(
                 destination(entry.toRoute<Combination>(), actions)
             }
             composable<Reflection> { entry ->
-                NightSurface { destination(entry.toRoute<Reflection>(), actions) }
+                destination(entry.toRoute<Reflection>(), actions)
             }
             composable<TechniqueDetail> { entry ->
                 destination(entry.toRoute<TechniqueDetail>(), actions)

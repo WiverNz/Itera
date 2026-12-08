@@ -1,5 +1,9 @@
 # Technique unlock rules
 
+## Usability follow-up (2026-12-07)
+
+You → Program → Unlock all techniques is a default-off DataStore preference. Library, technique detail, manual practice creation and Prediction Testing use it for access. Toggling it never writes technique-state rows, completion records or program-day values. The daily curriculum remains unchanged. Disabling restores ordinary gates for unpractised techniques. A genuine completed manual introduction earns its ordinary permanent unlock and mastery, preserving the existing rule that met techniques do not become locked again.
+
 Deterministic and local (PRD: "Unlocking should initially be deterministic and local").
 
 ## 1. Rule

@@ -81,7 +81,7 @@ Layout is a `Column` with `screenInsets()`, `padding(horizontal = 24, vertical =
 
 ## 5. Evening reflection - `ReflectionScreen` (Reflection.kt)
 
-Night surface. `ScreenColumn(gap = 22)`.
+Uses the selected application theme (2026-12-07 usability request). `ScreenColumn(gap = 22)`.
 
 | Element | Spec |
 | --- | --- |

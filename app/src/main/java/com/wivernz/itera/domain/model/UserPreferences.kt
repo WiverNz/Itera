@@ -24,7 +24,8 @@ data class UserPreferences(
     /** ADR-0022: the user agreed to the system speech recogniser where no on-device one exists. */
     val systemRecognitionAllowed: Boolean = false,
     /** ADR-0022: the installed recognition service the user chose and agreed to (flattened ComponentName). */
-    val selectedRecognizer: String? = null
+    val selectedRecognizer: String? = null,
+    val unlockAllTechniques: Boolean = false
 ) {
     init {
         require(currentProgramDay >= 1)

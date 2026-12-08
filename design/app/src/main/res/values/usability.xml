@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unlock_all_title">Unlock all techniques</string>
+    <string name="unlock_all_description">Access all techniques without completing the previous exercises.</string>
+    <string name="breath_box">Box Breathing</string>
+    <string name="breath_gentle">Gentle breathing</string>
+    <string name="breath_box_how">Breathe in for 4 seconds, hold for 4, breathe out for 4, and hold for 4. Repeat with the guide. Try it during a quiet break or before starting work.</string>
+    <string name="breath_gentle_how">Breathe in gently for 4 seconds, then out for 4, without holds. Use the guide for a short pause between tasks.</string>
+    <string name="breath_hold_in">Hold gently after breathing in</string>
+    <string name="breath_hold_out">Hold gently after breathing out</string>
+</resources>

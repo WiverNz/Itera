@@ -91,15 +91,6 @@ import kotlin.time.Duration.Companion.milliseconds
 fun TrainScreen(state: TrainUiState, onEvent: (TrainUiEvent) -> Unit) {
     val c = Itera.colors
     val list = rememberLazyListState()
-    var positioned by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(state.loading, state.nodes) {
-        if (!positioned && !state.loading && state.nodes.isNotEmpty()) {
-            // Keep one preceding row as context; bounded by the available scroll range.
-            val index = state.nodes.indexOfFirst { it.state == TrainNodeState.TODAY }
-            if (index > 1) list.scrollToItem(3 + index - 1)
-            positioned = true
-        }
-    }
     LazyColumn(
         state = list,
         modifier = Modifier.fillMaxSize().background(c.bg).screenInsets().testTag("Train"),
@@ -111,6 +102,16 @@ fun TrainScreen(state: TrainUiState, onEvent: (TrainUiEvent) -> Unit) {
         }
         item {
             Text(stringResource(R.string.train_sub), style = Itera.type.body, color = c.ink2)
+            LinkRow(
+                icon = IteraIcons.DeepWork,
+                title = stringResource(
+                    R.string.breath_title
+                ),
+                sub = stringResource(R.string.breath_sub),
+                onClick = {
+                    onEvent(TrainUiEvent.Breathing)
+                }
+            )
             Spacer(Modifier.height(18.dp))
         }
         item {
@@ -254,16 +255,6 @@ fun TrainScreen(state: TrainUiState, onEvent: (TrainUiEvent) -> Unit) {
                 sub = stringResource(R.string.prediction_return),
                 onClick = {
                     onEvent(TrainUiEvent.Experiments)
-                }
-            )
-            LinkRow(
-                icon = IteraIcons.DeepWork,
-                title = stringResource(
-                    R.string.breath_title
-                ),
-                sub = stringResource(R.string.breath_sub),
-                onClick = {
-                    onEvent(TrainUiEvent.Breathing)
                 }
             )
         }

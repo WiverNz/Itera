@@ -102,6 +102,7 @@ fun TrainScreen(
     ScreenColumn(gap = 18.dp) {
         Text(stringResource(R.string.train_title), style = Itera.type.display, color = c.ink)
         Text(stringResource(R.string.train_sub), style = Itera.type.body, color = c.ink2)
+        LinkRow(IteraIcons.DeepWork, stringResource(R.string.breath_title), stringResource(R.string.breath_sub), onBreathing)
         listOf(Technique.Environment, Technique.Prediction).filter { vm.isUnlocked(it) && vm.practiceCount(it) == 0 }.forEach { t ->
             IteraButton(stringResource(t.title), { onTechnique(t) })
         }
@@ -176,7 +177,6 @@ fun TrainScreen(
             }
         }
         LinkRow(IteraIcons.Prediction, stringResource(R.string.prediction_history), stringResource(R.string.prediction_return), onExperiments)
-        LinkRow(IteraIcons.DeepWork, stringResource(R.string.breath_title), stringResource(R.string.breath_sub), onBreathing)
         LinkRow(IteraIcons.Eisenhower, stringResource(R.string.train_library), stringResource(R.string.train_library_sub, Technique.entries.size, unlocked), onLibrary)
     }
 }

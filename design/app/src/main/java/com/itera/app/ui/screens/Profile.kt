@@ -124,6 +124,8 @@ fun ProfileScreen(vm: AppViewModel, onReset: (Boolean) -> Unit = {}) {
         }
 
         Group(stringResource(R.string.sec_program)) {
+            SwitchRow(stringResource(R.string.unlock_all_title), vm.unlockAllTechniques, Skill.Habits.colors(c.isDark).content, sub = stringResource(R.string.unlock_all_description), onChange = { vm.unlockAllTechniques = it })
+            Divider()
             Column(Modifier.padding(top = 14.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(R.string.pace), style = Itera.type.body.copy(fontWeight = FontWeight.Medium), color = c.ink)
                 Text(stringResource(when(vm.pace) { 0 -> R.string.pace_gentle_hint; 2 -> R.string.pace_intense_hint; else -> R.string.pace_standard_hint }), style = Itera.type.caption, color = c.ink2)

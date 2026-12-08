@@ -45,6 +45,7 @@ class DataStorePreferencesRepository @Inject constructor(
             prefs[timeBudgetKey] = value.timeBudget.name
             prefs[paceKey] = value.pace.name
             prefs[themeKey] = value.theme.name
+            prefs[unlockAllTechniquesKey] = value.unlockAllTechniques
             prefs[notifyMorningKey] = value.notifyMorning
             prefs[notifyFocusKey] = value.notifyFocus
             prefs[notifyReviewsKey] = value.notifyReviews
@@ -118,6 +119,7 @@ class DataStorePreferencesRepository @Inject constructor(
         timeBudget = enumValue(prefs[timeBudgetKey], TimeBudget.STANDARD),
         pace = enumValue(prefs[paceKey], ProgramPace.STANDARD),
         theme = enumValue(prefs[themeKey], ThemePreference.SYSTEM),
+        unlockAllTechniques = prefs[unlockAllTechniquesKey] ?: false,
         notifyMorning = prefs[notifyMorningKey] ?: true,
         notifyFocus = prefs[notifyFocusKey] ?: true,
         notifyReviews = prefs[notifyReviewsKey] ?: true,

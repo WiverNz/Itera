@@ -3,6 +3,9 @@
 package com.wivernz.itera.feature.exercise.eisenhower
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -11,6 +14,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.SavedStateHandle
 import com.wivernz.itera.core.designsystem.theme.IteraTheme
@@ -61,6 +65,26 @@ class EisenhowerViewModelTest {
         val sorting = vm.state.value
         assertEquals(5, sorting.board.items.size)
         assertEquals("1", sorting.board.selectedId)
+    }
+
+    @Test fun unsortedMultilineDraftSurvivesFreshSavedState() {
+        val id = h.plant("eisenhower_matrix", ExerciseType.EISENHOWER)
+        val vm = h.eisenhowerViewModel(id)
+        vm.state.await { !it.loading }
+        vm.setEntry(TASKS)
+        vm.flushDraft()
+        eventually {
+            (runBlocking { h.plans.draft(id) } as? ActivityResult.Eisenhower)?.takeIf {
+                it.entryText ==
+                    TASKS
+            }
+        }
+        val restored = h.eisenhowerViewModel(id)
+        restored.state.await { !it.loading }
+        assertEquals(TASKS, restored.state.value.entryText)
+        assertTrue(restored.state.value.entering)
+        restored.startSorting()
+        assertEquals(5, restored.state.value.board.items.size)
     }
 
     @Test fun placementAutoAdvancesAndTheLastPlacementClearsSelection() {
@@ -137,6 +161,26 @@ class EisenhowerScreenTest {
     @get:Rule val compose = createComposeRule()
 
     @Before fun setup() = reduceMotion()
+
+    @Test fun entryUsesNewlineImeAndKeepsLineBreaks() {
+        var state by mutableStateOf(EisenhowerUiState(loading = false))
+        compose.setContent {
+            IteraTheme {
+                EisenhowerScreen(state, {
+                    state = state.copy(entryText = it)
+                }, {}, EisenhowerActions({}, {}, {}), {}, {})
+            }
+        }
+        compose.onNodeWithTag("EisenhowerEntry").assert(
+            SemanticsMatcher.expectValue(
+                SemanticsProperties.ImeAction,
+                androidx.compose.ui.text.input.ImeAction.Default
+            )
+        ).performTextInput("First task\nSecond task\nThird task\nFourth task")
+        assertEquals(4, state.entryCount)
+        assertEquals("First task\nSecond task\nThird task\nFourth task", state.entryText)
+        assertTrue(state.entering)
+    }
 
     private fun show(
         state: EisenhowerUiState,

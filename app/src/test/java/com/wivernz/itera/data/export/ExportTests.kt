@@ -163,7 +163,8 @@ class ExportJournalUseCaseTest {
                 h.ensureToday,
                 h.complete,
                 h.tx,
-                h.clock
+                h.clock,
+                h.prefs
             )
             val ready = service.save(
                 service.open().copy(

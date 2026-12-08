@@ -20,8 +20,11 @@ sealed interface ActivityResultDto {
 
     @Serializable
     @SerialName("eisenhower")
-    data class Eisenhower(val items: List<EisenhowerItemDto>, val chosenItemId: String?) :
-        ActivityResultDto
+    data class Eisenhower(
+        val items: List<EisenhowerItemDto>,
+        val chosenItemId: String?,
+        val entryText: String? = null
+    ) : ActivityResultDto
 
     @Serializable
     @SerialName("feynman")

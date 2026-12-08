@@ -95,7 +95,8 @@ class DebugDemoDataLoader @Inject constructor(
                 com.wivernz.itera.domain.progress.ObserveTechniqueProgressUseCase(
                     progress,
                     states,
-                    catalog
+                    catalog,
+                    preferences
                 ),
                 com.wivernz.itera.domain.progress.ObserveProgressUseCase(
                     progress,

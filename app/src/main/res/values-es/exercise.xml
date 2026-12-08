@@ -45,7 +45,7 @@
     <string name="fey_topic">Tema</string>
     <string name="fey_from_list">De tu lista de aprendizaje</string>
     <string name="fey_change">Cambiar tema</string>
-    <string name="fey_instruction">Explícaselo a un niño curioso de 12 años. Si usas un término, defínelo.</string>
+    <string name="fey_instruction">Explica la idea a alguien que no la conozca. Usa palabras sencillas y aclara los términos que necesites. Fíjate en qué partes te cuesta explicar.</string>
     <string name="fey_your_expl">Tu explicación</string>
     <string name="fey_hint">Empieza con la frase verdadera más simple que puedas.</string>
     <string name="fey_no_notes">Sin apuntes ni búsquedas</string>
@@ -114,7 +114,7 @@
     <string name="focus_channel_desc">Muestra el temporizador de concentración en curso</string>
     <string name="focus_notification_paused">En pausa</string>
     <string name="eis_entry_title">¿Qué tienes pendiente?</string>
-    <string name="eis_entry_sub">Escribe de 5 a 7 tareas reales, una por línea.</string>
+    <string name="eis_entry_sub">Escribe entre 4 y 7 tareas reales, una por línea. Después las ordenarás para decidir por dónde empezar.</string>
     <string name="eis_entry_hint">Una tarea por línea</string>
     <string name="eis_entry_cta">Ordenarlas</string>
     <string name="eis_pick_first">Primero elige una tarea</string>

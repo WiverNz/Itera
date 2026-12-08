@@ -8,34 +8,34 @@
     <string name="error_content_missing">Este contenido no está disponible.</string>
     <string name="error_export">No se pudo exportar. Comprueba el espacio disponible e inténtalo de nuevo.</string>
 <string name="t_two_name">Regla de los 2 minutos</string>
-<string name="t_two_task">Mira tus pendientes. Encuentra dos tareas de menos de dos minutos y termínalas ahora.</string>
+<string name="t_two_task">Anota dos tareas que lleven poco tiempo. Hazlas y márcalas al terminar. Si alguna necesita más tiempo, resérvale un rato después.</string>
 <string name="t_pomodoro_name">Pomodoro</string>
-<string name="t_pomodoro_task">Elige una tarea. Trabaja en ella 25 minutos sin cambiar de tarea y luego tómate un descanso real de 5 minutos.</string>
+<string name="t_pomodoro_task">Elige una tarea y dedícale 25 minutos sin cambiar a otra cosa. Descansa cinco minutos. Después de cuatro rondas, haz una pausa más larga.</string>
 <string name="t_eisenhower_name">Matriz de Eisenhower</string>
-<string name="t_eisenhower_task">Reparte todo lo que tienes entre manos en cuatro cuadrantes. Luego elige una tarea de «Hacer ya».</string>
+<string name="t_eisenhower_task">Escribe una tarea por línea. Coloca cada una en Hacer ahora, Programar, Delegar o Descartar. Después elige una de Hacer ahora para empezar.</string>
 <string name="t_five_name">Regla de los 5 segundos</string>
 <!-- Spoken countdown, not a numeric range; preserve prototype copy. -->
-    <string name="t_five_task" tools:ignore="TypographyDashes">Elige algo que estés posponiendo. Cuenta en voz alta 5-4-3-2-1 y en el 1 da el primer paso físico.</string>
+    <string name="t_five_task" tools:ignore="TypographyDashes">Elige algo que estés aplazando. Cuenta 5-4-3-2-1 y, al llegar a uno, da el primer paso. No hace falta terminar toda la tarea ahora.</string>
 <string name="t_stack_name">Encadenar hábitos</string>
-<string name="t_stack_task">Completa: «Después de [acción habitual], haré [acción pequeña]». Si te sirve, deja lo necesario a mano: un libro junto al sillón o una libreta junto a la taza. Prueba la acción en la próxima oportunidad.</string>
+<string name="t_stack_task">Completa: «Después de [rutina habitual], haré [acción pequeña]». Elige un momento claro y prueba la nueva acción la próxima vez que ocurra.</string>
 <string name="t_feynman_name">Técnica Feynman</string>
-<string name="t_feynman_task">Elige un tema que estés aprendiendo y explícalo con palabras sencillas, como a un niño curioso de 12 años. Sin apuntes.</string>
+<string name="t_feynman_task">Elige un tema y explícalo sin apuntes ni palabras técnicas. Revisa la explicación, encuentra una parte poco clara y vuelve a escribirla de forma más sencilla.</string>
 <string name="t_twolist_name">Estrategia de las dos listas</string>
-<string name="t_twolist_task">Escribe tus metas. Quédate con las tres principales. Pasa el resto a una lista de «Ahora no» y no la toques esta semana.</string>
+<string name="t_twolist_task">Anota tus objetivos y elige los tres más importantes ahora. Pasa los demás a Ahora no y no los incluyas en tus planes de esta semana.</string>
 <string name="t_deep_name">Trabajo profundo</string>
-<string name="t_deep_task">Reserva 50 minutos para una tarea exigente. Cierra todo lo demás y silencia el móvil.</string>
+<string name="t_deep_task">Elige una tarea exigente y reserva 50 minutos. Cierra las pestañas que no necesites y silencia las interrupciones evitables. Trabaja hasta que termine el temporizador y luego descansa.</string>
 <string name="t_pareto_name">Principio 80/20</string>
-<string name="t_pareto_task">Toma tu tarea más importante. Enumera sus pasos y marca el que más la hace avanzar. Empieza por ahí.</string>
+<string name="t_pareto_task">Elige un objetivo o una tarea y anota los pasos posibles. Marca el que creas que más mejorará el resultado y empieza por él.</string>
 <string name="t_spaced_name">Repetición espaciada</string>
-<string name="t_spaced_task">Elige algo que hayas aprendido esta semana. Recuérdalo ahora de memoria y luego comprueba qué se te escapó.</string>
+<string name="t_spaced_task">Elige un dato o una idea. Escribe lo que recuerdas sin consultar nada y después compruébalo. En los próximos repasos tendrás otra ocasión de recordarlo sin ayuda.</string>
 <string name="t_diet_name">Dieta informativa</string>
-<string name="t_diet_task">Elige una fuente de distracción o una app. Añade un obstáculo reversible: mueve el acceso directo o cierra la sesión. Mantén disponibles las funciones esenciales, los contactos de emergencia y las herramientas de accesibilidad. Observa si ayuda en la próxima oportunidad.</string>
+<string name="t_diet_task">Elige una app o un contenido que te distraiga. Mueve su acceso directo o cierra la sesión, sin bloquear herramientas esenciales. Prueba el cambio y observa si te ayuda a seguir con tu tarea.</string>
 <string name="t_premortem_name">Premortem</string>
-<string name="t_premortem_task">Imagina que dentro de seis meses tu proyecto ha fracasado por completo. Anota por qué y elige un paso para reducir hoy el mayor riesgo.</string>
+<string name="t_premortem_task">Elige un proyecto o plan. Imagina que no ha funcionado y anota las posibles causas. Escoge un riesgo y una acción que puedas hacer ahora para reducirlo.</string>
 <string name="t_onepct_name" formatted="false">Mejora del 1 %</string>
-<string name="t_onepct_task" formatted="false">Facilita el inicio de una tarea habitual. Si te sirve, esta noche abre una plantilla vacía o prepara el material para el primer paso. La próxima vez, observa qué ayudó y qué siguió dificultándolo. Preparar y realizar la tarea son acciones distintas.</string>
+<string name="t_onepct_task" formatted="false">Elige una tarea habitual y una pequeña mejora. Ponla en práctica. La próxima vez, observa qué ha ayudado y qué cambiarías.</string>
 <string name="t_reflect_name">Reflexión diaria</string>
-<string name="t_reflect_task">Responde a tres preguntas: qué salió bien, qué no y qué cambiarás mañana.</string>
+<string name="t_reflect_task">Cuenta qué salió bien, qué no y qué quieres cambiar mañana. Puedes elegir sugerencias, escribir tus respuestas o combinar ambas cosas. También puedes omitirlo hoy.</string>
 <string name="activity_program">Ahora · %1$d min</string>
 <string name="activity_combination">Ahora · ~%1$d min</string>
 <string name="activity_review">Repaso de hoy · %1$d min · del día %2$d</string>
@@ -56,7 +56,7 @@
     <string name="train_library">Biblioteca</string>
     <string name="train_library_sub">%1$d técnicas · %2$d desbloqueadas</string>
     <string name="library_title">Biblioteca</string>
-    <string name="library_sub">Las %1$d técnicas. Tu programa las desbloquea en orden, pero puedes echar un vistazo a cualquiera.</string>
+    <string name="library_sub">Explora las %1$d técnicas. Sigue el programa o desbloquéalas todas en Tú → Programa.</string>
     <string name="filter_all">Todas</string>
     <string name="detail_why">Por qué ayuda</string>
     <string name="detail_level">Tu nivel</string>

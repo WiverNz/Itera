@@ -196,7 +196,7 @@
     <string name="fey_topic_value">Erkläre, was Persistenz in Redis ist</string>
     <string name="fey_from_list">Aus deiner Lernliste</string>
     <string name="fey_change">Thema ändern</string>
-    <string name="fey_instruction">Erkläre es einem neugierigen Zwölfjährigen. Wenn du einen Fachbegriff nutzt, erkläre ihn.</string>
+    <string name="fey_instruction">Erkläre die Idee jemandem, der sie noch nicht kennt. Verwende einfache Worte und erläutere nötige Fachbegriffe. Achte darauf, welche Stellen dir schwerfallen.</string>
     <string name="fey_your_expl">Deine Erklärung</string>
     <string name="fey_hint">Beginne mit dem einfachsten Satz, der stimmt.</string>
     <string name="fey_no_notes">Keine Notizen, kein Nachschlagen</string>
@@ -271,7 +271,7 @@
     <string name="train_library">Bibliothek</string>
     <string name="train_library_sub">Alle %1$d Techniken · %2$d freigeschaltet</string>
     <string name="library_title">Bibliothek</string>
-    <string name="library_sub">Alle %1$d Techniken. Dein Programm schaltet sie der Reihe nach frei - reinschauen kannst du in jede.</string>
+    <string name="library_sub">Entdecke alle %1$d Techniken. Folge dem Programm oder schalte sie unter Du → Programm alle frei.</string>
     <string name="filter_all">Alle</string>
     <string name="not_started">Noch nicht begonnen</string>
     <string name="detail_why">Warum es hilft</string>
@@ -344,74 +344,74 @@
     </plurals>
 
     <string name="t_two_name">2-Minuten-Regel</string>
-    <string name="t_two_short">Erledige Kleinkram, bevor er sich stapelt.</string>
-    <string name="t_two_why">Wenn etwas weniger als zwei Minuten dauert, mach es sofort. Kleine Aufgaben sind schnell erledigt und teuer im Kopf.</string>
-    <string name="t_two_task">Schau auf deine aktuellen To-dos. Finde zwei Aufgaben, die unter zwei Minuten dauern - und erledige sie jetzt.</string>
+    <string name="t_two_short">Erledige Kleinigkeiten, bevor sie sich ansammeln.</string>
+    <string name="t_two_why">Die Zwei-Minuten-Regel passt zu kleinen Aufgaben, die du sonst im Kopf behalten müsstest. Dauert etwas höchstens zwei Minuten, erledige es gleich: etwa eine kurze Nachricht beantworten oder eine Tasse wegräumen.</string>
+    <string name="t_two_task">Notiere zwei kurze Aufgaben. Erledige sie und hake sie danach ab. Braucht eine länger, plane dafür später Zeit ein.</string>
 
     <string name="t_pomodoro_name">Pomodoro</string>
-    <string name="t_pomodoro_short">Arbeite in 25-Minuten-Sprints mit echten Pausen.</string>
-    <string name="t_pomodoro_why">Ein Timer macht aus „daran arbeiten“ eine kleine Einheit, die du abschließen kannst. Kurze Pausen halten die Aufmerksamkeit frisch.</string>
-    <string name="t_pomodoro_task">Wähle eine Aufgabe. Arbeite 25 Minuten ohne Wechsel daran, dann mach eine echte 5-Minuten-Pause.</string>
+    <string name="t_pomodoro_short">Arbeite an einer Sache und mache dann Pause.</string>
+    <string name="t_pomodoro_why">Du wechselst ständig zwischen Aufgaben? Pomodoro gibt dir eine feste Arbeitszeit mit anschließender Pause. Schreibe zum Beispiel 25 Minuten an einer E-Mail und gehe danach fünf Minuten vom Bildschirm weg.</string>
+    <string name="t_pomodoro_task">Wähle eine Aufgabe und arbeite 25 Minuten daran, ohne zu wechseln. Mache dann fünf Minuten Pause. Nach vier Runden folgt eine längere Pause.</string>
 
     <string name="t_eisenhower_name">Eisenhower-Matrix</string>
-    <string name="t_eisenhower_short">Sortiere nach Wichtigkeit, nicht nach Lärm.</string>
-    <string name="t_eisenhower_why">Dringendes schreit, Wichtiges selten. Nach beidem zu sortieren zeigt, was deine besten Stunden verdient.</string>
-    <string name="t_eisenhower_task">Verteile alles, was ansteht, auf vier Felder. Dann wähle eine Aufgabe aus „Sofort erledigen“.</string>
+    <string name="t_eisenhower_short">Entscheide, was jetzt dran ist und was warten kann.</string>
+    <string name="t_eisenhower_why">Zu viele Aufgaben auf einmal? Ordne sie danach, wie wichtig und wie dringend sie sind. Eine heute fällige Rechnung gehört zu Jetzt erledigen; die Vorbereitung auf ein Gespräch nächsten Monat kannst du einplanen.</string>
+    <string name="t_eisenhower_task">Schreibe jede Aufgabe in eine eigene Zeile. Ordne sie Jetzt erledigen, Einplanen, Delegieren oder Weglassen zu. Wähle anschließend eine Aufgabe aus Jetzt erledigen.</string>
 
     <string name="t_five_name">5-Sekunden-Regel</string>
-    <string name="t_five_short">Zähl 5-4-3-2-1 und leg los, bevor Zweifel kommen.</string>
-    <string name="t_five_why">Zögern wächst mit jeder Sekunde. Der Countdown gibt deinem Gehirn ein klares Startsignal, bevor Ausreden auftauchen.</string>
-    <string name="t_five_task">Wähle etwas, das du aufschiebst. Zähl laut 5-4-3-2-1 und mach bei 1 den ersten körperlichen Schritt.</string>
+    <string name="t_five_short">Komme mit einem Countdown ins Handeln.</string>
+    <string name="t_five_why">Du weißt, was zu tun ist, schiebst den Anfang aber auf? Zähle von fünf herunter und mache dann einen kleinen konkreten Schritt. Öffne zum Beispiel das Dokument, an dem du schreiben möchtest.</string>
+    <string name="t_five_task">Wähle eine aufgeschobene Aufgabe. Zähle 5-4-3-2-1 und mache bei eins den ersten kleinen Schritt. Du musst nicht sofort die ganze Aufgabe erledigen.</string>
 
     <string name="t_stack_name">Habit Stacking</string>
-    <string name="t_stack_short">Verknüpfe eine neue Gewohnheit mit einer bestehenden.</string>
-    <string name="t_stack_why">Eine vertraute Handlung kann eine kleine neue Gewohnheit auslösen. Wenn das Nötige bereitliegt, fällt der nächste Schritt leichter.</string>
-    <string name="t_stack_task">Ergänze: „Nach [vertrauter Handlung] werde ich [kleine Handlung].“ Lege bei Bedarf vorher alles bereit: ein Buch am Sessel oder ein Notizbuch neben der Tasse. Probiere die Handlung bei der nächsten Gelegenheit.</string>
+    <string name="t_stack_short">Verknüpfe eine kleine Gewohnheit mit einer Routine.</string>
+    <string name="t_stack_why">Eine vertraute Routine kann dich an eine neue Handlung erinnern. Lies zum Beispiel nach dem morgendlichen Tee eine Seite. Halte die neue Handlung so klein, dass sie gut in deinen Alltag passt.</string>
+    <string name="t_stack_task">Ergänze: „Nachdem ich [vertraute Routine], werde ich [kleine Handlung].“ Wähle einen klaren Auslöser und probiere die Verbindung beim nächsten Mal aus.</string>
 
     <string name="t_feynman_name">Feynman-Methode</string>
-    <string name="t_feynman_short">Erkläre es einfach und finde heraus, was du nicht weißt.</string>
-    <string name="t_feynman_why">Wer in einfachen Worten erklärt, sieht genau, wo das eigene Verständnis Lücken hat.</string>
-    <string name="t_feynman_task">Wähle ein Thema, das du gerade lernst, und erkläre es in einfachen Worten wie einem neugierigen Zwölfjährigen. Ohne Notizen.</string>
+    <string name="t_feynman_short">Erkläre eine Idee und finde offene Fragen.</string>
+    <string name="t_feynman_why">Ein Thema kommt dir bekannt vor, lässt sich aber schwer erklären? Versuche es mit einfachen Worten. Erkläre etwa einen Haushaltsplan jemandem, der noch nie einen erstellt hat. Wo du ins Stocken gerätst, lohnt sich ein zweiter Blick.</string>
+    <string name="t_feynman_task">Wähle ein Thema und erkläre es ohne Notizen oder Fachsprache. Prüfe danach deine Erklärung und formuliere eine unklare Stelle einfacher.</string>
 
     <string name="t_twolist_name">Zwei-Listen-Strategie</string>
-    <string name="t_twolist_short">Entscheide, was du bewusst gerade nicht tust.</string>
-    <string name="t_twolist_why">Zu entscheiden, was du nicht tust, schützt deinen Fokus für die wenigen Ziele, die wirklich zählen.</string>
-    <string name="t_twolist_task">Schreib deine Ziele auf. Behalte die wichtigsten drei. Den Rest verschiebst du auf eine „Nicht jetzt“-Liste und lässt sie diese Woche liegen.</string>
+    <string name="t_twolist_short">Setze wenige Prioritäten und lasse anderes ruhen.</string>
+    <string name="t_twolist_why">Zwei Listen helfen, wenn zu viele Ziele um deine Zeit konkurrieren. Behalte drei Prioritäten und verschiebe den Rest auf Nicht jetzt. Kümmere dich etwa diese Woche um eine Bewerbung und später um die neue Zimmereinrichtung.</string>
+    <string name="t_twolist_task">Notiere deine Ziele und wähle die drei wichtigsten für jetzt. Verschiebe die übrigen auf Nicht jetzt und plane sie diese Woche nicht ein.</string>
 
     <string name="t_deep_name">Deep Work</string>
-    <string name="t_deep_short">Lange, geschützte Blöcke für schwierige Aufgaben.</string>
-    <string name="t_deep_why">Schwierige Probleme brauchen lange, ungestörte Aufmerksamkeit. Sie bewusst zu schützen ist trainierbar.</string>
-    <string name="t_deep_task">Blocke 50 Minuten für eine anspruchsvolle Aufgabe. Schließ alles andere und stell das Handy stumm.</string>
+    <string name="t_deep_short">Reserviere ungestörte Zeit für eine schwere Aufgabe.</string>
+    <string name="t_deep_why">Manche Aufgaben brauchen Zeit zum Nachdenken ohne ständige Unterbrechungen. Nutze konzentrierte Arbeitszeit etwa für die Gliederung eines Berichts oder ein kniffliges Programmierproblem. Lege vorher fest, woran du arbeiten willst.</string>
+    <string name="t_deep_task">Wähle eine anspruchsvolle Aufgabe und reserviere 50 Minuten. Schließe unnötige Tabs und schalte vermeidbare Störungen aus. Arbeite bis zum Signal daran und mache dann Pause.</string>
 
     <string name="t_pareto_name">80/20-Prinzip</string>
-    <string name="t_pareto_short">Finde die wenigen Schritte, die den Großteil bringen.</string>
-    <string name="t_pareto_why">Meist bringt ein kleiner Teil der Handlungen den Großteil des Ergebnisses. Wer ihn zuerst findet, spart Stunden.</string>
-    <string name="t_pareto_task">Nimm deine wichtigste Aufgabe. Liste die Schritte auf und markiere den, der am meisten bewirkt. Fang dort an.</string>
+    <string name="t_pareto_short">Finde den Schritt mit dem größten Nutzen.</string>
+    <string name="t_pareto_why">Wenn du nicht alles schaffen kannst, suche die Schritte, die am meisten zum Ergebnis beitragen. Bei einer Präsentation bringt eine klare Kernaussage vielleicht mehr als perfekte Folien. 80/20 ist eine Faustregel, keine genaue Berechnung.</string>
+    <string name="t_pareto_task">Wähle ein Ziel oder eine Aufgabe und notiere mögliche Schritte. Markiere den Schritt, der voraussichtlich am meisten zum Ergebnis beiträgt. Beginne damit.</string>
 
     <string name="t_spaced_name">Verteilte Wiederholung</string>
-    <string name="t_spaced_short">Kehre in wachsenden Abständen zum Gelernten zurück.</string>
-    <string name="t_spaced_why">Erinnerungen verblassen schnell, aber jedes gut getimte Abrufen macht sie haltbarer.</string>
-    <string name="t_spaced_task">Wähle etwas, das du diese Woche gelernt hast. Ruf es jetzt aus dem Gedächtnis ab und prüfe dann, was fehlt.</string>
+    <string name="t_spaced_short">Rufe Gelerntes ab und wiederhole es später.</string>
+    <string name="t_spaced_why">Verteiltes Wiederholen eignet sich für Wissen, das du länger behalten möchtest. Versuche dich erst zu erinnern und schaue dann nach. Erkläre etwa heute ein neues Wort und rufe es bei der nächsten Wiederholung erneut ab.</string>
+    <string name="t_spaced_task">Wähle einen Fakt oder eine Idee. Schreibe aus dem Gedächtnis auf, was du weißt, und prüfe es danach. Bei späteren Wiederholungen versuchst du es erneut ohne Hilfe.</string>
 
     <string name="t_diet_name">Informationsdiät</string>
-    <string name="t_diet_short">Wähle bewusst, was du konsumierst.</string>
-    <string name="t_diet_why">Was du konsumierst, prägt, worüber du nachdenkst. Bewusst gewählte Quellen machen Aufmerksamkeit frei.</string>
-    <string name="t_diet_task">Wähle einen ablenkenden Feed oder eine App. Schaffe eine umkehrbare Hürde: verschiebe die Verknüpfung oder melde dich ab. Wichtige Funktionen, Notfallkontakte und Bedienungshilfen bleiben erreichbar. Beobachte beim nächsten Mal, ob es hilft.</string>
+    <string name="t_diet_short">Mache Ablenkungen weniger leicht erreichbar.</string>
+    <string name="t_diet_why">Wenn Feeds oder Meldungen dich immer wieder ablenken, reduziere eine dieser Quellen. Entferne zum Beispiel die Nachrichten-App vom Startbildschirm. Informationen und Hilfsmittel, die du brauchst, bleiben erreichbar.</string>
+    <string name="t_diet_task">Wähle einen ablenkenden Feed oder eine App. Verschiebe die Verknüpfung oder melde dich ab. Lass wichtige Hilfsmittel zugänglich und beobachte, ob dir die Änderung beim Arbeiten hilft.</string>
 
     <string name="t_premortem_name">Premortem</string>
-    <string name="t_premortem_short">Stell dir das Scheitern vor - und verhindere es.</string>
-    <string name="t_premortem_why">Wer sich das Scheitern vorab vorstellt, macht Risiken greifbar, solange noch Zeit zum Handeln ist.</string>
-    <string name="t_premortem_task">Stell dir vor, dein Projekt ist in sechs Monaten komplett gescheitert. Schreib die Gründe auf und wähle einen Schritt, der heute das größte Risiko senkt.</string>
+    <string name="t_premortem_short">Erkenne mögliche Probleme, bevor sie auftreten.</string>
+    <string name="t_premortem_why">Stelle dir vor Beginn eines Vorhabens vor, es sei schiefgegangen. Welche konkreten Gründe könnte es geben? Bei einer Reise wäre das etwa ein verpasster Anschluss; mehr Umsteigezeit könnte dieses Risiko verringern.</string>
+    <string name="t_premortem_task">Benenne ein Vorhaben und stelle dir vor, es sei gescheitert. Notiere mögliche Gründe. Wähle ein Risiko und einen Schritt, mit dem du es jetzt verringern kannst.</string>
 
     <string name="t_onepct_name" formatted="false">1 % besser</string>
-    <string name="t_onepct_short">Verbessere jeden Tag eine kleine Sache.</string>
-    <string name="t_onepct_why">Kleine Änderungen können Wiederholung erleichtern. Eine Hürde zu entfernen lässt sich ausprobieren, ohne den ganzen Alltag umzustellen.</string>
-    <string name="t_onepct_task" formatted="false">Erleichtere den Einstieg in eine wiederkehrende Aufgabe. Öffne bei Bedarf heute Abend eine leere Vorlage oder lege Material für den ersten Schritt bereit. Beobachte beim nächsten Mal, was half und was noch im Weg stand. Vorbereitung und Ausführung sind getrennte Handlungen.</string>
+    <string name="t_onepct_short">Erleichtere dir eine wiederkehrende Aufgabe.</string>
+    <string name="t_onepct_why">Du musst nicht gleich deine ganze Routine ändern. Suche eine wiederkehrende Schwierigkeit und probiere eine kleine Anpassung aus. Packe etwa abends deine Tasche, damit der nächste Morgen leichter beginnt.</string>
+    <string name="t_onepct_task" formatted="false">Wähle eine wiederkehrende Aufgabe und eine kleine Verbesserung. Setze sie um. Achte beim nächsten Mal darauf, was geholfen hat und was du noch anpassen möchtest.</string>
 
     <string name="t_reflect_name">Tägliche Reflexion</string>
-    <string name="t_reflect_short">Drei kurze Fragen zum Tagesabschluss.</string>
-    <string name="t_reflect_why">Ein kurzer Blick zurück macht aus der Erfahrung eines Tages eine Lektion für morgen.</string>
-    <string name="t_reflect_task">Beantworte drei Fragen: Was lief gut, was nicht, und was änderst du morgen?</string>
+    <string name="t_reflect_short">Blicke zurück und wähle eine Änderung für morgen.</string>
+    <string name="t_reflect_why">Schau am Tagesende darauf, was dir geholfen und was dich behindert hat. Wähle eine kleine Änderung: etwa morgen zuerst das Arbeitsdokument öffnen und erst danach Nachrichten lesen. Kurze Antworten reichen.</string>
+    <string name="t_reflect_task">Beantworte, was gut lief, was nicht gut lief und was du morgen ändern möchtest. Nutze Vorschläge, eigene Worte oder beides. Du kannst heute auch auslassen.</string>
     <!-- Production additions (milestone 005): notification rationale and weekly look-back. -->
     <string name="rhythm_notif_title">Erinnerungen brauchen deine Erlaubnis</string>
     <string name="rhythm_notif_body">Itera schickt eine Erinnerung am Morgen und eine am Abend. Sonst nichts, und du kannst sie später abschalten.</string>

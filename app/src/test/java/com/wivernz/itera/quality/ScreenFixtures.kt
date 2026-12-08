@@ -31,7 +31,7 @@ import java.time.YearMonth
 
 /** Synthetic, resource-backed content; no personal data or screenshot-only production paths. */
 internal val auditScreens =
-    listOf("PredictionPrepare", "PredictionReady", "PredictionCompare", "PredictionReviewed", "BreathingPause", "BreathingRunning", "EnvironmentDesign", "Welcome", "Goals", "Rhythm", "FirstWeek", "Today", "Intro", "Result", "FocusSetup", "FocusTimer", "Reflection", "DayComplete", "EisenhowerEntry", "EisenhowerBoard", "Feynman", "FeynmanFeedback", "Review", "ReviewRevealed", "Premortem", "HabitStack", "Combination", "Train", "Library", "Technique", "Progress", "History", "You", "Topics", "VoicePermission", "VoiceDenied", "VoiceListening", "VoiceUnavailable")
+    listOf("PredictionPrepare", "PredictionReady", "PredictionCompare", "PredictionReviewed", "BreathingPause", "BreathingRunning", "BreathingBox", "BreathingBoxHold", "EnvironmentDesign", "Welcome", "Goals", "Rhythm", "FirstWeek", "Today", "Intro", "Result", "FocusSetup", "FocusTimer", "Reflection", "DayComplete", "EisenhowerEntry", "EisenhowerBoard", "Feynman", "FeynmanFeedback", "Review", "ReviewRevealed", "Premortem", "HabitStack", "Combination", "Train", "Library", "Technique", "Progress", "History", "You", "Topics", "VoicePermission", "VoiceDenied", "VoiceListening", "VoiceUnavailable")
 
 @Composable
 internal fun AuditScreen(name: String) {
@@ -95,18 +95,24 @@ internal fun AuditScreen(name: String) {
                 {}
             )
         }
-        "BreathingPause", "BreathingRunning" -> NightSurface {
+        "BreathingPause", "BreathingRunning", "BreathingBox", "BreathingBoxHold" -> {
             BreathingPauseScreen(
                 com.wivernz.itera.domain.focus.BreathingPause(
-                    startedAt = if (name ==
-                        "BreathingRunning"
-                    ) {
+                    startedAt = if (name in listOf("BreathingRunning", "BreathingBoxHold")) {
                         0L
                     } else {
                         null
+                    },
+                    mode = if (name.startsWith(
+                            "BreathingBox"
+                        )
+                    ) {
+                        com.wivernz.itera.domain.focus.BreathingMode.BOX
+                    } else {
+                        com.wivernz.itera.domain.focus.BreathingMode.GENTLE
                     }
                 ),
-                2000L,
+                if (name == "BreathingBoxHold") 6000L else 2000L,
                 false,
                 {},
                 {},
@@ -237,7 +243,7 @@ internal fun AuditScreen(name: String) {
                 true, {}, {}, {}, {}, {}, {}, {}, {}, {}
             )
         }
-        "Reflection" -> NightSurface {
+        "Reflection" -> {
             ReflectionScreen(ReflectionUiState(loading = false), { _, _ ->
             }, { _, _, _ -> }, {}, {}, {})
         }

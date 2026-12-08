@@ -303,7 +303,7 @@ fun IteraApp(vm: AppViewModel) {
             composable(Routes.ENVIRONMENT) {
                 com.itera.app.ui.expansion.EnvironmentScreen({ nav.popBackStack() }, { nav.navigate(Routes.result(Technique.Environment)) })
             }
-            composable(Routes.BREATHING) { com.itera.app.ui.theme.IteraTheme(dark = true) { com.itera.app.ui.expansion.BreathingPauseRoute { nav.popBackStack() } } }
+            composable(Routes.BREATHING) { com.itera.app.ui.expansion.BreathingPauseRoute { nav.popBackStack() } }
 
             // evening
             composable(Routes.REFLECTION) {

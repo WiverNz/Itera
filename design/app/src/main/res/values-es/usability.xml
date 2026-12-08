@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unlock_all_title">Desbloquear todas las técnicas</string>
+    <string name="unlock_all_description">Accede a todas las técnicas sin completar los ejercicios anteriores.</string>
+    <string name="breath_box">Respiración cuadrada</string>
+    <string name="breath_gentle">Sin retenciones</string>
+    <string name="breath_box_how">Inspira 4 segundos, retén 4, espira 4 y vuelve a retener 4. Sigue la guía durante una pausa tranquila o antes de empezar a trabajar.</string>
+    <string name="breath_gentle_how">Inspira suavemente durante 4 segundos y espira durante 4, sin retener el aire. Sigue la guía para hacer una pausa breve entre tareas.</string>
+    <string name="breath_hold_in">Retén suavemente tras inspirar</string>
+    <string name="breath_hold_out">Retén suavemente tras espirar</string>
+</resources>

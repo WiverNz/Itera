@@ -1,5 +1,15 @@
 # Source of truth
 
+## Manual-testing follow-up (2026-12-07)
+
+The owner's usability request supersedes the forced-night treatment for Daily Reflection: it follows the selected app theme, including system bars. Focus and Day complete retain their intentional night treatment. Breathing follows the selected theme too.
+
+You → Program gains an opt-in, default-off `unlockAllTechniques` preference. It changes practice access, not curriculum order, stored plans or earned progress. No unlock rows or completion timestamps are written when toggling it. Genuine manual practice still earns ordinary credit; completed introductions remain available when it is turned off, as existing monotone unlock rules require.
+
+Train exposes breathing before the curriculum list, without progression gates. The existing no-hold pause remains available; Box Breathing adds four equal four-second phases to the same foreground-only tool. Neither mode earns training credit. Stop, Back and backgrounding end pacing.
+
+Technique explanations and instructions may be rewritten in all four locales to explain practical use and examples, preserving stable IDs and methodology. Multiline note fields insert newlines; explicit add-item fields retain their Done action.
+
 Status: **authoritative**. Every other document in `docs/` conforms to this one.
 Last reconciled: 2026-09-23 (prototype pass).
 

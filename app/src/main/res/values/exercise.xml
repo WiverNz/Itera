@@ -47,7 +47,7 @@
     <string name="fey_topic">Topic</string>
     <string name="fey_from_list">From your learning list</string>
     <string name="fey_change">Change topic</string>
-    <string name="fey_instruction">Explain it to a curious 12-year-old. If you use a term, define it.</string>
+    <string name="fey_instruction">Explain the idea to someone new to it. Use everyday words and explain any terms you need. Notice which parts are hard to put into words.</string>
     <string name="fey_your_expl">Your explanation</string>
     <string name="fey_hint">Start with the simplest true sentence you can.</string>
     <string name="fey_no_notes">No notes, no looking it up</string>
@@ -116,7 +116,7 @@
     <string name="focus_channel_desc">Shows the running focus timer</string>
     <string name="focus_notification_paused">Paused</string>
     <string name="eis_entry_title">What’s on your plate?</string>
-    <string name="eis_entry_sub">Write 5-7 real tasks, one per line.</string>
+    <string name="eis_entry_sub">Write 4–7 real tasks, one per line. You will sort them next to decide what needs your attention.</string>
     <string name="eis_entry_hint">One task per line</string>
     <string name="eis_entry_cta">Sort them</string>
     <string name="eis_pick_first">Pick a task first</string>

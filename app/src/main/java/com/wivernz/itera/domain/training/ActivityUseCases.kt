@@ -24,6 +24,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import javax.inject.Inject
+import kotlinx.coroutines.flow.first
 
 /** Looks up an activity with its day and validates [event] against the state machine. */
 internal suspend fun TrainingPlanRepository.guarded(
@@ -164,13 +165,16 @@ class AddManualPracticeUseCase @Inject constructor(
     private val catalog: TechniqueCatalogRepository,
     private val states: TechniqueStateRepository,
     private val plans: TrainingPlanRepository,
-    private val ensureToday: EnsureTodayPlanUseCase
+    private val ensureToday: EnsureTodayPlanUseCase,
+    private val preferences: com.wivernz.itera.domain.repository.PreferencesRepository
 ) {
     suspend operator fun invoke(techniqueId: TechniqueId): Result<Long> {
         val technique = catalog.technique(techniqueId)
             ?.takeIf { !it.retired }
             ?: return failure(DomainError.ContentMissing(techniqueId.value))
-        if (states.all().none { it.techniqueId == techniqueId && it.unlocked }) {
+        if (!preferences.preferences.first().unlockAllTechniques &&
+            states.all().none { it.techniqueId == techniqueId && it.unlocked }
+        ) {
             return failure(DomainError.ContentMissing(techniqueId.value))
         }
         val today = ensureToday()

@@ -1,5 +1,9 @@
 # Screen specs: Train, Progress, You
 
+## Usability follow-up (2026-12-07)
+
+Train places Breathing exercises directly below its subtitle, before the curriculum, and opens at the top so this entry is visible. It offers Box Breathing and the existing no-hold mode without progression or time-of-day gates. You → Program starts with the persistent, default-off Unlock all techniques switch and its explanatory caption.
+
 **Sources: `design/app/src/main/java/com/itera/app/ui/screens/Train.kt`, `Progress.kt`, `Profile.kt`.** Issues 028-032, 034.
 
 > **Open the prototype file named under each screen and reproduce it.** This document records what it does so a reviewer can check the work; the prototype is what the code must match (`docs/00-source-of-truth.md` section 2).

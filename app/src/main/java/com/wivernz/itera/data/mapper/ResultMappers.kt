@@ -30,7 +30,8 @@ fun ActivityResult.toDto(): ActivityResultDto = when (this) {
             items.map {
                 it.toDto()
             },
-            chosenItemId
+            chosenItemId,
+            entryText
         )
     is ActivityResult.Feynman -> ActivityResultDto.Feynman(
         topicId,
@@ -92,7 +93,8 @@ fun ActivityResultDto.toDomain(): ActivityResult = when (this) {
             items.map {
                 it.toDomain()
             },
-            chosenItemId
+            chosenItemId,
+            entryText
         )
     is ActivityResultDto.Feynman -> ActivityResult.Feynman(
         topicId,

@@ -85,7 +85,7 @@ class EisenhowerViewModel @Inject constructor(
                 techniqueId = loaded.technique.id.value,
                 name = loaded.technique.name,
                 entering = board.items.isEmpty(),
-                entryText = saved.get<String>(KEY_ENTRY).orEmpty(),
+                entryText = saved.get<String>(KEY_ENTRY) ?: draft?.entryText.orEmpty(),
                 board = selected?.let(board::select) ?: board,
                 combination = loaded.activity.source == ActivitySource.COMBINATION
             )
@@ -96,6 +96,7 @@ class EisenhowerViewModel @Inject constructor(
         val value = capped(text)
         saved[KEY_ENTRY] = value
         mutable.update { it.copy(entryText = value) }
+        session.draft(ActivityResult.Eisenhower(emptyList(), null, entryText = value))
     }
 
     /** "Sort them": at least four tasks. */
@@ -125,7 +126,18 @@ class EisenhowerViewModel @Inject constructor(
 
     fun leave() {
         viewModelScope.launch {
-            session.leave(mutable.value.board.takeIf { it.items.isNotEmpty() }?.result())
+            val state = mutable.value
+            session.leave(
+                if (state.entering) {
+                    ActivityResult.Eisenhower(
+                        emptyList(),
+                        null,
+                        state.entryText
+                    )
+                } else {
+                    state.board.result()
+                }
+            )
             effectChannel.send(EisenhowerEffect.Close)
         }
     }

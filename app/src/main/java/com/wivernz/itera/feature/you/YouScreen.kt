@@ -292,6 +292,20 @@ fun YouScreen(
                 )
             }
             Group(stringResource(R.string.sec_program)) {
+                SwitchRow(
+                    stringResource(
+                        R.string.unlock_all_title
+                    ),
+                    p.unlockAllTechniques,
+                    Skill.HABITS.colors(
+                        c.isDark
+                    ).content,
+                    sub = stringResource(R.string.unlock_all_description),
+                    onChange = {
+                        onEvent(YouUiEvent.UnlockAll(it))
+                    }
+                )
+                Divider()
                 Column(
                     Modifier.padding(vertical = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)

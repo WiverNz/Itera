@@ -26,7 +26,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -74,7 +76,8 @@ class ReflectionViewModel @Inject constructor(
     private val complete: CompleteActivityUseCase,
     private val skip: SkipActivityUseCase,
     private val saveDraft: SaveDraftUseCase,
-    analytics: Analytics
+    analytics: Analytics,
+    private val logger: com.wivernz.itera.core.common.Logger
 ) : ViewModel(),
     VoiceCommandHost {
     private val activityId: Long = checkNotNull(saved.get<Long>(ARG_ACTIVITY))
@@ -88,7 +91,20 @@ class ReflectionViewModel @Inject constructor(
 
     init {
         analytics.track(Event.ScreenViewed(ScreenRoute.REFLECTION))
-        viewModelScope.launch { load() }
+        retryLoad()
+    }
+
+    fun retryLoad() {
+        viewModelScope.launch {
+            try {
+                load()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                logger.w("ReflectionViewModel", "Reflection load failed")
+                mutable.update { it.copy(loading = false, failed = true) }
+            }
+        }
     }
 
     private suspend fun load() {
@@ -171,6 +187,7 @@ class ReflectionViewModel @Inject constructor(
     }
 
     fun next() {
+        if (mutable.value.loading || mutable.value.saving) return
         val step = mutable.value.step
         if (step < LAST_STEP) {
             saved[KEY_STEP] = step + 1
@@ -181,25 +198,31 @@ class ReflectionViewModel @Inject constructor(
         }
     }
 
-    fun skipTonight() {
-        if (mutable.value.saving) return
-        mutable.update { it.copy(saving = true, failed = false) }
-        viewModelScope.launch {
-            draftJob?.cancel()
-            val result = skip(activityId)
-            settle(result)
-        }
-    }
+    fun skipTonight() = save { skip(activityId) }
 
     /** Close keeps the draft for later. */
     fun onClose() = scheduleDraft(immediate = true)
 
     private fun finish() {
-        if (mutable.value.saving) return
+        val result = currentResult()
+        save { complete(activityId, result) }
+    }
+
+    private fun save(action: suspend () -> Result<Unit>) {
+        if (mutable.value.loading || mutable.value.saving) return
         mutable.update { it.copy(saving = true, failed = false) }
         viewModelScope.launch {
-            draftJob?.cancel()
-            settle(complete(activityId, currentResult()))
+            try {
+                // Wait for a cancelled write to finish before clearing its draft in the transaction.
+                draftJob?.cancelAndJoin()
+                settle(action())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Exception details may include private answers; log only a fixed category.
+                logger.w("ReflectionViewModel", "Reflection save failed")
+                mutable.update { it.copy(saving = false, failed = true) }
+            }
         }
     }
 
@@ -231,8 +254,17 @@ class ReflectionViewModel @Inject constructor(
         if (mutable.value.loading || mutable.value.saving) return
         draftJob?.cancel()
         draftJob = viewModelScope.launch {
-            if (!immediate) delay(DRAFT_DEBOUNCE)
-            saveDraft(activityId, currentResult())
+            try {
+                if (!immediate) delay(DRAFT_DEBOUNCE)
+                saveDraft(activityId, currentResult()).onFailure {
+                    mutable.update { it.copy(failed = true) }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                logger.w("ReflectionViewModel", "Reflection draft failed")
+                mutable.update { it.copy(failed = true) }
+            }
         }
     }
 

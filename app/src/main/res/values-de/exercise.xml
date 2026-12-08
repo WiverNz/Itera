@@ -45,7 +45,7 @@
     <string name="fey_topic">Thema</string>
     <string name="fey_from_list">Aus deiner Lernliste</string>
     <string name="fey_change">Thema ändern</string>
-    <string name="fey_instruction">Erkläre es einem neugierigen Zwölfjährigen. Wenn du einen Fachbegriff nutzt, erkläre ihn.</string>
+    <string name="fey_instruction">Erkläre die Idee jemandem, der sie noch nicht kennt. Verwende einfache Worte und erläutere nötige Fachbegriffe. Achte darauf, welche Stellen dir schwerfallen.</string>
     <string name="fey_your_expl">Deine Erklärung</string>
     <string name="fey_hint">Beginne mit dem einfachsten Satz, der stimmt.</string>
     <string name="fey_no_notes">Keine Notizen, kein Nachschlagen</string>
@@ -114,7 +114,7 @@
     <string name="focus_channel_desc">Zeigt den laufenden Fokus-Timer</string>
     <string name="focus_notification_paused">Pausiert</string>
     <string name="eis_entry_title">Was steht gerade an?</string>
-    <string name="eis_entry_sub">Schreib 5-7 echte Aufgaben auf, eine pro Zeile.</string>
+    <string name="eis_entry_sub">Notiere 4–7 echte Aufgaben, jede in einer eigenen Zeile. Danach ordnest du sie und entscheidest, was zuerst dran ist.</string>
     <string name="eis_entry_hint">Eine Aufgabe pro Zeile</string>
     <string name="eis_entry_cta">Sortieren</string>
     <string name="eis_pick_first">Wähle zuerst eine Aufgabe</string>

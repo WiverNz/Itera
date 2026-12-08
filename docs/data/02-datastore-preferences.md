@@ -1,5 +1,9 @@
 # DataStore preferences
 
+## Usability follow-up (2026-12-07)
+
+The optional `unlock_all_techniques` Boolean defaults to false when absent, including on upgrade. It is an ordinary Program setting, preserved by Reset program and removed by Erase everything. It changes access only; no progress values are stored in it.
+
 Two DataStore instances. Neither holds structured training history - that is Room's job (guardrail).
 
 ## 1. `user_prefs` (Preferences DataStore)

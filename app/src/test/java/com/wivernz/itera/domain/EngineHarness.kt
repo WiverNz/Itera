@@ -201,7 +201,7 @@ class EngineHarness(
     val complete = CompleteActivityUseCase(
         plans, states, records, scheduleReview, advance, tx, reminders, analytics, clock, checks,
         com.wivernz.itera.analytics.ProgressionEvents(
-            ObserveTechniqueProgressUseCase(progress, states, catalog),
+            ObserveTechniqueProgressUseCase(progress, states, catalog, prefs),
             ObserveProgressUseCase(progress, catalog, prefs, clock),
             analytics
         )
@@ -212,13 +212,13 @@ class EngineHarness(
     val skip = SkipActivityUseCase(plans, tx, advance, reminders, analytics, clock)
     val abandon = AbandonActivityUseCase(plans, analytics, clock)
     val saveDraft = SaveDraftUseCase(plans, checks)
-    val addManual = AddManualPracticeUseCase(catalog, states, plans, ensureToday)
+    val addManual = AddManualPracticeUseCase(catalog, states, plans, ensureToday, prefs)
     val refresh = RefreshAvailabilityUseCase(plans, tx, clock)
     val resetProgram =
         ResetProgramUseCase(reset, states, prefs, focusTimer, tx, reminders, analytics, clock)
     val eraseAll = EraseAllDataUseCase(reset, states, prefs, focusTimer, tx, reminders, clock)
     val observeProgress = ObserveProgressUseCase(progress, catalog, prefs, clock)
-    val observeTechniques = ObserveTechniqueProgressUseCase(progress, states, catalog)
+    val observeTechniques = ObserveTechniqueProgressUseCase(progress, states, catalog, prefs)
 
     val today: LocalDate get() = LocalDate.now(clock)
 

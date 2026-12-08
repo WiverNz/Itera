@@ -39,7 +39,8 @@ class ExpansionTest {
         h.ensureToday,
         h.complete,
         h.tx,
-        h.clock
+        h.clock,
+        h.prefs
     )
 
     @Test fun catalogAndAuthoredDaysPreserveOriginalCombination() = runBlocking {

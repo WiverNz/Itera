@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="t_environment_name">Environment Design</string>
-    <string name="t_environment_short">Make the next action easier to start</string>
-    <string name="t_environment_why">A small change to your surroundings can remove a starting obstacle or put a little distance between you and a distraction. Try one reversible change, then notice whether it helped. Preparation is not the task: do not wait for an ideal setup.</string>
-    <string name="t_environment_task">Choose a behavior to make easier or reduce. Identify one obstacle or trigger, make one small change now, and record what you actually changed. Evaluate it after the next opportunity; unchanged or harder is useful evidence too.</string>
+    <string name="t_environment_short">Change your surroundings to make starting easier.</string>
+    <string name="t_environment_why">Use Environment Design when the same obstacle keeps getting in the way. Change one thing around you—for example, leave a book by your chair or put your phone out of reach while working. Try it before deciding whether it helps.</string>
+    <string name="t_environment_task">Choose a behavior, name what makes it difficult, and make one change to your surroundings. Mark it done only after making the change. You can evaluate it at the next opportunity.</string>
     <string name="t_prediction_name">Prediction Testing</string>
-    <string name="t_prediction_short">Compare an assumption with real experience</string>
-    <string name="t_prediction_why">Write a concrete prediction before a small, safe everyday experiment. Return with what happened and compare the evidence. Confirmed, contradicted, mixed and inconclusive outcomes are equally useful. This is learning from experience, not a requirement to think positively.</string>
-    <string name="t_prediction_task">Choose an ordinary task, write what you expect, and plan a small safe test with an observable outcome. Save before acting. Return whenever you have evidence; only the completed review counts as practice.</string>
+    <string name="t_prediction_short">Check an expectation against what actually happens.</string>
+    <string name="t_prediction_why">When an everyday prediction holds you back, try a small, safe test. For example: “If I ask for clarification, my colleague will be annoyed.” Decide what you can observe, try the action, and compare the outcome with your prediction.</string>
+    <string name="t_prediction_task">Write your prediction, a small safe action, and what you will look for. Save before trying it. Return with what happened, choose how it compares, and note what you learned if useful.</string>
     <string name="exercise_environment_design_behavior_label">Behavior to make easier or reduce</string>
     <string name="exercise_environment_design_behavior_placeholder">Start the report, or check messages less often</string>
     <string name="exercise_environment_design_obstacle_label">Obstacle or trigger</string>
@@ -20,9 +20,9 @@
     <string name="exercise_environment_design_evaluation_placeholder">After the next opportunity: easier, unchanged, harder, or not tried yet. What would you adjust?</string>
     <string name="expansion_catchup">New techniques to explore</string>
     <string name="expansion_catchup_hint">Explore the introduction whenever it suits you. Your existing progress stays intact.</string>
-    <string name="breath_title">Breathing pause</string>
-    <string name="breath_sub">An optional pause before work</string>
-    <string name="breath_safety">Breathe gently at a comfortable pace, without holding your breath. Use only while safely at rest. Stop and breathe normally if you feel dizzy, short of breath or uncomfortable. You can simply pause with normal breathing instead.</string>
+    <string name="breath_title">Breathing exercises</string>
+    <string name="breath_sub">Box Breathing or a gentle pause, anytime</string>
+    <string name="breath_safety">Breathe comfortably while safely at rest. Do not force the pace or holds. Stop and breathe normally if you feel dizzy, short of breath or uncomfortable. You can choose gentle breathing or simply pause instead.</string>
     <string name="breath_in">Breathe in gently</string>
     <string name="breath_out">Breathe out gently</string>
     <string name="breath_start">Start pause</string>

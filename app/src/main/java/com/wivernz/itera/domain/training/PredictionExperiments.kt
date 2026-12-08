@@ -27,10 +27,14 @@ class PredictionExperiments @Inject constructor(
     private val ensureToday: EnsureTodayPlanUseCase,
     private val complete: CompleteActivityUseCase,
     private val tx: TransactionRunner,
-    private val clock: Clock
+    private val clock: Clock,
+    private val preferences: com.wivernz.itera.domain.repository.PreferencesRepository
 ) {
     suspend fun open(activityId: Long? = null): PredictionExperiment = tx.inTransaction {
-        check(states.all().any { it.techniqueId == TECHNIQUE && it.unlocked })
+        check(
+            preferences.preferences.first().unlockAllTechniques ||
+                states.all().any { it.techniqueId == TECHNIQUE && it.unlocked }
+        )
         records.observe().first().firstOrNull { !it.finished } ?: run {
             val record = PredictionExperiment(activityId = activityId)
             record.copy(id = records.save(record))

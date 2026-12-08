@@ -35,7 +35,9 @@ import com.wivernz.itera.core.designsystem.component.ScreenColumn
 import com.wivernz.itera.core.designsystem.component.TopBar
 import com.wivernz.itera.core.designsystem.theme.Itera
 import com.wivernz.itera.core.designsystem.theme.LocalReduceMotion
+import com.wivernz.itera.domain.focus.BreathingMode
 import com.wivernz.itera.domain.focus.BreathingPause
+import com.wivernz.itera.domain.focus.BreathingPhase
 import kotlinx.coroutines.delay
 
 @Composable
@@ -69,7 +71,7 @@ fun BreathingPauseRoute(onClose: () -> Unit) {
     }, ::stop, {
         stop()
         onClose()
-    })
+    }, onMode = { pause = pause.copy(mode = it) })
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -81,7 +83,8 @@ fun BreathingPauseScreen(
     onDuration: (Int) -> Unit,
     onStart: () -> Unit,
     onStop: () -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    onMode: (BreathingMode) -> Unit = {}
 ) {
     val c = Itera.colors
     val running = pause.startedAt != null
@@ -104,6 +107,38 @@ fun BreathingPauseScreen(
         )
         Text(stringResource(R.string.breath_safety), style = Itera.type.bodySmall, color = c.ink2)
         if (!running) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BreathingMode.entries.forEach { mode ->
+                    ChoiceChip(
+                        stringResource(
+                            if (mode ==
+                                BreathingMode.BOX
+                            ) {
+                                R.string.breath_box
+                            } else {
+                                R.string.breath_gentle
+                            }
+                        ),
+                        pause.mode == mode,
+                        { onMode(mode) },
+                        singleSelect = true
+                    )
+                }
+            }
+            Text(
+                stringResource(
+                    if (pause.mode ==
+                        BreathingMode.BOX
+                    ) {
+                        R.string.breath_box_how
+                    } else {
+                        R.string.breath_gentle_how
+                    }
+                ),
+                style = Itera.type.body,
+                color = c.ink2
+            )
+
             FlowRow(
                 Modifier.selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -121,8 +156,12 @@ fun BreathingPauseScreen(
         Text(
             stringResource(
                 when {
-                    running && pause.inhaling(now) -> R.string.breath_in
-                    running -> R.string.breath_out
+                    running -> when (pause.phase(now)) {
+                        BreathingPhase.INHALE -> R.string.breath_in
+                        BreathingPhase.HOLD_IN -> R.string.breath_hold_in
+                        BreathingPhase.EXHALE -> R.string.breath_out
+                        BreathingPhase.HOLD_OUT -> R.string.breath_hold_out
+                    }
                     stopped -> R.string.breath_done
                     else -> R.string.breath_sub
                 }

@@ -20,21 +20,23 @@ import com.wivernz.itera.domain.training.PredictionExperiments
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 @HiltViewModel
 class PredictionHistoryViewModel @Inject constructor(
     repository: PredictionRepository,
-    states: TechniqueStateRepository
+    states: TechniqueStateRepository,
+    preferences: com.wivernz.itera.domain.repository.PreferencesRepository
 ) : ViewModel() {
     val records = repository.observe().stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5000),
         emptyList()
     )
-    val unlocked = states.observeAll().map { rows ->
-        rows.any {
+    val unlocked = combine(states.observeAll(), preferences.preferences) { rows, prefs ->
+        prefs.unlockAllTechniques || rows.any {
             it.techniqueId ==
                 PredictionExperiments.TECHNIQUE &&
                 it.unlocked

@@ -591,7 +591,15 @@ fun NoteField(
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth().semantics { contentDescription = placeholder },
         textStyle = textStyle.copy(color = c.ink, fontFamily = Itera.type.userText.fontFamily),
-        keyboardOptions = noteKeyboard,
+        keyboardOptions = noteKeyboard.copy(
+            imeAction = if (onDone ==
+                null
+            ) {
+                ImeAction.Default
+            } else {
+                ImeAction.Done
+            }
+        ),
         keyboardActions = noteActions(onDone),
         minLines = minLines,
         cursorBrush = androidx.compose.ui.graphics.SolidColor(c.ink),
@@ -623,7 +631,15 @@ fun NoteField(
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth().semantics { contentDescription = placeholder },
         textStyle = textStyle.copy(color = c.ink, fontFamily = Itera.type.userText.fontFamily),
-        keyboardOptions = noteKeyboard,
+        keyboardOptions = noteKeyboard.copy(
+            imeAction = if (onDone ==
+                null
+            ) {
+                ImeAction.Default
+            } else {
+                ImeAction.Done
+            }
+        ),
         keyboardActions = noteActions(onDone),
         minLines = minLines,
         cursorBrush = androidx.compose.ui.graphics.SolidColor(c.ink),

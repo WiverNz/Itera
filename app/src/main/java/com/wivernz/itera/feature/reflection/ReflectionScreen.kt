@@ -128,7 +128,7 @@ fun renderPrefill(parts: List<PrefillPart>): String = parts.map { part ->
 }.joinToString(ReflectionPrefill.SEPARATOR)
 
 /**
- * Evening reflection on the night surface: three questions, one at a time; answered ones collapse.
+ * Evening reflection in the selected theme: three questions, one at a time; answered ones collapse.
  * Port of the prototype's `ReflectionScreen` (Reflection.kt).
  */
 @OptIn(ExperimentalLayoutApi::class)

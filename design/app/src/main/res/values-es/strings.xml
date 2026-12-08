@@ -196,7 +196,7 @@
     <string name="fey_topic_value">Explica qué es la persistencia en Redis</string>
     <string name="fey_from_list">De tu lista de aprendizaje</string>
     <string name="fey_change">Cambiar tema</string>
-    <string name="fey_instruction">Explícaselo a un niño curioso de 12 años. Si usas un término, defínelo.</string>
+    <string name="fey_instruction">Explica la idea a alguien que no la conozca. Usa palabras sencillas y aclara los términos que necesites. Fíjate en qué partes te cuesta explicar.</string>
     <string name="fey_your_expl">Tu explicación</string>
     <string name="fey_hint">Empieza con la frase verdadera más simple que puedas.</string>
     <string name="fey_no_notes">Sin apuntes ni búsquedas</string>
@@ -271,7 +271,7 @@
     <string name="train_library">Biblioteca</string>
     <string name="train_library_sub">%1$d técnicas · %2$d desbloqueadas</string>
     <string name="library_title">Biblioteca</string>
-    <string name="library_sub">Las %1$d técnicas. Tu programa las desbloquea en orden, pero puedes echar un vistazo a cualquiera.</string>
+    <string name="library_sub">Explora las %1$d técnicas. Sigue el programa o desbloquéalas todas en Tú → Programa.</string>
     <string name="filter_all">Todas</string>
     <string name="not_started">Sin empezar</string>
     <string name="detail_why">Por qué ayuda</string>
@@ -349,73 +349,73 @@
 
     <string name="t_two_name">Regla de los 2 minutos</string>
     <string name="t_two_short">Resuelve las tareas pequeñas antes de que se acumulen.</string>
-    <string name="t_two_why">Si algo lleva menos de dos minutos, hazlo ya. Las tareas pequeñas cuestan poco de terminar y mucho de recordar.</string>
-    <string name="t_two_task">Mira tus pendientes. Encuentra dos tareas de menos de dos minutos y termínalas ahora.</string>
+    <string name="t_two_why">La regla de los dos minutos sirve para tareas pequeñas que, si las dejas, tendrás que seguir recordando. Si puedes terminarlas en dos minutos, hazlas ahora: responder un mensaje sencillo o guardar una taza, por ejemplo.</string>
+    <string name="t_two_task">Anota dos tareas que lleven poco tiempo. Hazlas y márcalas al terminar. Si alguna necesita más tiempo, resérvale un rato después.</string>
 
     <string name="t_pomodoro_name">Pomodoro</string>
-    <string name="t_pomodoro_short">Trabaja en sprints de 25 minutos con descansos de verdad.</string>
-    <string name="t_pomodoro_why">Un temporizador convierte «trabajar en ello» en una unidad pequeña que puedes terminar. Las pausas cortas mantienen la atención fresca.</string>
-    <string name="t_pomodoro_task">Elige una tarea. Trabaja en ella 25 minutos sin cambiar de tarea y luego tómate un descanso real de 5 minutos.</string>
+    <string name="t_pomodoro_short">Trabaja en una tarea y luego haz una pausa.</string>
+    <string name="t_pomodoro_why">¿Te cuesta seguir con una sola tarea? Pomodoro propone un rato de trabajo y otro de descanso. Por ejemplo, dedica 25 minutos a redactar un correo y después aléjate de la pantalla durante cinco minutos.</string>
+    <string name="t_pomodoro_task">Elige una tarea y dedícale 25 minutos sin cambiar a otra cosa. Descansa cinco minutos. Después de cuatro rondas, haz una pausa más larga.</string>
 
     <string name="t_eisenhower_name">Matriz de Eisenhower</string>
-    <string name="t_eisenhower_short">Ordena por importancia, no por ruido.</string>
-    <string name="t_eisenhower_why">Lo urgente grita; lo importante casi nunca. Ordenar con ambos criterios muestra qué merece tus mejores horas.</string>
-    <string name="t_eisenhower_task">Reparte todo lo que tienes entre manos en cuatro cuadrantes. Luego elige una tarea de «Hacer ya».</string>
+    <string name="t_eisenhower_short">Decide qué hacer ahora y qué puede esperar.</string>
+    <string name="t_eisenhower_why">¿Tienes demasiadas cosas pendientes? Ordénalas según su importancia y su urgencia. Pagar una factura que vence hoy puede ir primero; preparar una entrevista del mes que viene se puede programar.</string>
+    <string name="t_eisenhower_task">Escribe una tarea por línea. Coloca cada una en Hacer ahora, Programar, Delegar o Descartar. Después elige una de Hacer ahora para empezar.</string>
 
     <string name="t_five_name">Regla de los 5 segundos</string>
-    <string name="t_five_short">Cuenta 5-4-3-2-1 y muévete antes de dudar.</string>
-    <string name="t_five_why">La duda crece con cada segundo. La cuenta atrás da a tu cerebro una señal de salida antes de que lleguen las excusas.</string>
-    <string name="t_five_task">Elige algo que estés posponiendo. Cuenta en voz alta 5-4-3-2-1 y en el 1 da el primer paso físico.</string>
+    <string name="t_five_short">Da el primer paso tras una cuenta atrás.</string>
+    <string name="t_five_why">Úsala cuando sabes qué hacer, pero sigues posponiendo el comienzo. Cuenta de cinco a uno y da un paso pequeño y concreto: por ejemplo, abre el documento que necesitas escribir.</string>
+    <string name="t_five_task">Elige algo que estés aplazando. Cuenta 5-4-3-2-1 y, al llegar a uno, da el primer paso. No hace falta terminar toda la tarea ahora.</string>
 
     <string name="t_stack_name">Encadenar hábitos</string>
-    <string name="t_stack_short">Engancha un hábito nuevo a uno que ya tienes.</string>
-    <string name="t_stack_why">Una acción conocida puede servir de señal para un hábito nuevo y pequeño. Preparar lo necesario facilita el siguiente paso.</string>
-    <string name="t_stack_task">Completa: «Después de [acción habitual], haré [acción pequeña]». Si te sirve, deja lo necesario a mano: un libro junto al sillón o una libreta junto a la taza. Prueba la acción en la próxima oportunidad.</string>
+    <string name="t_stack_short">Añade un hábito pequeño a una rutina conocida.</string>
+    <string name="t_stack_why">Algo que ya haces cada día puede recordarte una nueva acción. Por ejemplo, después de preparar el café, lee una página. Elige algo pequeño que encaje en tu rutina.</string>
+    <string name="t_stack_task">Completa: «Después de [rutina habitual], haré [acción pequeña]». Elige un momento claro y prueba la nueva acción la próxima vez que ocurra.</string>
 
     <string name="t_feynman_name">Técnica Feynman</string>
-    <string name="t_feynman_short">Explícalo con sencillez para descubrir lo que no sabes.</string>
-    <string name="t_feynman_why">Explicar con palabras sencillas muestra exactamente dónde hay lagunas en lo que entiendes.</string>
-    <string name="t_feynman_task">Elige un tema que estés aprendiendo y explícalo con palabras sencillas, como a un niño curioso de 12 años. Sin apuntes.</string>
+    <string name="t_feynman_short">Explica una idea para descubrir qué falta por entender.</string>
+    <string name="t_feynman_why">Si un tema te resulta familiar pero cuesta explicarlo, prueba a contarlo con palabras sencillas. Por ejemplo, explica un presupuesto a alguien que nunca haya hecho uno. Las partes que no se entienden te indican qué repasar.</string>
+    <string name="t_feynman_task">Elige un tema y explícalo sin apuntes ni palabras técnicas. Revisa la explicación, encuentra una parte poco clara y vuelve a escribirla de forma más sencilla.</string>
 
     <string name="t_twolist_name">Estrategia de las dos listas</string>
-    <string name="t_twolist_short">Decide qué no vas a hacer ahora, a propósito.</string>
-    <string name="t_twolist_why">Elegir lo que no harás protege tu atención para las pocas metas que más importan.</string>
-    <string name="t_twolist_task">Escribe tus metas. Quédate con las tres principales. Pasa el resto a una lista de «Ahora no» y no la toques esta semana.</string>
+    <string name="t_twolist_short">Elige pocas prioridades y deja lo demás para después.</string>
+    <string name="t_twolist_why">Dos listas ayudan cuando tienes demasiados objetivos a la vez. Quédate con tres prioridades y pasa el resto a Ahora no. Por ejemplo, prepara una candidatura esta semana y deja la reforma de tu habitación para más adelante.</string>
+    <string name="t_twolist_task">Anota tus objetivos y elige los tres más importantes ahora. Pasa los demás a Ahora no y no los incluyas en tus planes de esta semana.</string>
 
     <string name="t_deep_name">Trabajo profundo</string>
-    <string name="t_deep_short">Bloques largos y protegidos para problemas difíciles.</string>
-    <string name="t_deep_why">Los problemas difíciles necesitan atención larga y sin interrupciones. Protegerla a propósito es una habilidad entrenable.</string>
-    <string name="t_deep_task">Reserva 50 minutos para una tarea exigente. Cierra todo lo demás y silencia el móvil.</string>
+    <string name="t_deep_short">Reserva tiempo sin interrupciones para una tarea difícil.</string>
+    <string name="t_deep_why">Algunas tareas necesitan tiempo para pensar sin saltar de una cosa a otra. Reserva ese espacio para preparar un informe o resolver un problema de programación. Decide antes qué vas a hacer durante ese rato.</string>
+    <string name="t_deep_task">Elige una tarea exigente y reserva 50 minutos. Cierra las pestañas que no necesites y silencia las interrupciones evitables. Trabaja hasta que termine el temporizador y luego descansa.</string>
 
     <string name="t_pareto_name">Principio 80/20</string>
-    <string name="t_pareto_short">Encuentra las pocas acciones que dan la mayor parte del resultado.</string>
-    <string name="t_pareto_why">Una pequeña parte de las acciones suele producir la mayor parte del resultado. Encontrarlas primero ahorra horas.</string>
-    <string name="t_pareto_task">Toma tu tarea más importante. Enumera sus pasos y marca el que más la hace avanzar. Empieza por ahí.</string>
+    <string name="t_pareto_short">Busca el paso que más aportará al resultado.</string>
+    <string name="t_pareto_why">Cuando no puedes hacerlo todo, busca las acciones que más contribuyen a tu objetivo. En una presentación, aclarar el mensaje principal puede aportar más que retocar todas las diapositivas. El 80/20 es una orientación, no un cálculo exacto.</string>
+    <string name="t_pareto_task">Elige un objetivo o una tarea y anota los pasos posibles. Marca el que creas que más mejorará el resultado y empieza por él.</string>
 
     <string name="t_spaced_name">Repetición espaciada</string>
-    <string name="t_spaced_short">Vuelve a lo aprendido en intervalos cada vez mayores.</string>
-    <string name="t_spaced_why">La memoria se desvanece rápido, pero cada recuerdo en el momento justo la hace durar más.</string>
-    <string name="t_spaced_task">Elige algo que hayas aprendido esta semana. Recuérdalo ahora de memoria y luego comprueba qué se te escapó.</string>
+    <string name="t_spaced_short">Recuerda lo aprendido y vuelve a repasarlo después.</string>
+    <string name="t_spaced_why">La repetición espaciada sirve para conocimientos que quieres conservar. Intenta recordarlos antes de mirar tus notas y vuelve a ellos más adelante. Por ejemplo, explica una palabra nueva hoy y recuérdala en el próximo repaso.</string>
+    <string name="t_spaced_task">Elige un dato o una idea. Escribe lo que recuerdas sin consultar nada y después compruébalo. En los próximos repasos tendrás otra ocasión de recordarlo sin ayuda.</string>
 
     <string name="t_diet_name">Dieta informativa</string>
-    <string name="t_diet_short">Elige a propósito lo que consumes.</string>
-    <string name="t_diet_why">Lo que consumes moldea aquello en lo que piensas. Elegir tus fuentes a propósito libera atención.</string>
-    <string name="t_diet_task">Elige una fuente de distracción o una app. Añade un obstáculo reversible: mueve el acceso directo o cierra la sesión. Mantén disponibles las funciones esenciales, los contactos de emergencia y las herramientas de accesibilidad. Observa si ayuda en la próxima oportunidad.</string>
+    <string name="t_diet_short">Pon un poco de distancia con lo que te distrae.</string>
+    <string name="t_diet_why">Si las noticias o notificaciones te interrumpen a menudo, elige una fuente que quieras consultar menos. Por ejemplo, quita una app de noticias de la pantalla principal. Mantén accesibles las herramientas que necesitas.</string>
+    <string name="t_diet_task">Elige una app o un contenido que te distraiga. Mueve su acceso directo o cierra la sesión, sin bloquear herramientas esenciales. Prueba el cambio y observa si te ayuda a seguir con tu tarea.</string>
 
     <string name="t_premortem_name">Premortem</string>
-    <string name="t_premortem_short">Imagina primero el fracaso y luego evítalo.</string>
-    <string name="t_premortem_why">Imaginar el fracaso por adelantado vuelve concretos los riesgos mientras aún hay tiempo para actuar.</string>
-    <string name="t_premortem_task">Imagina que dentro de seis meses tu proyecto ha fracasado por completo. Anota por qué y elige un paso para reducir hoy el mayor riesgo.</string>
+    <string name="t_premortem_short">Detecta posibles problemas cuando aún puedes actuar.</string>
+    <string name="t_premortem_why">Antes de empezar un plan, imagina que ha salido mal y piensa por qué. Así puedes identificar riesgos concretos. En un viaje, podrías perder una conexión; dejar más tiempo entre trayectos reduciría ese riesgo.</string>
+    <string name="t_premortem_task">Elige un proyecto o plan. Imagina que no ha funcionado y anota las posibles causas. Escoge un riesgo y una acción que puedas hacer ahora para reducirlo.</string>
 
     <string name="t_onepct_name" formatted="false">Mejora del 1 %</string>
-    <string name="t_onepct_short">Mejora una cosa pequeña cada día.</string>
-    <string name="t_onepct_why">Los pequeños cambios pueden facilitar la repetición. Puedes probar a eliminar un obstáculo sin reorganizar toda tu rutina.</string>
-    <string name="t_onepct_task" formatted="false">Facilita el inicio de una tarea habitual. Si te sirve, esta noche abre una plantilla vacía o prepara el material para el primer paso. La próxima vez, observa qué ayudó y qué siguió dificultándolo. Preparar y realizar la tarea son acciones distintas.</string>
+    <string name="t_onepct_short">Haz un poco más fácil una tarea habitual.</string>
+    <string name="t_onepct_why">No necesitas cambiar toda tu rutina de golpe. Elige una dificultad que se repita y prueba un ajuste pequeño. Por ejemplo, prepara la mochila por la noche para salir con menos prisas por la mañana.</string>
+    <string name="t_onepct_task" formatted="false">Elige una tarea habitual y una pequeña mejora. Ponla en práctica. La próxima vez, observa qué ha ayudado y qué cambiarías.</string>
 
     <string name="t_reflect_name">Reflexión diaria</string>
-    <string name="t_reflect_short">Tres preguntas breves para cerrar el día.</string>
-    <string name="t_reflect_why">Una mirada breve hacia atrás convierte la experiencia del día en una lección para mañana.</string>
-    <string name="t_reflect_task">Responde a tres preguntas: qué salió bien, qué no y qué cambiarás mañana.</string>
+    <string name="t_reflect_short">Repasa el día y elige un cambio para mañana.</string>
+    <string name="t_reflect_why">Al terminar el día, fíjate en lo que te ayudó y en lo que se interpuso. Elige un ajuste útil, como abrir mañana el documento de trabajo antes de mirar los mensajes. Bastan respuestas cortas.</string>
+    <string name="t_reflect_task">Cuenta qué salió bien, qué no y qué quieres cambiar mañana. Puedes elegir sugerencias, escribir tus respuestas o combinar ambas cosas. También puedes omitirlo hoy.</string>
     <!-- Production additions (milestone 005): notification rationale and weekly look-back. -->
     <string name="rhythm_notif_title">Los recordatorios necesitan tu permiso</string>
     <string name="rhythm_notif_body">Itera envía un recordatorio por la mañana y otro por la noche. Nada más, y puedes desactivarlos después.</string>

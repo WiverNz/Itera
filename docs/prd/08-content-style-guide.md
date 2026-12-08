@@ -1,5 +1,9 @@
 # Content writing guidelines
 
+## Usability follow-up (2026-12-07)
+
+Content version 4 rewrites all sixteen techniques in EN/RU/DE/ES. Short descriptions describe the practical use; explanations include an everyday example; tasks explain the action before starting. The four-key structure and stable technique IDs remain unchanged. Examples live in `why`, not a separate resource family.
+
 Voice, terminology and the review checklist live in `docs/ux/09-copy-deck.md`. This document is for the person writing or reviewing **technique content**.
 
 > **The 16 techniques are already written, in four languages.** The localized resource files under `design/app/src/main/res/values*/` hold them, including `expansion.xml`. This guide governs review of that content and the writing of anything new (D-04).

@@ -1,5 +1,9 @@
 # Domain model
 
+## Usability follow-up (2026-12-07)
+
+Eisenhower result/draft payloads have an optional `entryText` string for the unsorted multiline draft. Missing means null for older payloads. Sorted/completed boards keep the existing item representation. This is an additive JSON field, not a Room schema migration.
+
 Pure Kotlin. No Android imports, no Room annotations, no `kotlinx.serialization` annotations on domain types (serialization lives on DTOs in `data`). Everything here is unit-testable on the JVM.
 
 Package: `com.wivernz.itera.domain.model`

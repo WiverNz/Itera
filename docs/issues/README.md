@@ -1,5 +1,9 @@
 # Issue backlog
 
+## Usability follow-up (2026-12-07)
+
+Current follow-up: [016 — Manual-testing usability fixes](016-manual-testing-usability.md), requested by the owner. See that file for verification and remaining limitations.
+
 Current authorized work: [015 — Discoverable techniques and Breathing Pause](015-discoverable-techniques.md), production implementation and automated validation complete; owner review outstanding. Public release remains gated on the owner’s manual review. Milestone 014 is historical.
 
 

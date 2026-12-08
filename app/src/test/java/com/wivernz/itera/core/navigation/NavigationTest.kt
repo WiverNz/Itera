@@ -69,6 +69,31 @@ class NavigationTest {
         compose.onNodeWithTag("Today").assertExists()
     }
 
+    @Test fun reflectionAndBreathingRoutesFollowAppTheme() {
+        var selected by mutableStateOf(false)
+        var renderedDark = true
+        compose.setContent {
+            IteraTheme(dark = selected) {
+                AppNavHost(true, destination = { route, nav ->
+                    renderedDark = com.wivernz.itera.core.designsystem.theme.Itera.colors.isDark
+                    Fake(route, nav)
+                })
+            }
+        }
+        for (route in listOf(Reflection(1), BreathingPause)) {
+            compose.runOnIdle {
+                selected = false
+                actions.navigate(route)
+            }
+            compose.waitForIdle()
+            assertEquals(false, renderedDark)
+            compose.runOnIdle { selected = true }
+            compose.waitForIdle()
+            assertEquals(true, renderedDark)
+            compose.runOnIdle { actions.back() }
+        }
+    }
+
     @Test fun tabsRestoreStateRetapIsNoOpAndBackIsBounded() {
         start()
         compose.onNodeWithTag("TabTrain").performClick()
