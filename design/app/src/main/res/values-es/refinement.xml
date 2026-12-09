@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Milestone 018 (UI/UX refinement): mastery card stage state and separate practice statistics. -->
+<resources>
+    <string name="mastery_current">Actual</string>
+    <string name="detail_stat_uses">Usos</string>
+    <string name="detail_stat_days">Días de práctica</string>
+    <string name="today_count_a11y">%1$d de %2$d hechos</string>
+</resources>

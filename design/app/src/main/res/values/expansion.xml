@@ -18,8 +18,8 @@
     <string name="exercise_environment_design_applied_placeholder">Apply the change first. Keep essential and emergency access available. Stop preparing and try the task.</string>
     <string name="exercise_environment_design_evaluation_label">Did it help? · optional</string>
     <string name="exercise_environment_design_evaluation_placeholder">After the next opportunity: easier, unchanged, harder, or not tried yet. What would you adjust?</string>
-    <string name="expansion_catchup">New techniques to explore</string>
-    <string name="expansion_catchup_hint">Explore the introduction whenever it suits you. Your existing progress stays intact.</string>
+    <string name="expansion_catchup">Explore new techniques</string>
+    <string name="expansion_catchup_hint">Try an introduction whenever it suits you. Your progress stays as it is.</string>
     <string name="breath_title">Breathing exercises</string>
     <string name="breath_sub">Box Breathing or a gentle pause, anytime</string>
     <string name="breath_safety">Breathe comfortably while safely at rest. Do not force the pace or holds. Stop and breathe normally if you feel dizzy, short of breath or uncomfortable. You can choose gentle breathing or simply pause instead.</string>

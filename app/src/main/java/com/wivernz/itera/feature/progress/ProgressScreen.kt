@@ -93,7 +93,7 @@ fun ProgressScreen(
                     summary.dayDots.forEachIndexed { index, day ->
                         Box(
                             Modifier.weight(1f).height(28.dp).clip(RoundedCornerShape(8.dp))
-                                .background(if (day.trained) c.ink else c.surface2)
+                                .background(if (day.trained) c.accent else c.surface2)
                                 .then(
                                     if (index ==
                                         summary.dayDots.lastIndex

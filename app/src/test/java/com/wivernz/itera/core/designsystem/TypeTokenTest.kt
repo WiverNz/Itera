@@ -31,8 +31,8 @@ class TypeTokenTest {
                 t.eyebrow,
                 t.timer
             )
-            val sizes = listOf(42, 34, 30, 22, 18, 16, 14, 13, 17, 13, 80)
-            val heights = listOf(44, 36, 33, 27, 26, 23, 20, 18, 22, 16, 84)
+            val sizes = listOf(32, 28, 24, 20, 17, 16, 14, 13, 16, 12, 80)
+            val heights = listOf(35, 32, 28, 25, 25, 23, 20, 18, 21, 16, 84)
             val weights = listOf(700, 700, 700, 700, 400, 400, 400, 400, 600, 600, 600)
             val spacing = listOf(
                 (-0.02).em,

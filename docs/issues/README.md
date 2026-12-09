@@ -1,5 +1,9 @@
 # Issue backlog
 
+## UI/UX refinement (2026-12-09)
+
+Current follow-up: [018 — UI/UX refinement](018-ui-ux-refinement.md), requested by the owner, with its companion palette [`docs/proposals/ui-refinement/color-palette.md`](../proposals/ui-refinement/color-palette.md). Implemented in production and the prototype with lightweight verification by request; the owner reviews the result on a device.
+
 ## Mindset & Two-Minute Rule (2026-12-09)
 
 Current follow-up: [017 — Mindset & Resilience techniques and Two-Minute Rule preparation](017-mindset-and-two-minute-preparation.md), requested by the owner (ADR-0025). Implemented and automatically verified; partly checked on an emulator (see the final verification pass in the issue). Owner device walkthrough, spoken TalkBack, native-speaker and owner visual review outstanding.

@@ -18,8 +18,8 @@
     <string name="exercise_environment_design_applied_placeholder">Сначала внеси изменение. Сохрани доступ к важным и экстренным функциям. Заверши подготовку и попробуй начать дело.</string>
     <string name="exercise_environment_design_evaluation_label">Помогло ли это? · необязательно</string>
     <string name="exercise_environment_design_evaluation_placeholder">При следующей возможности: легче, без изменений, сложнее или ещё не пробовал. Что можно скорректировать?</string>
-    <string name="expansion_catchup">Новые техники для знакомства</string>
-    <string name="expansion_catchup_hint">Пройди введение, когда удобно. Твой прогресс сохранён.</string>
+    <string name="expansion_catchup">Попробуй новое</string>
+    <string name="expansion_catchup_hint">Пройди введение, когда удобно. Прогресс сохранится.</string>
     <string name="breath_title">Дыхательные упражнения</string>
     <string name="breath_sub">Дыхание по квадрату или пауза без задержек</string>
     <string name="breath_safety">Дыши в удобном темпе, находясь в безопасном месте в покое. Не заставляй себя следовать ритму или задерживать дыхание. При головокружении, нехватке воздуха или дискомфорте остановись и дыши обычно. Можно выбрать вариант без задержек или просто отдохнуть.</string>

@@ -67,7 +67,7 @@ fun VoiceMic(label: String, listening: Boolean, onClick: () -> Unit) {
         Modifier
             .size(44.dp)
             .clip(CircleShape)
-            .background(if (listening) c.ink else c.surface)
+            .background(if (listening) c.accent else c.surface)
             .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
             .semantics {
                 contentDescription = label
@@ -75,7 +75,7 @@ fun VoiceMic(label: String, listening: Boolean, onClick: () -> Unit) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(IteraIcons.Mic, null, tint = if (listening) c.onInk else c.ink2, modifier = Modifier.size(20.dp))
+        Icon(IteraIcons.Mic, null, tint = if (listening) c.onAccent else c.ink2, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -157,16 +157,16 @@ fun VoicePanel(state: VoiceDemoState, command: Boolean, onPrimary: () -> Unit, o
             }
         }
         if (actions.size == 1) {
-            IteraButton(actions[0], onCancel, Modifier.fillMaxWidth().border(1.dp, c.ink2, RoundedCornerShape(18.dp)), kind = ButtonKind.Secondary, height = 44.dp)
+            IteraButton(actions[0], onCancel, Modifier.fillMaxWidth(), kind = ButtonKind.Outlined, height = 48.dp)
         } else if (LocalDensity.current.fontScale > 1.3f) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                IteraButton(actions[0], onPrimary, height = 44.dp)
-                IteraButton(actions[1], onCancel, Modifier.border(1.dp, c.ink2, RoundedCornerShape(18.dp)), kind = ButtonKind.Secondary, height = 44.dp)
+                IteraButton(actions[0], onPrimary, height = 48.dp)
+                IteraButton(actions[1], onCancel, Modifier, kind = ButtonKind.Outlined, height = 48.dp)
             }
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                IteraButton(actions[0], onPrimary, Modifier.weight(1f), height = 44.dp)
-                IteraButton(actions[1], onCancel, Modifier.weight(1f).border(1.dp, c.ink2, RoundedCornerShape(18.dp)), kind = ButtonKind.Secondary, height = 44.dp)
+                IteraButton(actions[0], onPrimary, Modifier.weight(1f), height = 48.dp)
+                IteraButton(actions[1], onCancel, Modifier.weight(1f), kind = ButtonKind.Outlined, height = 48.dp)
             }
         }
     }
@@ -253,8 +253,8 @@ fun VoiceCommandSheet(onDismiss: () -> Unit) {
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        IteraButton(stringResource(R.string.voice_confirm), { phase = SheetPhase.Done }, Modifier.weight(1f), enabled = selected != null, height = 44.dp)
-                        IteraButton(stringResource(R.string.voice_cancel), { phase = SheetPhase.Ready }, Modifier.weight(1f), kind = ButtonKind.Secondary, height = 44.dp)
+                        IteraButton(stringResource(R.string.voice_confirm), { phase = SheetPhase.Done }, Modifier.weight(1f), enabled = selected != null, height = 48.dp)
+                        IteraButton(stringResource(R.string.voice_cancel), { phase = SheetPhase.Ready }, Modifier.weight(1f), kind = ButtonKind.Outlined, height = 48.dp)
                     }
                 }
                 SheetPhase.Done -> {

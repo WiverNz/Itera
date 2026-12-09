@@ -273,7 +273,11 @@ fun RadioGroup(options: List<String>, chosen: Int, onChoose: (Int) -> Unit) {
                     .heightIn(min = 46.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .background(c.surface)
-                    .border(2.dp, if (on) c.ink else Color.Transparent, RoundedCornerShape(14.dp))
+                    .border(
+                        2.dp,
+                        if (on) c.accent else Color.Transparent,
+                        RoundedCornerShape(14.dp)
+                    )
                     .selectable(on, role = Role.RadioButton) { onChoose(i) }
                     .testTag("Choice_$i")
                     .padding(horizontal = 12.dp),
@@ -282,7 +286,7 @@ fun RadioGroup(options: List<String>, chosen: Int, onChoose: (Int) -> Unit) {
             ) {
                 Box(
                     Modifier.size(18.dp).clip(CircleShape)
-                        .border(if (on) 6.dp else 2.dp, if (on) c.ink else c.ink3, CircleShape)
+                        .border(if (on) 6.dp else 2.dp, if (on) c.accent else c.ink3, CircleShape)
                 )
                 Text(
                     label,

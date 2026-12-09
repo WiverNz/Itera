@@ -387,7 +387,7 @@ private fun FocusTimerContent(
                 Modifier
                     .size(84.dp)
                     .clip(CircleShape)
-                    .background(c.ink)
+                    .background(Skill.FOCUS.colors(c.isDark).accent)
                     .clickable(role = Role.Button, onClickLabel = toggle, onClick = onTogglePause)
                     .testTag("FocusToggle"),
                 contentAlignment = Alignment.Center
@@ -395,7 +395,7 @@ private fun FocusTimerContent(
                 Icon(
                     if (running) IteraIcons.Pause else IteraIcons.Play,
                     toggle,
-                    tint = c.bg,
+                    tint = Skill.FOCUS.colors(c.isDark).onAccent,
                     modifier = Modifier.size(30.dp)
                 )
             }

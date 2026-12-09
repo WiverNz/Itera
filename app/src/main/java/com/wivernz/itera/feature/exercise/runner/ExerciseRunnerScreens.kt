@@ -1,7 +1,10 @@
 package com.wivernz.itera.feature.exercise.runner
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,6 +34,7 @@ import com.wivernz.itera.core.designsystem.component.IteraButton
 import com.wivernz.itera.core.designsystem.component.IteraCard
 import com.wivernz.itera.core.designsystem.component.Pill
 import com.wivernz.itera.core.designsystem.component.ScreenColumn
+import com.wivernz.itera.core.designsystem.component.SkillActions
 import com.wivernz.itera.core.designsystem.component.TechniqueToken
 import com.wivernz.itera.core.designsystem.component.TopBar
 import com.wivernz.itera.core.designsystem.component.title
@@ -62,12 +66,14 @@ fun ExerciseIntroRoute(vm: ExerciseRunnerViewModel, navigation: ExerciseRunnerNa
     val locale = currentLocale()
     LaunchedEffect(locale, state.loading) { vm.refreshLanguage() }
     ObserveRunnerEffects(vm, navigation)
-    ExerciseIntroScreen(
-        state,
-        onClose = navigation.close,
-        onPrimary = vm::onPrimary,
-        onSnooze = vm::onSnooze
-    )
+    SkillActions(state.skill) {
+        ExerciseIntroScreen(
+            state,
+            onClose = navigation.close,
+            onPrimary = vm::onPrimary,
+            onSnooze = vm::onSnooze
+        )
+    }
 }
 
 @Composable
@@ -89,7 +95,14 @@ fun ExerciseRunRoute(vm: ExerciseRunnerViewModel, navigation: ExerciseRunnerNavi
     )
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.flushDraft() }
     ProvideVoiceCommands(voice.host) {
-        ExerciseRunScreen(state, vm.templateActions(), onFinish = vm::finish, onLeave = vm::leave)
+        SkillActions(state.skill) {
+            ExerciseRunScreen(
+                state,
+                vm.templateActions(),
+                onFinish = vm::finish,
+                onLeave = vm::leave
+            )
+        }
     }
 }
 
@@ -172,18 +185,25 @@ fun ExerciseIntroScreen(
         }
     ) {
         TopBar(stringResource(R.string.exercise_label), onClose)
-        TechniqueToken(state.skill, techniqueIcon(state.techniqueId), 64.dp)
-        Eyebrow(
-            stringResource(
-                R.string.exercise_meta,
-                stringResource(state.skill.title),
-                state.programDay
-            ),
-            sc.content
-        )
-        Text(state.name, style = Itera.type.hero, color = c.ink)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TechniqueToken(state.skill, techniqueIcon(state.techniqueId), 56.dp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Eyebrow(
+                    stringResource(
+                        R.string.exercise_meta,
+                        stringResource(state.skill.title),
+                        state.programDay
+                    ),
+                    sc.content
+                )
+                Text(state.name, style = Itera.type.title, color = c.ink)
+            }
+        }
         Text(state.why, style = Itera.type.bodyLarge, color = c.ink2)
-        IteraCard(radius = 28.dp, padding = PaddingValues(22.dp)) {
+        IteraCard(radius = 20.dp, padding = PaddingValues(18.dp)) {
             Eyebrow(stringResource(R.string.exercise_yours))
             Text(
                 state.task,

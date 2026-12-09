@@ -238,7 +238,7 @@ private fun Explain(state: FeynmanUiState, actions: FeynmanActions, onClose: () 
                     stringResource(R.string.fey_topic_use),
                     actions.addTopic,
                     kind = ButtonKind.Secondary,
-                    height = 44.dp,
+                    height = 48.dp,
                     enabled = state.newTopic.isNotBlank(),
                     modifier = Modifier.testTag("FeynmanAddTopic")
                 )
@@ -392,7 +392,7 @@ private fun CoachBox(content: Color, container: Color) {
             stringResource(R.string.coach_improve),
             onClick = {},
             kind = ButtonKind.Secondary,
-            height = 44.dp,
+            height = 48.dp,
             enabled = false,
             modifier = Modifier.testTag("CoachButton")
         )

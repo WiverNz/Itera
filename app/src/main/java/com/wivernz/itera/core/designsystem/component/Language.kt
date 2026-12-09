@@ -139,11 +139,11 @@ fun RadioDot(on: Boolean, modifier: Modifier = Modifier) {
     val c = Itera.colors
     Box(
         modifier.size(26.dp).clip(CircleShape)
-            .background(if (on) c.ink else androidx.compose.ui.graphics.Color.Transparent)
-            .border(2.dp, if (on) c.ink else c.line, CircleShape),
+            .background(if (on) c.accent else androidx.compose.ui.graphics.Color.Transparent)
+            .border(2.dp, if (on) c.accent else c.line, CircleShape),
         contentAlignment = Alignment.Center
     ) {
-        if (on) Icon(IteraIcons.Check, null, tint = c.onInk, modifier = Modifier.size(15.dp))
+        if (on) Icon(IteraIcons.Check, null, tint = c.onAccent, modifier = Modifier.size(15.dp))
     }
 }
 

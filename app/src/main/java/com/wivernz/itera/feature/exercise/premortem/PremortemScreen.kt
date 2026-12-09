@@ -154,7 +154,7 @@ fun PremortemScreen(state: PremortemUiState, actions: PremortemActions) {
                 stringResource(R.string.pm_finish_only),
                 actions.finishOnly,
                 kind = ButtonKind.Ghost,
-                height = 44.dp,
+                height = 48.dp,
                 enabled = reason == null && !state.busy,
                 modifier = Modifier.testTag("PremortemFinish")
             )

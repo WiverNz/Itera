@@ -73,18 +73,18 @@ private fun iteraTimePickerColors(): androidx.compose.material3.TimePickerColors
     val c = Itera.colors
     return TimePickerDefaults.colors(
         clockDialColor = c.surface2,
-        selectorColor = c.ink,
+        selectorColor = c.accent,
         containerColor = c.surface,
-        clockDialSelectedContentColor = c.onInk,
+        clockDialSelectedContentColor = c.onAccent,
         clockDialUnselectedContentColor = c.ink,
         periodSelectorBorderColor = c.line,
-        periodSelectorSelectedContainerColor = c.ink,
+        periodSelectorSelectedContainerColor = c.accentSoft,
         periodSelectorUnselectedContainerColor = c.surface2,
-        periodSelectorSelectedContentColor = c.onInk,
+        periodSelectorSelectedContentColor = c.onAccentSoft,
         periodSelectorUnselectedContentColor = c.ink,
-        timeSelectorSelectedContainerColor = c.ink,
+        timeSelectorSelectedContainerColor = c.accentSoft,
         timeSelectorUnselectedContainerColor = c.surface2,
-        timeSelectorSelectedContentColor = c.onInk,
+        timeSelectorSelectedContentColor = c.onAccentSoft,
         timeSelectorUnselectedContentColor = c.ink
     )
 }

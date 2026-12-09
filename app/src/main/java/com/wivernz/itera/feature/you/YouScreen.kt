@@ -651,7 +651,8 @@ fun YouScreen(
                     reset =
                         null
                     onEvent(YouUiEvent.Reset(erased))
-                }
+                },
+                kind = ButtonKind.Danger
             )
         }
     }

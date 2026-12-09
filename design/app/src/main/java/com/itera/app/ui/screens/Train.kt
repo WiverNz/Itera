@@ -63,6 +63,8 @@ import com.itera.app.ui.components.IteraButton
 import com.itera.app.ui.components.IteraCard
 import com.itera.app.ui.components.IteraIcons
 import com.itera.app.ui.components.MasteryLadder
+import com.itera.app.ui.components.StatTile
+import com.itera.app.ui.components.TechniqueNavRow
 import com.itera.app.ui.components.Pill
 import com.itera.app.ui.components.ProgressBar
 import com.itera.app.ui.components.ScreenColumn
@@ -103,12 +105,9 @@ fun TrainScreen(
         Text(stringResource(R.string.train_title), style = Itera.type.display, color = c.ink)
         Text(stringResource(R.string.train_sub), style = Itera.type.body, color = c.ink2)
         LinkRow(IteraIcons.DeepWork, stringResource(R.string.breath_title), stringResource(R.string.breath_sub), onBreathing)
-        listOf(Technique.Environment, Technique.Prediction).filter { vm.isUnlocked(it) && vm.practiceCount(it) == 0 }.forEach { t ->
-            IteraButton(stringResource(t.title), { onTechnique(t) })
-        }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionTitle(stringResource(R.string.train_week, week, weekName), if (vm.programDay <= Program.authoredLength) stringResource(R.string.train_day_of, vm.programDay, Program.authoredLength) else stringResource(R.string.day_n, vm.programDay))
-            if (vm.programDay <= Program.authoredLength) ProgressBar(vm.programDay.toFloat() / Program.authoredLength, c.ink)
+            if (vm.programDay <= Program.authoredLength) ProgressBar(vm.programDay.toFloat() / Program.authoredLength, c.accent)
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             for (day in firstDay until firstDay + Program.WEEK_LENGTH) {
@@ -167,11 +166,11 @@ fun TrainScreen(
             Technique.EveningVisualization, Technique.PositiveMoments, Technique.ReframingReaction,
         ).filter { vm.isUnlocked(it) && vm.practiceCount(it) == 0 }
         if (catchUp.isNotEmpty()) {
-            // One list item in production: heading, hint and buttons stacked without inner spacing.
-            Column {
+            // Navigation choices are compact rows, not competing filled buttons (milestone 018).
+            Column(Modifier.padding(top = 6.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.expansion_catchup), style = Itera.type.headline, color = c.ink)
-                Text(stringResource(R.string.expansion_catchup_hint), style = Itera.type.bodySmall, color = c.ink2)
-                catchUp.forEach { t -> IteraButton(stringResource(t.title), { onTechnique(t) }) }
+                Text(stringResource(R.string.expansion_catchup_hint), style = Itera.type.bodySmall, color = c.ink2, modifier = Modifier.padding(bottom = 4.dp))
+                catchUp.forEach { t -> TechniqueNavRow(t, stringResource(t.title), { onTechnique(t) }, subtitle = stringResource(t.skill.title)) }
             }
         }
         // spaced repetition: only when something is due
@@ -297,21 +296,31 @@ fun TechniqueDetailScreen(
 
     ScreenColumn(gap = 22.dp) {
         TopBar("", onBack, IteraIcons.Back)
-        TechniqueToken(technique, 64.dp)
-        Eyebrow(stringResource(technique.skill.title), sc.content)
-        Text(stringResource(technique.title), style = Itera.type.hero, color = c.ink)
-        Text(stringResource(technique.short), style = Itera.type.bodyLarge, color = c.ink2)
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // icon, category, name and short description read as one group (milestone 018)
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                TechniqueToken(technique, 56.dp)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Eyebrow(stringResource(technique.skill.title), sc.content)
+                    Text(stringResource(technique.title), style = Itera.type.title, color = c.ink)
+                }
+            }
+            Text(stringResource(technique.short), style = Itera.type.bodyLarge, color = c.ink2)
+        }
+        IteraCard(padding = PaddingValues(16.dp), gap = 8.dp, radius = 20.dp) {
             Text(stringResource(R.string.detail_why), style = Itera.type.label, color = c.ink)
             Text(stringResource(technique.why), style = Itera.type.body, color = c.ink)
         }
-        IteraCard(padding = PaddingValues(18.dp)) {
+        IteraCard(padding = PaddingValues(16.dp), gap = 12.dp, radius = 20.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.detail_level), style = Itera.type.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink, modifier = Modifier.weight(1f))
                 Pill(level?.let { stringResource(it.title) } ?: stringResource(R.string.not_started), sc.container, sc.content)
             }
-            MasteryLadder(if (locked) null else level, sc.content)
-            if (!locked) Text(stringResource(R.string.detail_facts, vm.log.count { it.technique == technique }, vm.log.filter { it.technique == technique }.map { it.date }.distinct().size), style = Itera.type.caption, color = c.ink2)
+            MasteryLadder(if (locked) null else level, sc.accent)
+            if (!locked) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                StatTile(vm.log.count { it.technique == technique }.toString(), stringResource(R.string.detail_stat_uses), Modifier.weight(1f))
+                StatTile(vm.log.filter { it.technique == technique }.map { it.date }.distinct().size.toString(), stringResource(R.string.detail_stat_days), Modifier.weight(1f))
+            }
             Text(
                 if (locked) stringResource(R.string.detail_locked, Program.unlockDay(technique) ?: 1) else when (level) {
                     Mastery.Met -> pluralStringResource(R.plurals.level_hint_days, (3 - vm.log.filter { it.technique == technique }.map { it.date }.distinct().size).coerceAtLeast(0), (3 - vm.log.filter { it.technique == technique }.map { it.date }.distinct().size).coerceAtLeast(0), stringResource(Mastery.Practiced.title))
@@ -330,40 +339,38 @@ fun TechniqueDetailScreen(
             onPractice,
             icon = if (locked) IteraIcons.Lock else IteraIcons.Play,
             enabled = !locked,
+            skill = sc,
         )
         if (technique == Technique.Pomodoro || technique == Technique.DeepWork) IteraButton(stringResource(R.string.breath_title), onBreathing, kind = ButtonKind.Ghost)
         if (technique == Technique.DailyReflection || technique == Technique.Prediction) {
             IteraButton(stringResource(R.string.pt_entry), onPrediction, kind = ButtonKind.Secondary)
         }
-        if (!locked) Column {
-            Text(stringResource(R.string.detail_history), style = Itera.type.label, color = c.ink, modifier = Modifier.padding(bottom = 4.dp))
+        if (!locked) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.detail_history), style = Itera.type.label, color = c.ink)
             if (history.isEmpty()) {
-                Text(stringResource(R.string.detail_no_history), style = Itera.type.bodySmall, color = c.ink2, modifier = Modifier.padding(vertical = 8.dp))
-            }
-            history.forEach { e ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(e.date.format(dateFormat), style = Itera.type.bodySmall, color = c.ink2, modifier = Modifier.width(110.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(e.technique.title), style = Itera.type.bodySmall, color = c.ink)
-                        if (e.note.isNotBlank()) Text(stringResource(R.string.detail_note, e.note), style = Itera.type.bodySmall, color = c.ink2)
+                Text(
+                    stringResource(R.string.detail_no_history), style = Itera.type.bodySmall, color = c.ink2,
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.surface2).padding(16.dp),
+                )
+            } else {
+                IteraCard(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), gap = 0.dp, radius = 20.dp) {
+                    history.forEachIndexed { index, e ->
+                        if (index > 0) Divider()
+                        Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                            Text(e.date.format(dateFormat), style = Itera.type.bodySmall, color = c.ink2, modifier = Modifier.width(104.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(stringResource(e.technique.title), style = Itera.type.bodySmall, color = c.ink)
+                                if (e.note.isNotBlank()) Text(stringResource(R.string.detail_note, e.note), style = Itera.type.bodySmall, color = c.ink2)
+                            }
+                        }
                     }
                 }
-                Divider()
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.detail_related), style = Itera.type.label, color = c.ink)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                technique.related.forEach { r ->
-                    Row(
-                        Modifier.clip(CircleShape).background(c.surface).clickable(role = Role.Button) { onTechnique(r) }
-                            .padding(start = 6.dp, end = 14.dp, top = 6.dp, bottom = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        TechniqueToken(r, 40.dp, 20.dp)
-                        Text(stringResource(r.title), style = Itera.type.bodySmall.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
-                    }
-                }
+            technique.related.forEach { r ->
+                TechniqueNavRow(r, stringResource(r.title), { onTechnique(r) }, subtitle = stringResource(r.skill.title))
             }
         }
     }

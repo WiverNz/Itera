@@ -160,7 +160,7 @@ fun OfflineModelSheet(
                 IteraButton(stringResource(R.string.voice_offline_remove), {
                     onRemove()
                     onDismiss()
-                }, kind = ButtonKind.Secondary)
+                }, kind = ButtonKind.Danger)
             } else if (!busy) {
                 if (downloadAvailable) {
                     IteraButton(

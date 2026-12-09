@@ -75,39 +75,39 @@ fun createIteraType(locale: java.util.Locale): IteraType {
         hero = TextStyle(
             fontFamily = display,
             fontWeight = FontWeight.Bold,
-            fontSize = 42.sp,
-            lineHeight = 44.sp,
+            fontSize = 32.sp,
+            lineHeight = 35.sp,
             letterSpacing = (-0.02).em,
             lineHeightStyle = tight
         ),
         display = TextStyle(
             fontFamily = display,
             fontWeight = FontWeight.Bold,
-            fontSize = 34.sp,
-            lineHeight = 36.sp,
+            fontSize = 28.sp,
+            lineHeight = 32.sp,
             letterSpacing = (-0.02).em,
             lineHeightStyle = tight
         ),
         title = TextStyle(
             fontFamily = display,
             fontWeight = FontWeight.Bold,
-            fontSize = 30.sp,
-            lineHeight = 33.sp,
+            fontSize = 24.sp,
+            lineHeight = 28.sp,
             letterSpacing = (-0.02).em,
             lineHeightStyle = tight
         ),
         headline = TextStyle(
             fontFamily = display,
             fontWeight = FontWeight.Bold,
-            fontSize = 22.sp,
-            lineHeight = 27.sp,
+            fontSize = 20.sp,
+            lineHeight = 25.sp,
             letterSpacing = (-0.01).em
         ),
         bodyLarge = TextStyle(
             fontFamily = body,
             fontWeight = FontWeight.Normal,
-            fontSize = 18.sp,
-            lineHeight = 26.sp
+            fontSize = 17.sp,
+            lineHeight = 25.sp
         ),
         body = TextStyle(
             fontFamily = body,
@@ -130,13 +130,13 @@ fun createIteraType(locale: java.util.Locale): IteraType {
         label = TextStyle(
             fontFamily = body,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 17.sp,
-            lineHeight = 22.sp
+            fontSize = 16.sp,
+            lineHeight = 21.sp
         ),
         eyebrow = TextStyle(
             fontFamily = body,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 13.sp,
+            fontSize = 12.sp,
             lineHeight = 16.sp,
             letterSpacing = 0.06.em
         ),

@@ -151,11 +151,11 @@ private fun FocusContent(minutes: Int, onEnd: () -> Unit) {
                 Modifier
                     .size(84.dp)
                     .clip(CircleShape)
-                    .background(c.ink)
+                    .background(Skill.Focus.colors(c.isDark).accent)
                     .clickable(role = Role.Button, onClickLabel = stringResource(if (running) R.string.focus_pause else R.string.focus_resume)) { running = !running },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(if (running) IteraIcons.Pause else IteraIcons.Play, stringResource(if (running) R.string.focus_pause else R.string.focus_resume), tint = c.bg, modifier = Modifier.size(30.dp))
+                Icon(if (running) IteraIcons.Pause else IteraIcons.Play, stringResource(if (running) R.string.focus_pause else R.string.focus_resume), tint = Skill.Focus.colors(c.isDark).onAccent, modifier = Modifier.size(30.dp))
             }
             TextControl(stringResource(R.string.focus_end), onEnd)
         }

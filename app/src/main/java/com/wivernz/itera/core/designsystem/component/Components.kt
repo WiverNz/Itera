@@ -13,9 +13,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -73,7 +77,9 @@ import com.wivernz.itera.R
 import com.wivernz.itera.core.designsystem.icon.IteraIcons
 import com.wivernz.itera.core.designsystem.theme.Itera
 import com.wivernz.itera.core.designsystem.theme.IteraMotion
+import com.wivernz.itera.core.designsystem.theme.IteraShapes
 import com.wivernz.itera.core.designsystem.theme.LocalReduceMotion
+import com.wivernz.itera.core.designsystem.theme.SkillColors
 import com.wivernz.itera.core.designsystem.theme.colors
 import com.wivernz.itera.domain.model.MasteryLevel
 import com.wivernz.itera.domain.model.Skill
@@ -161,7 +167,64 @@ fun Pill(text: String, container: Color, content: Color, modifier: Modifier = Mo
 
 // ---------------------------------------------------------------- buttons
 
-enum class ButtonKind { Primary, Secondary, Ghost }
+/**
+ * Action hierarchy (docs/ux/04-design-system.md): [Primary] is the one filled action of a screen or step,
+ * [Secondary] a tonal companion (Add, Edit), [Outlined] a lighter alternative, [Ghost] a text action (Skip,
+ * Cancel), [Danger] a destructive tonal action. Navigation is a row, never a filled button.
+ */
+enum class ButtonKind { Primary, Secondary, Outlined, Ghost, Danger }
+
+/** Container, content and pressed-container colors for one button role. */
+private data class ButtonColors(
+    val bg: Color,
+    val fg: Color,
+    val pressed: Color,
+    val border: Color?
+)
+
+@Composable
+private fun buttonColors(kind: ButtonKind, skill: SkillColors?): ButtonColors {
+    val c = Itera.colors
+    val shade = if (c.isDark) Color.Black.copy(alpha = 0.18f) else Color.Black.copy(alpha = 0.14f)
+    val tint = c.ink.copy(alpha = 0.08f)
+    return when (kind) {
+        ButtonKind.Primary -> if (skill != null) {
+            ButtonColors(skill.accent, skill.onAccent, shade.compositeOver(skill.accent), null)
+        } else {
+            ButtonColors(c.accent, c.onAccent, c.accentPressed, null)
+        }
+        ButtonKind.Secondary -> {
+            val bg = skill?.container ?: c.accentSoft
+            ButtonColors(bg, skill?.content ?: c.onAccentSoft, tint.compositeOver(bg), null)
+        }
+        ButtonKind.Outlined -> {
+            val fg = skill?.content ?: c.accent
+            ButtonColors(Color.Transparent, fg, tint, fg)
+        }
+        ButtonKind.Ghost -> ButtonColors(Color.Transparent, c.ink2, tint, null)
+        ButtonKind.Danger -> ButtonColors(
+            c.dangerSoft,
+            c.danger,
+            tint.compositeOver(c.dangerSoft),
+            null
+        )
+    }
+}
+
+/**
+ * The skill whose accent a technique's own screens use for their filled and tonal actions. Exercise routes
+ * provide it; everywhere else it is null and actions use the global sage primary.
+ */
+val LocalActionSkill = androidx.compose.runtime.compositionLocalOf<Skill?> { null }
+
+/** Gives the actions inside [content] the accent of [skill]. */
+@Composable
+fun SkillActions(skill: Skill, content: @Composable () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalActionSkill provides skill,
+        content = content
+    )
+}
 
 @Composable
 fun IteraButton(
@@ -170,29 +233,47 @@ fun IteraButton(
     kind: ButtonKind = ButtonKind.Primary,
     icon: ImageVector? = null,
     enabled: Boolean = true,
-    height: Dp = 56.dp,
+    height: Dp = 52.dp,
+    skill: SkillColors? = LocalActionSkill.current?.colors(Itera.colors.isDark),
     modifier: Modifier = Modifier
 ) {
     val c = Itera.colors
-    val (bg, fg) = when (kind) {
-        ButtonKind.Primary -> c.ink to c.onInk
-        ButtonKind.Secondary -> c.surface2 to c.ink
-        ButtonKind.Ghost -> Color.Transparent to c.ink2
+    val colors = buttonColors(kind, skill)
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val filled = colors.bg != Color.Transparent
+    val bg = when {
+        !enabled -> if (filled) c.disabledBg else Color.Transparent
+        pressed -> colors.pressed
+        else -> colors.bg
     }
+    val fg = if (enabled) colors.fg else c.disabledFg
+    val shape = IteraShapes.Button
     Row(
         modifier
             .fillMaxWidth()
             .heightIn(min = height)
-            .clip(RoundedCornerShape(18.dp))
-            .background(if (enabled) bg else bg.copy(alpha = 0.4f))
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 22.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+            .clip(shape)
+            .background(bg)
+            .then(
+                if (colors.border != null) {
+                    Modifier.border(1.5.dp, if (enabled) colors.border else c.disabledBg, shape)
+                } else {
+                    Modifier
+                }
+            )
+            .clickable(
+                interactionSource = interaction,
+                indication = LocalIndication.current,
+                enabled = enabled,
+                role = Role.Button,
+                onClick = onClick
+            )
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (icon !=
-            null
-        ) {
+        if (icon != null) {
             Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(20.dp))
         }
         Text(text, style = Itera.type.label, color = fg, textAlign = TextAlign.Center)
@@ -268,7 +349,7 @@ fun TechniqueToken(
     skill: Skill,
     icon: ImageVector,
     size: Dp = 48.dp,
-    radius: Dp = size * 0.32f,
+    radius: Dp = size * 0.26f,
     modifier: Modifier = Modifier
 ) {
     val sc = skill.colors(Itera.colors.isDark)
@@ -277,6 +358,47 @@ fun TechniqueToken(
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = null, tint = sc.content, modifier = Modifier.size(size / 2))
+    }
+}
+
+/**
+ * Compact navigation row for a technique or destination: skill-tinted icon tile, a name that wraps, an optional
+ * supporting line and a quiet chevron. Lists of these replace stacks of filled buttons (milestone 018).
+ */
+@Composable
+fun TechniqueNavRow(
+    skill: Skill,
+    icon: ImageVector,
+    title: String,
+    onClick: () -> Unit,
+    subtitle: String? = null,
+    color: Color = Itera.colors.surface,
+    trailing: (@Composable () -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    val c = Itera.colors
+    Row(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(color)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        TechniqueToken(skill, icon, 40.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                title,
+                style = Itera.type.body.copy(fontWeight = FontWeight.SemiBold),
+                color = c.ink
+            )
+            if (subtitle != null) Text(subtitle, style = Itera.type.bodySmall, color = c.ink2)
+        }
+        trailing?.invoke()
+        Icon(IteraIcons.Chevron, null, tint = c.ink2, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -295,8 +417,8 @@ fun ChoiceChip(
         modifier
             .heightIn(min = 44.dp)
             .clip(CircleShape)
-            .border(BorderStroke(1.5.dp, if (selected) c.ink else c.line), CircleShape)
-            .background(if (selected) c.ink else Color.Transparent)
+            .border(BorderStroke(1.5.dp, if (selected) c.accent else c.line), CircleShape)
+            .background(if (selected) c.accentSoft else Color.Transparent)
             .then(
                 if (singleSelect) {
                     Modifier.selectable(selected, role = Role.RadioButton, onClick = onClick)
@@ -309,11 +431,19 @@ fun ChoiceChip(
             .padding(horizontal = 14.dp, vertical = 9.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text,
-            style = Itera.type.bodySmall.copy(fontWeight = FontWeight.Medium),
-            color = if (selected) c.onInk else c.ink
-        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (selected) {
+                Icon(IteraIcons.Check, null, tint = c.onAccentSoft, modifier = Modifier.size(15.dp))
+            }
+            Text(
+                text,
+                style = Itera.type.bodySmall.copy(fontWeight = FontWeight.Medium),
+                color = if (selected) c.onAccentSoft else c.ink
+            )
+        }
     }
 }
 
@@ -383,10 +513,11 @@ fun StepRow(
     subtitle: String,
     accent: Color,
     onClick: (() -> Unit)? = null,
+    skipped: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val c = Itera.colors
-    val stateLabel = stringResource(state.label)
+    val stateLabel = stringResource(if (skipped) R.string.step_skipped else state.label)
     Row(
         modifier.semantics(mergeDescendants = true) { stateDescription = stateLabel }
             .fillMaxWidth()
@@ -403,15 +534,13 @@ fun StepRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        StepDot(state, accent)
+        StepDot(state, accent, skipped = skipped)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 title,
                 style = Itera.type.body.copy(
                     fontWeight = FontWeight.SemiBold,
-                    textDecoration = if (state ==
-                        StepState.Done
-                    ) {
+                    textDecoration = if (state == StepState.Done && !skipped) {
                         TextDecoration.LineThrough
                     } else {
                         null
@@ -430,9 +559,30 @@ fun StepRow(
 }
 
 @Composable
-fun StepDot(state: StepState, accent: Color, size: Dp = 28.dp, modifier: Modifier = Modifier) {
+fun StepDot(
+    state: StepState,
+    accent: Color,
+    size: Dp = 28.dp,
+    skipped: Boolean = false,
+    modifier: Modifier = Modifier
+) {
     val c = Itera.colors
     val reduced = LocalReduceMotion.current
+    // Skipped is neutral, never an error: a quiet dash on a neutral disc (docs/ux/04-design-system.md).
+    if (skipped) {
+        Box(
+            modifier.size(size).clip(CircleShape).background(c.surface2),
+            contentAlignment = Alignment.Center
+        ) {
+            Box(
+                Modifier.size(
+                    width = size * 0.36f,
+                    height = 2.dp
+                ).clip(CircleShape).background(c.ink2)
+            )
+        }
+        return
+    }
     when (state) {
         StepState.Done -> Box(
             modifier.size(size).clip(CircleShape).background(accent),
@@ -488,6 +638,11 @@ fun StepDot(state: StepState, accent: Color, size: Dp = 28.dp, modifier: Modifie
 
 // ---------------------------------------------------------------- mastery ladder
 
+/**
+ * The four mastery stages as a compact vertical list, so each localized stage name sits next to its own state:
+ * reached stages carry a check in the skill accent, the current one is marked, later ones stay neutral.
+ * Levels and thresholds come from the engine unchanged.
+ */
 @Composable
 fun MasteryLadder(
     level: MasteryLevel,
@@ -499,62 +654,75 @@ fun MasteryLadder(
     val reached = level.ordinal
     val description = stringResource(R.string.mastery_a11y, stringResource(level.title), reached)
     val steps = MasteryLevel.entries.drop(1)
-    val labelStyle = Itera.type.caption.copy(fontWeight = FontWeight.SemiBold)
-    val longest = steps.maxOf { rememberTextFit(stringResource(it.title), labelStyle).longestWord }
-    val label = @Composable { i: Int, m: MasteryLevel ->
-        Text(
-            stringResource(m.title),
-            style = Itera.type.caption.copy(
-                fontWeight = if (i <
-                    reached
-                ) {
-                    FontWeight.SemiBold
-                } else {
-                    FontWeight.Normal
-                }
-            ),
-            color = if (i < reached) c.ink else c.ink2
-        )
-    }
-    androidx.compose.foundation.layout.BoxWithConstraints(
+    val reduced = LocalReduceMotion.current
+    var started by remember { mutableStateOf(false) }
+    LaunchedEffect(animate) { started = true }
+    Column(
         modifier.fillMaxWidth().semantics(mergeDescendants = true) {
             contentDescription =
                 description
-        }
+        },
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        // At large text the labels flow under the bars rather than split their words in a quarter of the width.
-        val underBars = (maxWidth - 18.dp) / steps.size >= longest
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                steps.forEachIndexed { i, m ->
-                    val target = if (i < reached) 1f else 0f
-                    val reduced = LocalReduceMotion.current
-                    var started by remember { mutableStateOf(false) }
-                    LaunchedEffect(animate) { started = true }
-                    val fill by animateFloatAsState(
-                        if (!animate || started || reduced) target else 0f,
-                        animationSpec = IteraMotion.mastery(i, reduced || !animate),
-                        label = "ladder$i"
-                    )
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Box(
-                            Modifier.fillMaxWidth().height(
-                                8.dp
-                            ).clip(CircleShape).background(c.surface2)
-                                .drawBehind {
-                                    drawRect(color, size = size.copy(width = size.width * fill))
-                                }
+        steps.forEachIndexed { i, m ->
+            val done = i < reached
+            val current = i == reached - 1
+            val fill by animateFloatAsState(
+                if (done && (!animate || started || reduced)) 1f else 0f,
+                animationSpec = IteraMotion.mastery(i, reduced || !animate),
+                label = "ladder$i"
+            )
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 28.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    Modifier.size(22.dp).clip(CircleShape)
+                        .background(if (done) color.copy(alpha = fill) else Color.Transparent)
+                        .then(if (done) Modifier else Modifier.border(1.5.dp, c.line, CircleShape)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (done) {
+                        Icon(
+                            IteraIcons.Check,
+                            null,
+                            tint = c.surface.copy(alpha = fill),
+                            modifier = Modifier.size(13.dp)
                         )
-                        if (underBars) label(i, m)
                     }
                 }
-            }
-            if (!underBars) {
-                androidx.compose.foundation.layout.FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) { steps.forEachIndexed { i, m -> label(i, m) } }
+                Text(
+                    stringResource(m.title),
+                    style = Itera.type.bodySmall.copy(
+                        fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal
+                    ),
+                    color = if (done) c.ink else c.ink2,
+                    modifier = Modifier.weight(1f)
+                )
+                if (current) {
+                    Text(
+                        stringResource(R.string.mastery_current),
+                        style = Itera.type.caption.copy(fontWeight = FontWeight.SemiBold),
+                        color = color
+                    )
+                }
             }
         }
+    }
+}
+
+/** A number with its label underneath: practice counts and similar facts, read as two separate statistics. */
+@Composable
+fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier.clip(RoundedCornerShape(12.dp)).background(Itera.colors.surface2)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .semantics(mergeDescendants = true) { },
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Text(value, style = Itera.type.headline, color = Itera.colors.ink)
+        Text(label, style = Itera.type.caption, color = Itera.colors.ink2)
     }
 }
 

@@ -18,13 +18,14 @@ Train places Breathing exercises directly below its subtitle, before the curricu
 | --- | --- |
 | Title | "Train" in `display` |
 | Sub | `body` `ink2` |
-| Week block | `spacedBy(10)`: `SectionTitle("Week {n} - {name}", "Day {d} of {authoredLength}")`, then `ProgressBar(programDay / authoredLength, ink)` |
+| Week block | `spacedBy(10)`: `SectionTitle("Week {n} - {name}", "Day {d} of {authoredLength}")`, then `ProgressBar(programDay / authoredLength, accent)` |
 | Week names | 1 Foundations, 2 Depth, 3+ Combine. `week = (programDay - 1) / 7 + 1` |
 | Day rows | `spacedBy(2)`, showing the seven days of the current week |
 | Today's row | radius 20 on `surface`, clickable to Today, padding h14 v12, `spacedBy(14)`: day label in `caption` Bold `accent` at `width(52)`, `TechniqueToken(40)`, a column with the technique name in `label` and "Today · {Skill}" in `caption` `ink2`, trailing `Chevron` 18 `ink2` |
 | Past rows | `heightIn(min = 44)`, padding h14: day label `caption` SemiBold `ink2` at `width(52)`, a 20 dp `Check` in the skill colour inside a 40 dp box, name in `body` `ink2`. Clickable to that technique's detail |
 | Future rows | Same, but an 8 dp skill dot instead of the check, name in `body` `ink`, not clickable |
-| Review card | Shown when a review is due. `fillMaxWidth`, radius 20, **Learning container background**, padding h16 v14, `spacedBy(14)`: `TechniqueToken(Spaced, 40)`, a column with "Review due today" in `caption` SemiBold in the Learning content colour and the item in `body` SemiBold `ink`, trailing `Chevron` |
+| Explore new techniques | Shown when a technique added after launch is unlocked but never practised (eligibility, order and destinations unchanged from 015/017). 24 dp above, `spacedBy(8)`: "Explore new techniques" in `headline` (a heading), the one-line hint in `bodySmall` `ink2`, then one `TechniqueNavRow` per eligible technique with its skill name as the supporting line. Rendered from the eligible list, never a fixed six |
+| Review card | Shown when a review is due, 24 dp below the previous section. `fillMaxWidth`, radius 20, **Learning container background**, padding h16 v14, `spacedBy(14)`: `TechniqueToken(Spaced, 40)`, a column with "Review due today" in `caption` SemiBold in the Learning content colour and the item in `body` SemiBold `ink`, trailing `Chevron` |
 | Library row | `LinkRow(Eisenhower icon, "Library", "All {n} techniques · {m} unlocked")` |
 | `LinkRow` | `heightIn(min = 60)`, radius 16, `spacedBy(14)`: 40 dp tile radius 13 on `surface2` with a 20 dp icon, a column with the title in `body` SemiBold and the sub in `bodySmall` `ink2`, trailing `Chevron` 18 |
 
@@ -54,15 +55,12 @@ Full-screen. `ScreenColumn(gap = 22)`.
 | Element | Spec |
 | --- | --- |
 | `TopBar` | empty title, **Back** |
-| Token | `TechniqueToken(64)` |
-| Eyebrow | skill name in the skill content colour |
-| Title | `hero` |
-| Short | `bodyLarge` `ink2` |
-| Why block | `spacedBy(8)`: "Why it helps" in `label`, then `technique.why` in `body` `ink` |
-| Level card | `IteraCard(padding = 18)`: a row with "Your level" in `body` SemiBold (weight 1) and a `Pill` of the level (or "Not started"); `MasteryLadder`; then either the next-level hint or, when locked, "Unlocks on day {n}", in `caption` `ink2` |
-| Primary | "Practice now · {n} min" with the `Play` icon |
-| History | "Your practice" in `label` with `padding(bottom = 4)`; up to five entries, each a row with `padding(vertical = 12)` and `spacedBy(14)`: the date in `bodySmall` `ink2` at `width(110)`, then the note in `bodySmall` `ink` (em dash when blank), followed by a `Divider()`. Empty state: one `bodySmall` `ink2` line with `padding(vertical = 8)` |
-| Related | "Works well with" in `label`, then a `FlowRow(spacedBy(8))` of pills: `CircleShape` on `surface`, padding start 6 / end 14 / v6, `spacedBy(10)`, `TechniqueToken(40, radius 20)` + name in `bodySmall` SemiBold |
+| Header group | `spacedBy(12)`: a row with `TechniqueToken(56)` beside a column of the skill eyebrow (skill content colour) and the name in `title` (a heading, wraps); then the short description in `bodyLarge` `ink2` |
+| Why block | `IteraCard(radius 20, padding 16, gap 8)` on neutral `surface`: "Why it helps" in `label`, then `technique.why` in `body` `ink` |
+| Level card | `IteraCard(radius 20, padding 16, gap 12)`: a row with "Your level" in `body` SemiBold (weight 1) and a `Pill` of the level (or "Not started"); the vertical `MasteryLadder` in the skill accent; then two `StatTile`s side by side ("Practices", "Practice days"); then the next-level hint, or when locked "Unlocks on day {n}", in `caption` `ink2` |
+| Primary | "Practice now · {n} min" with the `Play` icon, filled with the skill accent |
+| History | "Your practice" in `label`; entries in one `IteraCard(radius 20, padding h16 v4)`, each a row with `padding(vertical = 12)` and `spacedBy(14)`: the date in `bodySmall` `ink2` at `width(104)`, then the summary in `bodySmall` `ink` and the note; dividers between entries only. Empty state: one `bodySmall` `ink2` line in a `surface2` box (radius 16, padding 16) |
+| Related | "Works well with" in `label`, then one `TechniqueNavRow` per related technique (`spacedBy(8)`), skill name as the supporting line |
 
 Related lists come from `Technique.related` in `model/Model.kt` and may include locked techniques.
 

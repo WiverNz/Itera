@@ -165,11 +165,11 @@ fun RadioDot(on: Boolean) {
     val c = Itera.colors
     Box(
         Modifier.size(26.dp).clip(CircleShape)
-            .background(if (on) c.ink else androidx.compose.ui.graphics.Color.Transparent)
-            .border(2.dp, if (on) c.ink else c.line, CircleShape),
+            .background(if (on) c.accent else androidx.compose.ui.graphics.Color.Transparent)
+            .border(2.dp, if (on) c.accent else c.line, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        if (on) Icon(IteraIcons.Check, null, tint = c.onInk, modifier = Modifier.size(15.dp))
+        if (on) Icon(IteraIcons.Check, null, tint = c.onAccent, modifier = Modifier.size(15.dp))
     }
 }
 
@@ -207,8 +207,8 @@ fun WelcomeScreen(onStart: () -> Unit, onDemo: () -> Unit) {
         },
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(c.ink), contentAlignment = Alignment.Center) {
-                Icon(IteraIcons.OnePercent, null, tint = c.onInk, modifier = Modifier.size(18.dp))
+            Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(c.accent), contentAlignment = Alignment.Center) {
+                Icon(IteraIcons.OnePercent, null, tint = c.onAccent, modifier = Modifier.size(18.dp))
             }
             Text(stringResource(R.string.app_name), style = Itera.type.headline, color = c.ink, modifier = Modifier.padding(start = 10.dp).weight(1f))
             LanguagePill { showLanguage = true }
@@ -308,7 +308,7 @@ fun FocusAreaRows(vm: AppViewModel) {
                     .heightIn(min = 72.dp)
                     .clip(RoundedCornerShape(20.dp))
                     .background(c.surface)
-                    .border(2.dp, if (on) c.ink else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(20.dp))
+                    .border(2.dp, if (on) c.accent else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(20.dp))
                     .toggleable(value = on, role = Role.Checkbox) { vm.toggleFocusSkill(skill) }
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,

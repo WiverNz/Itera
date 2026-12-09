@@ -171,7 +171,7 @@ fun ReflectionScreen(
                 stringResource(R.string.reflection_skip),
                 onSkip,
                 kind = ButtonKind.Ghost,
-                height = 44.dp,
+                height = 48.dp,
                 enabled = !state.saving
             )
         }

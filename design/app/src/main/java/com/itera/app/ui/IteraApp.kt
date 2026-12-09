@@ -41,6 +41,7 @@ import androidx.navigation.navArgument
 import com.itera.app.R
 import com.itera.app.data.AppViewModel
 import com.itera.app.model.ExerciseKind
+import com.itera.app.model.Skill
 import com.itera.app.model.Technique
 import com.itera.app.ui.components.Divider
 import com.itera.app.ui.components.rememberFittingStyle
@@ -141,6 +142,28 @@ fun NavController.backToToday() {
     }
 }
 
+/** The skill whose accent a dedicated exercise screen uses for its actions (milestone 018); null elsewhere. */
+private fun actionSkill(route: String, e: androidx.navigation.NavBackStackEntry): Skill? = when (route) {
+    Routes.INTRO, Routes.RESULT, "mindset/{technique}" ->
+        e.arguments?.getString("technique")?.let { Technique.valueOf(it).skill }
+    Routes.TWO_MINUTE, Routes.HABIT_STACK, Routes.ENVIRONMENT -> Skill.Habits
+    Routes.EISENHOWER, Routes.COMBINATION -> Skill.Planning
+    Routes.FEYNMAN, Routes.FEYNMAN_FEEDBACK, Routes.REVIEW -> Skill.Learning
+    Routes.PREMORTEM, Routes.PREDICTION, Routes.REFLECTION -> Skill.Reflection
+    Routes.FOCUS, Routes.BREATHING -> Skill.Focus
+    else -> null
+}
+
+/** `composable` that gives exercise routes their skill's action accent. */
+private fun androidx.navigation.NavGraphBuilder.screen(
+    route: String,
+    arguments: List<androidx.navigation.NamedNavArgument> = emptyList(),
+    content: @Composable (androidx.navigation.NavBackStackEntry) -> Unit,
+) = composable(route, arguments) { e ->
+    val skill = actionSkill(route, e)
+    if (skill != null) com.itera.app.ui.components.SkillActions(skill) { content(e) } else content(e)
+}
+
 @Composable
 fun IteraApp(vm: AppViewModel) {
     val predictionVm: com.itera.app.data.PredictionViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
@@ -167,7 +190,7 @@ fun IteraApp(vm: AppViewModel) {
                 Technique.valueOf(e.arguments?.getString("technique") ?: Technique.TwoMinute.name)
 
             // onboarding
-            composable(Routes.WELCOME) {
+            screen(Routes.WELCOME) {
                 WelcomeScreen(
                     onStart = { nav.navigate(Routes.GOALS) },
                     onDemo = {
@@ -176,9 +199,9 @@ fun IteraApp(vm: AppViewModel) {
                     },
                 )
             }
-            composable(Routes.GOALS) { GoalsScreen(vm, onBack = { nav.popBackStack() }, onNext = { nav.navigate(Routes.RHYTHM) }) }
-            composable(Routes.RHYTHM) { RhythmScreen(vm, onBack = { nav.popBackStack() }, onNext = { nav.navigate(Routes.FIRST_WEEK) }) }
-            composable(Routes.FIRST_WEEK) {
+            screen(Routes.GOALS) { GoalsScreen(vm, onBack = { nav.popBackStack() }, onNext = { nav.navigate(Routes.RHYTHM) }) }
+            screen(Routes.RHYTHM) { RhythmScreen(vm, onBack = { nav.popBackStack() }, onNext = { nav.navigate(Routes.FIRST_WEEK) }) }
+            screen(Routes.FIRST_WEEK) {
                 FirstWeekScreen(onBack = { nav.popBackStack() }, onStart = {
                     vm.finishOnboarding()
                     nav.navigate(Routes.TODAY) { popUpTo(Routes.WELCOME) { inclusive = true } }
@@ -186,7 +209,7 @@ fun IteraApp(vm: AppViewModel) {
             }
 
             // tabs
-            composable(Routes.TODAY) {
+            screen(Routes.TODAY) {
                 TodayScreen(
                     vm = vm,
                     onExercise = { t -> nav.navigate(Routes.intro(t)) },
@@ -196,7 +219,7 @@ fun IteraApp(vm: AppViewModel) {
                     onWrapUp = { nav.navigate(Routes.DAY_COMPLETE) },
                 )
             }
-            composable(Routes.TRAIN) {
+            screen(Routes.TRAIN) {
                 TrainScreen(
                     vm = vm,
                     onToday = { nav.switchTab(Routes.TODAY) },
@@ -207,17 +230,17 @@ fun IteraApp(vm: AppViewModel) {
                     onTechnique = { t -> nav.navigate(Routes.detail(t)) },
                 )
             }
-            composable(Routes.PROGRESS) {
+            screen(Routes.PROGRESS) {
                 ProgressScreen(vm, onHistory = { nav.navigate(Routes.HISTORY) }, onLibrary = { nav.navigate(Routes.LIBRARY) })
             }
-            composable(Routes.YOU) { ProfileScreen(vm) { erased -> predictionVm.erase(); expansionVm.erase(); nav.navigate(if (erased) Routes.WELCOME else Routes.TODAY) { popUpTo(nav.graph.id) { inclusive = true } } } }
+            screen(Routes.YOU) { ProfileScreen(vm) { erased -> predictionVm.erase(); expansionVm.erase(); nav.navigate(if (erased) Routes.WELCOME else Routes.TODAY) { popUpTo(nav.graph.id) { inclusive = true } } } }
 
             // secondary
-            composable(Routes.LIBRARY) {
+            screen(Routes.LIBRARY) {
                 LibraryScreen(vm, onBack = { nav.popBackStack() }, onTechnique = { t -> nav.navigate(Routes.detail(t)) })
             }
-            composable(Routes.HISTORY) { HistoryScreen(vm, onBack = { nav.popBackStack() }, onPrediction = { nav.navigate(Routes.PREDICTION_HISTORY) }) }
-            composable(Routes.DETAIL, listOf(techArg)) { e ->
+            screen(Routes.HISTORY) { HistoryScreen(vm, onBack = { nav.popBackStack() }, onPrediction = { nav.navigate(Routes.PREDICTION_HISTORY) }) }
+            screen(Routes.DETAIL, listOf(techArg)) { e ->
                 val t = technique(e)
                 TechniqueDetailScreen(
                     vm = vm,
@@ -231,7 +254,7 @@ fun IteraApp(vm: AppViewModel) {
             }
 
             // exercise flow
-            composable(Routes.INTRO, listOf(techArg)) { e ->
+            screen(Routes.INTRO, listOf(techArg)) { e ->
                 val t = technique(e)
                 ExerciseIntroScreen(
                     vm = vm,
@@ -240,13 +263,13 @@ fun IteraApp(vm: AppViewModel) {
                     onStart = { if (t == Technique.Prediction) expansionVm.open(); nav.navigate(Routes.practice(t)) },
                 )
             }
-            composable(Routes.RESULT, listOf(techArg)) { e ->
+            screen(Routes.RESULT, listOf(techArg)) { e ->
                 ExerciseResultScreen(vm, technique(e), onDone = { nav.backToToday() })
             }
-            composable(Routes.TWO_MINUTE) {
+            screen(Routes.TWO_MINUTE) {
                 TwoMinuteScreen(onClose = { nav.popBackStack() }, onFinish = { nav.navigate(Routes.result(Technique.TwoMinute)) }, onSkip = { nav.backToToday() })
             }
-            composable(
+            screen(
                 Routes.FOCUS,
                 listOf(
                     navArgument("minutes") { type = NavType.IntType },
@@ -264,25 +287,25 @@ fun IteraApp(vm: AppViewModel) {
                     }
                 })
             }
-            composable(Routes.EISENHOWER) {
+            screen(Routes.EISENHOWER) {
                 EisenhowerScreen(onClose = { nav.popBackStack() }, onDone = { nav.navigate(Routes.result(Technique.Eisenhower)) })
             }
-            composable(Routes.FEYNMAN) {
+            screen(Routes.FEYNMAN) {
                 FeynmanScreen(onClose = { nav.popBackStack() }, onDone = { nav.navigate(Routes.FEYNMAN_FEEDBACK) })
             }
-            composable(Routes.FEYNMAN_FEEDBACK) {
+            screen(Routes.FEYNMAN_FEEDBACK) {
                 FeynmanFeedbackScreen(onBack = { nav.popBackStack() }, onDone = { nav.navigate(Routes.result(Technique.Feynman)) })
             }
-            composable(Routes.REVIEW) {
+            screen(Routes.REVIEW) {
                 ReviewScreen(onClose = { nav.popBackStack() }, onDone = { nav.navigate(Routes.result(Technique.Spaced)) })
             }
-            composable(Routes.PREMORTEM) {
+            screen(Routes.PREMORTEM) {
                 PremortemScreen(onClose = { nav.popBackStack() }, onDone = { nav.navigate(Routes.result(Technique.Premortem)) })
             }
-            composable(Routes.HABIT_STACK) {
+            screen(Routes.HABIT_STACK) {
                 HabitStackScreen(onClose = { nav.popBackStack() }, onDone = { nav.navigate(Routes.result(Technique.HabitStack)) })
             }
-            composable(Routes.COMBINATION) {
+            screen(Routes.COMBINATION) {
                 CombinationScreen(
                     vm = vm,
                     onClose = { nav.popBackStack() },
@@ -293,33 +316,33 @@ fun IteraApp(vm: AppViewModel) {
                 )
             }
 
-            composable(Routes.PREDICTION) {
+            screen(Routes.PREDICTION) {
                 androidx.compose.runtime.LaunchedEffect(Unit) { if (expansionVm.state.record.id == 0L) expansionVm.open() }
                 com.itera.app.ui.expansion.ExpansionPredictionRoute(expansionVm, { nav.popBackStack() }, { vm.record(Technique.Prediction) })
             }
 
-            composable(Routes.PREDICTION_HISTORY) {
+            screen(Routes.PREDICTION_HISTORY) {
                 com.itera.app.ui.expansion.ExpansionPredictionHistory(expansionVm, vm.isUnlocked(Technique.Prediction), { nav.popBackStack() }, { nav.navigate(Routes.PREDICTION) })
             }
-            composable("mindset/{technique}", arguments = listOf(techArg)) { entry ->
+            screen("mindset/{technique}", arguments = listOf(techArg)) { entry ->
                 val t = technique(entry)
                 com.itera.app.ui.expansion.MindsetScreen(t, { nav.popBackStack() }, { answers ->
                     if (t == Technique.MorningIntention) vm.morningIntention = answers.first().takeIf { it.isNotBlank() }
                     nav.navigate(Routes.result(t))
                 }, onSkip = { nav.backToToday() })
             }
-            composable(Routes.ENVIRONMENT) {
+            screen(Routes.ENVIRONMENT) {
                 com.itera.app.ui.expansion.EnvironmentScreen({ nav.popBackStack() }, { nav.navigate(Routes.result(Technique.Environment)) })
             }
-            composable(Routes.BREATHING) { com.itera.app.ui.expansion.BreathingPauseRoute { nav.popBackStack() } }
+            screen(Routes.BREATHING) { com.itera.app.ui.expansion.BreathingPauseRoute { nav.popBackStack() } }
 
             // evening
-            composable(Routes.REFLECTION) {
+            screen(Routes.REFLECTION) {
                 ReflectionScreen(vm, onClose = { nav.popBackStack() }, onPrediction = { nav.navigate(Routes.detail(Technique.Prediction)) }, onDone = {
                     nav.navigate(Routes.DAY_COMPLETE) { popUpTo(Routes.TODAY) }
                 })
             }
-            composable(Routes.DAY_COMPLETE) {
+            screen(Routes.DAY_COMPLETE) {
                 DayCompleteScreen(vm, onGoodNight = {
                     vm.startNextDay()
                     nav.backToToday()
@@ -360,8 +383,13 @@ private fun BottomBar(current: String?, onSelect: (String) -> Unit) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(tab.icon, contentDescription = null, tint = if (selected) c.ink else c.ink2, modifier = Modifier.size(24.dp))
+                    Box(
+                        Modifier.clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(if (selected) c.selected else androidx.compose.ui.graphics.Color.Transparent)
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(tab.icon, contentDescription = null, tint = if (selected) c.onAccentSoft else c.ink2, modifier = Modifier.size(24.dp))
                     }
                     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         val text = stringResource(tab.label)

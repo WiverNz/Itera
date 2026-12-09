@@ -85,11 +85,15 @@ fun ExerciseIntroScreen(vm: AppViewModel, technique: Technique, onClose: () -> U
         },
     ) {
         TopBar(stringResource(R.string.exercise_label), onClose)
-        TechniqueToken(technique, 64.dp)
-        Eyebrow(stringResource(R.string.exercise_meta, stringResource(technique.skill.title), vm.programDay), sc.content)
-        Text(stringResource(technique.title), style = Itera.type.hero, color = c.ink)
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            TechniqueToken(technique, 56.dp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Eyebrow(stringResource(R.string.exercise_meta, stringResource(technique.skill.title), vm.programDay), sc.content)
+                Text(stringResource(technique.title), style = Itera.type.title, color = c.ink)
+            }
+        }
         Text(stringResource(technique.why), style = Itera.type.bodyLarge, color = c.ink2)
-        IteraCard(radius = 28.dp, padding = PaddingValues(22.dp)) {
+        IteraCard(radius = 20.dp, padding = PaddingValues(18.dp)) {
             Eyebrow(stringResource(R.string.exercise_yours))
             Text(stringResource(technique.task), style = Itera.type.headline.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
         }
@@ -194,7 +198,7 @@ fun ExerciseResultScreen(vm: AppViewModel, technique: Technique, onDone: () -> U
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(c.surface)
-                        .border(2.dp, if (on) c.ink else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(16.dp))
+                        .border(2.dp, if (on) c.accent else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(16.dp))
                         .selectable(selected = on, role = Role.RadioButton) { feeling = f },
                     contentAlignment = Alignment.Center,
                 ) { Text(stringResource(f.title), style = Itera.type.body.copy(fontWeight = FontWeight.SemiBold), color = c.ink) }

@@ -283,14 +283,14 @@ private fun Choice(
             stringResource(R.string.voice_confirm),
             onConfirm,
             enabled = selected != null,
-            height = 44.dp,
+            height = 48.dp,
             modifier = Modifier.weight(1f).testTag("VoiceConfirm")
         )
         IteraButton(
             stringResource(R.string.voice_cancel),
             onCancel,
-            kind = ButtonKind.Secondary,
-            height = 44.dp,
+            kind = ButtonKind.Outlined,
+            height = 48.dp,
             modifier = Modifier.weight(1f)
         )
     }

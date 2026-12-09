@@ -7,8 +7,8 @@
 
 A native Android app that teaches productivity techniques through daily practice, not through another list of things to do.
 
-> **Status: milestone 017 (Mindset & Resilience techniques and Two-Minute Rule preparation) implemented; owner device, accessibility and native-speaker review outstanding. Public release gated on manual visual and accessibility review.**
-> Every MVP milestone is implemented and release readiness (011) is complete for the GitHub sideload release; Google Play is not yet approved. The first public release is tagged by the owner; see the [changelog](CHANGELOG.md) for downloads and known limitations, and the issue index for [milestone status](docs/issues/README.md#mindset--two-minute-rule-2026-12-09).
+> **Status: milestone 018 (UI/UX refinement: new palette, action hierarchy, compact Today, Train and technique screens) implemented after 017 (Mindset & Resilience techniques); owner device, accessibility and native-speaker review outstanding. Public release gated on manual visual and accessibility review.**
+> Every MVP milestone is implemented and release readiness (011) is complete for the GitHub sideload release; Google Play is not yet approved. The first public release is tagged by the owner; see the [changelog](CHANGELOG.md) for downloads and known limitations, and the issue index for [milestone status](docs/issues/README.md#uiux-refinement-2026-12-09).
 
 ## What it is
 

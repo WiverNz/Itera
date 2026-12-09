@@ -38,6 +38,7 @@ import com.wivernz.itera.core.designsystem.component.IteraCard
 import com.wivernz.itera.core.designsystem.component.MasteryLadder
 import com.wivernz.itera.core.designsystem.component.Pill
 import com.wivernz.itera.core.designsystem.component.ScreenColumn
+import com.wivernz.itera.core.designsystem.component.SkillActions
 import com.wivernz.itera.core.designsystem.component.title
 import com.wivernz.itera.core.designsystem.theme.Itera
 import com.wivernz.itera.core.designsystem.theme.colors
@@ -53,15 +54,17 @@ fun ExerciseResultRoute(vm: ExerciseResultViewModel, onDone: () -> Unit) {
         return
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.flush() }
-    ExerciseResultScreen(
-        state,
-        onDifficulty = vm::setDifficulty,
-        onNote = vm::setNote,
-        onDone = {
-            vm.flush()
-            onDone()
-        }
-    )
+    SkillActions(state.skill) {
+        ExerciseResultScreen(
+            state,
+            onDifficulty = vm::setDifficulty,
+            onNote = vm::setNote,
+            onDone = {
+                vm.flush()
+                onDone()
+            }
+        )
+    }
 }
 
 private val Difficulty.label: Int get() = when (this) {
@@ -152,7 +155,7 @@ fun ExerciseResultScreen(
                         .background(c.surface)
                         .border(
                             2.dp,
-                            if (on) c.ink else Color.Transparent,
+                            if (on) c.accent else Color.Transparent,
                             RoundedCornerShape(16.dp)
                         )
                         .selectable(selected = on, role = Role.RadioButton) { onDifficulty(d) }

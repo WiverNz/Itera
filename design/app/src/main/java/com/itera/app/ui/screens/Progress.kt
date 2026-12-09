@@ -92,7 +92,7 @@ fun ProgressScreen(vm: AppViewModel, onHistory: () -> Unit, onLibrary: () -> Uni
                     val on = vm.log.any { it.date == d }
                     Box(
                         Modifier.weight(1f).height(28.dp).clip(RoundedCornerShape(8.dp))
-                            .background(if (on) c.ink else c.surface2)
+                            .background(if (on) c.accent else c.surface2)
                             .then(if (d == today) Modifier.border(2.dp, c.accent, RoundedCornerShape(8.dp)) else Modifier),
                     )
                 }

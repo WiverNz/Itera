@@ -8,14 +8,15 @@ Today answers one question: what should I do right now? One hero card with a sin
 
 ## 1. Anatomy
 
-`ScreenColumn(gap = 22)`, no bottom block.
+`ScreenColumn(gap = 20)`, no bottom block. Milestone 018 made the header and card compact so the schedule starts on the first screen; nothing has a fixed height and everything reflows at large text.
 
 ```
-Header row        greeting (display, weight 1) | Pill("Day N", surface2, ink)   [Alignment.Bottom]
+Header row        greeting (display 28, weight 1, wraps) | Pill("Day N", surface2, ink2)   [CenterVertically, spacedBy(12)]
 Carry-over        optional: icon 18 + annotated text
-Hero card         IteraCard(radius 28, padding 22, gap 14)
-Section           SectionTitle("Today", "{done} / {total}")
-Steps             StepRow x N, spacedBy(4)
+Hero card         IteraCard(radius 20, padding 18, gap 12)
+Section           "Today" (label) | "{done} of {total} done" (bodySmall SemiBold ink2)
+                  ProgressBar(done / total, accent, height 4)
+Steps             StepRow x N, spacedBy(2)
 ```
 
 ## 2. Header
@@ -35,13 +36,13 @@ Not tappable.
 
 ## 4. Hero card
 
-`HeroCard` is a private composable in `Today.kt`: `IteraCard(radius = 28, padding = 22, gap = 14)` containing an eyebrow row (`Eyebrow` weight 1 + optional `Pill`), a 60 dp `TechniqueToken`, the title in `display`, a line in `bodyLarge` `ink2`, an optional meta line in `bodySmall` `ink2`, and an `IteraButton` with `padding(top = 4)`.
+`HeroCard` is a private composable in `Today.kt`: `IteraCard(radius = 20, padding = 18, gap = 12)` containing an eyebrow row (`Eyebrow` weight 1 + optional `Pill`), then a row with the 48 dp `TechniqueToken` in its skill container beside a column holding the title in `title` (`headline` above font scale 1.5) and the meta line (duration · skill) in `bodySmall` `ink2`, then the short line in `body` `ink2`, and an `IteraButton` with `padding(top = 2)` filled with the hero's skill accent (`SkillColors.accent` / `onAccent`). The day-done card has no skill and uses the global sage primary.
 
 **Selection**, in order (D-06):
 
 | Condition | Eyebrow | Badge | Token | Title | CTA |
 | --- | --- | --- | --- | --- | --- |
-| Exercise not done, normal day | "Today's training" in the technique's skill colour | "New" in `accentSoft`/`accent` | the technique | technique name | "Start today's exercise" |
+| Exercise not done, normal day | "Today's training" in the technique's skill colour | "New" in `accentSoft`/`onAccentSoft` | the technique | technique name | "Start today's exercise" |
 | Exercise not done, combination day | "Combination" | - | `Pareto` | combination title | "Start today's exercise" |
 | Focus not done **and** `hour < 18` | "Next up - optional" in the Focus colour | - | `DeepWork` | "{n}-minute focus" | "Start focus session" |
 | Reflection not done | "Evening" in the Reflection colour | - | `DailyReflection` | "Evening reflection" | "Start reflection" |
@@ -53,7 +54,7 @@ The eyebrow always carries the hero's skill colour. The focus branch is gated on
 
 ## 5. Steps
 
-`SectionTitle("Today", "{completed} / {total}")` then one `StepRow` per step, `spacedBy(4)`.
+"Today" with "{completed} of {total} done" and a 4 dp progress bar in the global primary, then one `StepRow` per step, `spacedBy(2)`.
 
 The prototype has exactly three: exercise, focus, reflection, and a hard-coded denominator of 3. **Production** renders one row per activity in the day's plan and uses the real total, so a due review adds a fourth row (P-01). Everything else about the rows is unchanged.
 
@@ -63,9 +64,9 @@ The prototype has exactly three: exercise, focus, reflection, and a hard-coded d
 | Focus | `Done`, else `Now` if the exercise is done, else `Next` | "Suggested around {11:00}" |
 | Reflection | `Done`, else `Now` if the exercise is done and (focus is done or `hour >= 18`), else `Next` | "{evening time} - 2 min" |
 
-A completed row's subtitle is the user's note, falling back to "Done". Completed rows are not clickable and their title is struck through in `ink2` (`StepRow` handles this).
+A completed row's subtitle is the user's note, falling back to "Done". Completed rows are not clickable and their title is struck through in `ink2` (`StepRow` handles this). A skipped row (production) shows a neutral dash dot, no strikethrough and "Skipped" as its subtitle and state description: neutral, never an error colour.
 
-The exercise row's accent is the technique's skill colour; focus uses Focus; reflection uses Reflection.
+The row's dot uses the skill accent: the technique's skill for the exercise, Focus for focus, Reflection for reflection.
 
 ## 6. States
 

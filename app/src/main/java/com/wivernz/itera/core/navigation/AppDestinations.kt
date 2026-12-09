@@ -4,8 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import com.wivernz.itera.core.designsystem.component.SkillActions
 import com.wivernz.itera.domain.model.ActivityState
 import com.wivernz.itera.domain.model.ExerciseType
+import com.wivernz.itera.domain.model.Skill
 import com.wivernz.itera.feature.daycomplete.DayCompleteRoute
 import com.wivernz.itera.feature.exercise.combination.CombinationRoute
 import com.wivernz.itera.feature.exercise.eisenhower.EisenhowerRoute
@@ -43,8 +45,26 @@ import com.wivernz.itera.feature.you.YouRoute
 @Composable
 fun AppDestination(route: AppRoute, actions: NavigationActions) {
     CompositionLocalProvider(LocalVoiceToToday provides actions.backToToday) {
-        Destination(route, actions)
+        val skill = route.actionSkill()
+        if (skill != null) {
+            SkillActions(skill) { Destination(route, actions) }
+        } else {
+            Destination(route, actions)
+        }
     }
+}
+
+/**
+ * The skill whose accent a dedicated exercise screen uses for its actions (milestone 018). Template exercises
+ * (intro, run, result) set theirs from the activity's own skill.
+ */
+private fun AppRoute.actionSkill(): Skill? = when (this) {
+    is Eisenhower, is Combination -> Skill.PLANNING
+    is Feynman, is FeynmanFeedback, is Review -> Skill.LEARNING
+    is Premortem, is Reflection, is Prediction -> Skill.REFLECTION
+    is HabitStack -> Skill.HABITS
+    is FocusSession, BreathingPause -> Skill.FOCUS
+    else -> null
 }
 
 @Composable

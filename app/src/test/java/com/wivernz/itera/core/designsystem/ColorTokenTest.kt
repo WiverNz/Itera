@@ -27,17 +27,17 @@ class ColorTokenTest {
         )
         assertEquals(
             listOf(
-                0xFFF4F2EC,
-                0xFFFFFFFF,
-                0xFFEAE7DF,
-                0xFF1A1C19,
-                0xFF585C55,
-                0xFFA9ACA4,
-                0xFFE0DCD2,
-                0xFFBF4526,
-                0xFFFBE4DA,
-                0xFFF4F2EC,
-                0x6B1A1C19
+                0xFFF6F4EF,
+                0xFFFFFCF8,
+                0xFFEFEBE4,
+                0xFF28332E,
+                0xFF58645D,
+                0xFFA3AAA3,
+                0xFFDADFD6,
+                0xFF46745D,
+                0xFFE1ECE3,
+                0xFFF6F4EF,
+                0x6B28332E
             ).map {
                 Color(it)
             },
@@ -45,16 +45,16 @@ class ColorTokenTest {
         )
         assertEquals(
             listOf(
-                0xFF111311,
-                0xFF1B1E1B,
-                0xFF262A26,
-                0xFFEDECE6,
-                0xFFA6AAA2,
-                0xFF5C605A,
-                0xFF2D312D,
-                0xFFF2825F,
-                0xFF3A231B,
-                0xFF111311,
+                0xFF1B211E,
+                0xFF252D28,
+                0xFF303A33,
+                0xFFE9EDE6,
+                0xFFB3BFB5,
+                0xFF66726A,
+                0xFF414C44,
+                0xFF96C3A6,
+                0xFF34483B,
+                0xFF1B211E,
                 0x99000000
             ).map {
                 Color(it)
@@ -67,31 +67,38 @@ class ColorTokenTest {
 
     @Test fun exactSkillPairs() {
         val light = listOf(
-            0xFFE0E9F6 to 0xFF2F5B93,
-            0xFFF3E6CD to 0xFF835610,
-            0xFFE9E3F6 to 0xFF5C409A,
-            0xFFDCEEE2 to 0xFF2D6A42,
-            0xFFF5E0E0 to 0xFF983A45,
-            0xFFDEF0F0 to 0xFF28686B
+            Triple(0xFFE4ECF6, 0xFF385F8A, 0xFF426D9C),
+            Triple(0xFFF5E9D1, 0xFF8B5C1C, 0xFF94651F),
+            Triple(0xFFEEE6F6, 0xFF6C5096, 0xFF765A9F),
+            Triple(0xFFE1EFE5, 0xFF3E6E54, 0xFF467A60),
+            Triple(0xFFF7E5EA, 0xFF94435B, 0xFFA05066),
+            Triple(0xFFE0EFF0, 0xFF306B70, 0xFF377A80)
         )
         val dark = listOf(
-            0xFF1C2736 to 0xFF93B5E6,
-            0xFF2E2618 to 0xFFE2B669,
-            0xFF261F36 to 0xFFB9A3EC,
-            0xFF18291E to 0xFF88C99E,
-            0xFF321C1F to 0xFFEA9CA4,
-            0xFF183032 to 0xFF91CED0
+            0xFF303E51 to 0xFF9BBCE8,
+            0xFF493D29 to 0xFFE0B66F,
+            0xFF40354F to 0xFFC4AFE8,
+            0xFF30483A to 0xFF95C9A6,
+            0xFF4C333C to 0xFFE7A8BA,
+            0xFF2B4548 to 0xFF92CFD0
         )
         Skill.entries.forEachIndexed { i, skill ->
             assertEquals(
                 SkillColors(
                     Color(light[i].first),
-                    Color(light[i].second)
+                    Color(light[i].second),
+                    Color(light[i].third),
+                    Color(0xFFFFFFFF)
                 ),
                 skill.colors(false)
             )
             assertEquals(
-                SkillColors(Color(dark[i].first), Color(dark[i].second)),
+                SkillColors(
+                    Color(dark[i].first),
+                    Color(dark[i].second),
+                    Color(dark[i].second),
+                    Color(0xFF1B211E)
+                ),
                 skill.colors(true)
             )
         }

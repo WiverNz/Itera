@@ -108,13 +108,13 @@ fun CombinationScreen(vm: AppViewModel, onClose: () -> Unit, onContinue: () -> U
                                 .heightIn(min = 46.dp)
                                 .clip(RoundedCornerShape(14.dp))
                                 .background(c.surface)
-                                .border(2.dp, if (on) c.ink else Color.Transparent, RoundedCornerShape(14.dp))
+                                .border(2.dp, if (on) c.accent else Color.Transparent, RoundedCornerShape(14.dp))
                                 .selectable(on, role = Role.RadioButton) { choice = i }
                                 .padding(horizontal = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            Box(Modifier.size(18.dp).clip(CircleShape).border(if (on) 6.dp else 2.dp, if (on) c.ink else c.ink3, CircleShape))
+                            Box(Modifier.size(18.dp).clip(CircleShape).border(if (on) 6.dp else 2.dp, if (on) c.accent else c.ink3, CircleShape))
                             Text(stringResource(res), style = Itera.type.bodySmall.copy(fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal), color = c.ink)
                         }
                     }
@@ -198,12 +198,12 @@ fun EisenhowerScreen(onClose: () -> Unit, onDone: () -> Unit) {
                     Modifier
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (on) c.ink else c.surface)
-                        .border(2.dp, if (on) c.ink else c.line, RoundedCornerShape(14.dp))
+                        .background(if (on) c.accentSoft else c.surface)
+                        .border(2.dp, if (on) c.accent else c.line, RoundedCornerShape(14.dp))
                         .selectable(on, role = Role.RadioButton) { selected = t.id }
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
-                ) { Text(stringResource(t.label), style = Itera.type.bodySmall.copy(fontWeight = FontWeight.SemiBold), color = if (on) c.onInk else c.ink) }
+                ) { Text(stringResource(t.label), style = Itera.type.bodySmall.copy(fontWeight = FontWeight.SemiBold), color = if (on) c.onAccentSoft else c.ink) }
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -372,7 +372,7 @@ fun FeynmanFeedbackScreen(onBack: () -> Unit, onDone: () -> Unit) {
             FeedbackRow(IteraIcons.Check, stringResource(R.string.coach_clear), stringResource(R.string.coach_clear_text), sc.content)
             FeedbackRow(IteraIcons.Eye, stringResource(R.string.coach_gap), stringResource(R.string.coach_gap_text), sc.content)
             FeedbackRow(IteraIcons.Feynman, stringResource(R.string.coach_beginner), stringResource(R.string.coach_beginner_text), sc.content)
-            IteraButton(stringResource(R.string.coach_improve), onClick = {}, kind = ButtonKind.Secondary, height = 44.dp, enabled = false)
+            IteraButton(stringResource(R.string.coach_improve), onClick = {}, kind = ButtonKind.Secondary, height = 48.dp, enabled = false)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Icon(IteraIcons.Spaced, null, tint = sc.content, modifier = Modifier.size(18.dp))

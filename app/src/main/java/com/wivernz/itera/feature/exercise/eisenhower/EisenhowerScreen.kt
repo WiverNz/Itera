@@ -242,8 +242,8 @@ fun EisenhowerBody(board: EisenhowerBoard, actions: EisenhowerActions) {
                     Modifier
                         .heightIn(min = 44.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (on) c.ink else c.surface)
-                        .border(2.dp, if (on) c.ink else c.line, RoundedCornerShape(14.dp))
+                        .background(if (on) c.accentSoft else c.surface)
+                        .border(2.dp, if (on) c.accent else c.line, RoundedCornerShape(14.dp))
                         .selectable(on, role = Role.RadioButton) { actions.select(t.id) }
                         .testTag("Inbox_${t.id}")
                         .padding(horizontal = 14.dp),
@@ -255,7 +255,7 @@ fun EisenhowerBody(board: EisenhowerBoard, actions: EisenhowerActions) {
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = Itera.type.userText.fontFamily
                         ),
-                        color = if (on) c.onInk else c.ink
+                        color = if (on) c.onAccentSoft else c.ink
                     )
                 }
             }
@@ -449,9 +449,9 @@ private fun Quadrant(
                     fontWeight = FontWeight.Medium,
                     fontFamily = Itera.type.userText.fontFamily
                 ),
-                color = if (on) c.onInk else c.ink,
+                color = if (on) c.onAccentSoft else c.ink,
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                    .background(if (on) c.ink else c.surface)
+                    .background(if (on) c.accentSoft else c.surface)
                     .selectable(on, role = Role.RadioButton) { actions.select(it.id) }
                     .testTag("Placed_${it.id}")
                     .padding(horizontal = 10.dp, vertical = 8.dp)

@@ -132,7 +132,7 @@ class TodayScreenTest {
         compose.onNodeWithText("NEXT UP · OPTIONAL").assertExists()
         compose.onNodeWithText("Start focus session").performClick()
         assertEquals(TodayTarget.Focus(2, 25, "pomodoro"), targets.single())
-        compose.onNodeWithText("1 / 3").assertExists()
+        compose.onNodeWithText("1 of 3 done").assertExists()
     }
 
     @Test fun day2ShowsCarryOverAndPracticePromptCompletesInPlaceWithUndo() {
@@ -164,16 +164,16 @@ class TodayScreenTest {
             substring = true
         ).assertExists()
         compose.onNodeWithText("2-minute rule").performScrollTo().performClick()
-        compose.onNodeWithText("1 / 3").assertExists()
+        compose.onNodeWithText("1 of 3 done").assertExists()
         compose.onNodeWithText("Undo").performClick()
         compose.waitUntil { undone == 2L }
-        compose.onNodeWithText("0 / 3").assertExists()
+        compose.onNodeWithText("0 of 3 done").assertExists()
     }
 
     @Test fun day9ShowsReviewAsFourthRowAndHeroAfterExercise() {
         show(TodayFixtures.day9)
         compose.onNodeWithText("Day 9").assertExists()
-        compose.onNodeWithText("0 / 3").assertExists()
+        compose.onNodeWithText("0 of 3 done").assertExists()
         compose.onAllNodesWithTag("Step").fetchSemanticsNodes().let { assertEquals(3, it.size) }
     }
 

@@ -114,10 +114,15 @@ fun WelcomeScreen(
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(c.ink),
+                Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(c.accent),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(IteraIcons.OnePercent, null, tint = c.onInk, modifier = Modifier.size(18.dp))
+                Icon(
+                    IteraIcons.OnePercent,
+                    null,
+                    tint = c.onAccent,
+                    modifier = Modifier.size(18.dp)
+                )
             }
             Text(
                 stringResource(R.string.app_name),
@@ -576,7 +581,7 @@ fun FocusAreaRows(focusAreas: List<Skill>, onToggle: (Skill) -> Unit) {
                     .background(c.surface)
                     .border(
                         2.dp,
-                        if (on) c.ink else Color.Transparent,
+                        if (on) c.accent else Color.Transparent,
                         RoundedCornerShape(20.dp)
                     )
                     .toggleable(value = on, role = Role.Checkbox) { onToggle(skill) }

@@ -229,7 +229,7 @@ fun ProfileScreen(vm: AppViewModel, onReset: (Boolean) -> Unit = {}) {
         "reset", "erase" -> ProfileSheet(stringResource(if (panel == "erase") R.string.settings_erase else R.string.settings_reset), { panel = null }, false) {
             Text(stringResource(if (panel == "erase") R.string.settings_erase_body else R.string.settings_reset_body), style = Itera.type.body, color = c.ink)
             IteraButton(stringResource(R.string.action_cancel), { panel = null }, kind = ButtonKind.Secondary)
-            IteraButton(stringResource(if (panel == "erase") R.string.settings_erase else R.string.settings_reset), { val erase = panel == "erase"; vm.resetProgram(erase); panel = null; onReset(erase) })
+            IteraButton(stringResource(if (panel == "erase") R.string.settings_erase else R.string.settings_reset), { val erase = panel == "erase"; vm.resetProgram(erase); panel = null; onReset(erase) }, kind = ButtonKind.Danger)
         }
         "export" -> ProfileSheet(stringResource(R.string.export_journal), { panel = null }, false) {
             Text(stringResource(R.string.export_note), style = Itera.type.bodySmall, color = c.ink2)

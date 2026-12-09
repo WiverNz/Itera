@@ -6,10 +6,10 @@ object IteraShapes {
     val Card = RoundedCornerShape(24.dp)
     val Quadrant = RoundedCornerShape(22.dp)
     val Group = RoundedCornerShape(20.dp)
-    val Button = RoundedCornerShape(18.dp)
+    val Button = RoundedCornerShape(14.dp)
     val Field = RoundedCornerShape(16.dp)
     val TimeChip = RoundedCornerShape(14.dp)
-    val IconTile = RoundedCornerShape(13.dp)
+    val IconTile = RoundedCornerShape(12.dp)
     val Cell = RoundedCornerShape(12.dp)
     val DayBar = RoundedCornerShape(8.dp)
 }

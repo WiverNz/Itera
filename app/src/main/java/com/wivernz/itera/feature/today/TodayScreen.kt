@@ -42,6 +42,7 @@ import com.wivernz.itera.core.designsystem.component.Eyebrow
 import com.wivernz.itera.core.designsystem.component.IteraButton
 import com.wivernz.itera.core.designsystem.component.IteraCard
 import com.wivernz.itera.core.designsystem.component.Pill
+import com.wivernz.itera.core.designsystem.component.ProgressBar
 import com.wivernz.itera.core.designsystem.component.ScreenColumn
 import com.wivernz.itera.core.designsystem.component.Skeleton
 import com.wivernz.itera.core.designsystem.component.StepRow
@@ -84,7 +85,7 @@ fun TodayScreen(
         }
     }
     Box(Modifier.fillMaxSize().testTag("Today")) {
-        ScreenColumn(gap = 22.dp) {
+        ScreenColumn(gap = 20.dp) {
             Header(state)
             state.carryOver?.let { CarryOver(it) }
             when {
@@ -97,7 +98,7 @@ fun TodayScreen(
                 state.hero != null -> Hero(state.hero, onTarget)
                 else -> Skeleton(true, Modifier.fillMaxWidth().height(HERO_SKELETON.dp))
             }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Counter(state)
                 if (state.steps.isEmpty() && state.loading) {
                     repeat(3) { Skeleton(true, Modifier.fillMaxWidth().height(56.dp)) }
@@ -120,14 +121,18 @@ private fun Header(state: TodayUiState) {
             Greeting.EVENING -> R.string.greeting_evening
         }
     )
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Text(
             greeting,
             style = Itera.type.display,
             color = c.ink,
             modifier = Modifier.weight(1f).semantics { heading() }
         )
-        Pill(stringResource(R.string.day_n, state.programDay), c.surface2, c.ink)
+        Pill(stringResource(R.string.day_n, state.programDay), c.surface2, c.ink2)
     }
 }
 
@@ -167,8 +172,9 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         is TodayHero.Exercise -> HeroCard(
             eyebrow = stringResource(R.string.today_training),
             eyebrowColor = hero.skill.colors(c.isDark).content,
+            skill = hero.skill,
             badge = if (hero.isNew) stringResource(R.string.badge_new) else null,
-            token = { TechniqueToken(hero.skill, techniqueIcon(hero.techniqueId), 60.dp) },
+            token = { TechniqueToken(hero.skill, techniqueIcon(hero.techniqueId), HERO_TOKEN.dp) },
             title = hero.name,
             line = hero.line,
             meta = stringResource(
@@ -182,7 +188,10 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         is TodayHero.Combination -> HeroCard(
             eyebrow = stringResource(R.string.today_combination),
             eyebrowColor = Skill.PLANNING.colors(c.isDark).content,
-            token = { TechniqueToken(Skill.PLANNING, techniqueIcon("pareto_principle"), 60.dp) },
+            skill = Skill.PLANNING,
+            token = {
+                TechniqueToken(Skill.PLANNING, techniqueIcon("pareto_principle"), HERO_TOKEN.dp)
+            },
             title = stringResource(
                 if (hero.curriculum) R.string.combo_title else R.string.activity_combination_title
             ),
@@ -200,7 +209,8 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         is TodayHero.Review -> HeroCard(
             eyebrow = stringResource(R.string.train_review_due),
             eyebrowColor = Skill.LEARNING.colors(c.isDark).content,
-            token = { TechniqueToken(hero.skill, techniqueIcon(hero.techniqueId), 60.dp) },
+            skill = hero.skill,
+            token = { TechniqueToken(hero.skill, techniqueIcon(hero.techniqueId), HERO_TOKEN.dp) },
             title = hero.name,
             line = hero.topic?.let { stringResource(R.string.hero_review_line_topic, it) }
                 ?: stringResource(R.string.hero_review_line),
@@ -211,7 +221,8 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         is TodayHero.Focus -> HeroCard(
             eyebrow = stringResource(R.string.hero_next_optional),
             eyebrowColor = Skill.FOCUS.colors(c.isDark).content,
-            token = { TechniqueToken(Skill.FOCUS, techniqueIcon("deep_work"), 60.dp) },
+            skill = Skill.FOCUS,
+            token = { TechniqueToken(Skill.FOCUS, techniqueIcon("deep_work"), HERO_TOKEN.dp) },
             title = stringResource(R.string.hero_focus_title, hero.minutes),
             line = stringResource(R.string.hero_focus_line),
             meta = stringResource(
@@ -226,8 +237,9 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         is TodayHero.Reflection -> HeroCard(
             eyebrow = stringResource(R.string.hero_evening),
             eyebrowColor = Skill.REFLECTION.colors(c.isDark).content,
+            skill = Skill.REFLECTION,
             token = {
-                TechniqueToken(Skill.REFLECTION, techniqueIcon("daily_reflection"), 60.dp)
+                TechniqueToken(Skill.REFLECTION, techniqueIcon("daily_reflection"), HERO_TOKEN.dp)
             },
             title = stringResource(R.string.reflection_label),
             line = stringResource(R.string.hero_reflection_line),
@@ -243,8 +255,13 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         is TodayHero.DayDone -> HeroCard(
             eyebrow = stringResource(R.string.day_n, hero.programDay),
             eyebrowColor = c.ink2,
+            skill = null,
             token = {
-                TechniqueToken(Skill.HABITS, techniqueIcon("one_percent_improvement"), 60.dp)
+                TechniqueToken(
+                    Skill.HABITS,
+                    techniqueIcon("one_percent_improvement"),
+                    HERO_TOKEN.dp
+                )
             },
             title = stringResource(R.string.hero_done_title),
             line = stringResource(R.string.hero_done_line),
@@ -260,6 +277,7 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
 private fun HeroCard(
     eyebrow: String,
     eyebrowColor: Color,
+    skill: Skill?,
     token: @Composable () -> Unit,
     title: String,
     line: String,
@@ -272,25 +290,38 @@ private fun HeroCard(
     val c = Itera.colors
     val large = LocalDensity.current.fontScale > LARGE_FONT_SCALE
     IteraCard(
-        radius = 28.dp,
-        padding = PaddingValues(22.dp),
-        gap = 14.dp,
+        radius = 20.dp,
+        padding = PaddingValues(18.dp),
+        gap = 12.dp,
         modifier = Modifier.testTag("Hero").semantics(mergeDescendants = true) { }
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Eyebrow(eyebrow, eyebrowColor, Modifier.weight(1f))
-            if (badge != null) Pill(badge, c.accentSoft, c.accent)
+            if (badge != null) Pill(badge, c.accentSoft, c.onAccentSoft)
         }
-        token()
-        Text(title, style = if (large) Itera.type.title else Itera.type.display, color = c.ink)
-        Text(line, style = Itera.type.bodyLarge, color = c.ink2)
-        if (meta != null) Text(meta, style = Itera.type.bodySmall, color = c.ink2)
+        // The icon sits beside the name it belongs to; duration and skill sit under it (milestone 018).
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            token()
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    title,
+                    style = if (large) Itera.type.headline else Itera.type.title,
+                    color = c.ink
+                )
+                if (meta != null) Text(meta, style = Itera.type.bodySmall, color = c.ink2)
+            }
+        }
+        Text(line, style = Itera.type.body, color = c.ink2)
         if (cta != null) {
             IteraButton(
                 cta,
                 onClick,
                 enabled = enabled,
-                modifier = Modifier.padding(top = 4.dp).testTag("HeroAction")
+                skill = skill?.colors(c.isDark),
+                modifier = Modifier.padding(top = 2.dp).testTag("HeroAction")
             )
         }
     }
@@ -300,20 +331,28 @@ private fun HeroCard(
 private fun Counter(state: TodayUiState) {
     val c = Itera.colors
     val a11y = stringResource(R.string.today_count_a11y, state.completedCount, state.totalCount)
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
-        Text(
-            stringResource(R.string.today_section),
-            style = Itera.type.label,
-            color = c.ink,
-            modifier = Modifier.weight(1f).semantics { heading() }
-        )
-        if (state.totalCount > 0) {
+    Column(Modifier.padding(bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
             Text(
-                stringResource(R.string.today_count, state.completedCount, state.totalCount),
-                style = Itera.type.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                color = c.ink2,
-                modifier = Modifier.testTag("TodayCounter").semantics { contentDescription = a11y }
+                stringResource(R.string.today_section),
+                style = Itera.type.label,
+                color = c.ink,
+                modifier = Modifier.weight(1f).semantics { heading() }
             )
+            if (state.totalCount > 0) {
+                Text(
+                    a11y,
+                    style = Itera.type.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = c.ink2,
+                    modifier = Modifier.testTag("TodayCounter").semantics {
+                        contentDescription =
+                            a11y
+                    }
+                )
+            }
+        }
+        if (state.totalCount > 0) {
+            ProgressBar(state.completedCount.toFloat() / state.totalCount, c.accent, height = 4.dp)
         }
     }
 }
@@ -335,11 +374,13 @@ private fun Step(step: TodayStep, onTarget: (TodayTarget) -> Unit) {
         state = step.state,
         title = if (step.reflection) stringResource(R.string.reflection_label) else step.title,
         subtitle = subtitle,
-        accent = step.accent?.colors(c.isDark)?.content ?: c.line,
+        accent = step.accent?.colors(c.isDark)?.accent ?: c.ink2,
         onClick = step.target?.let { target -> { onTarget(target) } },
+        skipped = step.subtitle == StepSubtitle.Skipped,
         modifier = Modifier.testTag("Step")
     )
 }
 
-private const val HERO_SKELETON = 320
+private const val HERO_SKELETON = 240
+private const val HERO_TOKEN = 48
 private const val LARGE_FONT_SCALE = 1.5f

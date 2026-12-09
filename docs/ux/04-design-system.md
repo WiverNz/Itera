@@ -8,48 +8,62 @@ Porting note: the theme and component packages are the most directly reusable co
 
 ### 1.1 `IteraColors`
 
-Eleven tokens per theme, in `theme/Color.kt`. Exposed as `Itera.colors` via `LocalIteraColors`.
+The milestone 018 palette (`docs/proposals/ui-refinement/color-palette.md`): warm neutral surfaces, a sage primary in place of near-black filled buttons, and semantic status colours. Tokens live in `theme/Color.kt` and are exposed as `Itera.colors` via `LocalIteraColors`. Screens read tokens; they never hold their own hex values.
 
 | Token | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| `bg` | `#F4F2EC` | `#111311` | App canvas, bottom bar |
-| `surface` | `#FFFFFF` | `#1B1E1B` | Cards, text fields, raised rows |
-| `surface2` | `#EAE7DF` | `#262A26` | Chips, icon buttons, tracks, segmented background |
-| `ink` | `#1A1C19` | `#EDECE6` | Primary text, filled-button background |
-| `ink2` | `#585C55` | `#A6AAA2` | Secondary text, inactive tab labels, placeholders |
-| `ink3` | `#A9ACA4` | `#5C605A` | Disabled glyphs, chevrons, dashed guides |
-| `line` | `#E0DCD2` | `#2D312D` | Hairlines, unfilled rings, unselected borders |
-| `accent` | `#BF4526` | `#F2825F` | "New" badge text, today's outline, day labels |
-| `accentSoft` | `#FBE4DA` | `#3A231B` | "New" badge background, the Do-now quadrant |
-| `onInk` | `#F4F2EC` | `#111311` | Text and icons on an `ink` fill |
-| `scrim` | `#6B1A1C19` | `#99000000` | Bottom-sheet scrim |
+| `bg` | `#F6F4EF` | `#1B211E` | App canvas, bottom bar |
+| `surface` | `#FFFCF8` | `#252D28` | Cards, dialogs, sheets, text fields, navigation rows |
+| `surface2` | `#EFEBE4` | `#303A33` | Neutral containers: icon buttons, tracks, statistics, empty states |
+| `ink` | `#28332E` | `#E9EDE6` | Titles and body text |
+| `ink2` | `#58645D` | `#B3BFB5` | Descriptions, metadata, text actions, chevrons |
+| `ink3` | `#A3AAA3` | `#66726A` | Decorative glyphs and dashed guides only (not text) |
+| `line` | `#DADFD6` | `#414C44` | Hairlines, unfilled rings, unselected borders |
+| `accent` | `#46745D` | `#96C3A6` | Global primary: filled actions, overall progress, selection rings |
+| `accentPressed` | `#345943` | `#80AF91` | Pressed global primary |
+| `onAccent` | `#FFFFFF` | `#1B211E` | Content on `accent` |
+| `accentSoft` | `#E1ECE3` | `#34483B` | Tonal buttons, selected chips and items, "New" badge |
+| `onAccentSoft` | `#315740` | `#C1DCC8` | Content on `accentSoft` |
+| `selected` | `#E1ECE3` | `#34483B` | Selected bottom-navigation pill |
+| `disabledBg` / `disabledFg` | `#E5E5DF` / `#858D85` | `#303A33` / `#78867C` | Disabled controls |
+| `success` / `successSoft` | `#326749` / `#E1EFE5` | `#A6D3B4` / `#30483A` | Semantic success |
+| `info` / `infoSoft` | `#385F8A` / `#E4ECF6` | `#9BBCE8` / `#303E51` | Semantic information |
+| `warning` / `warningSoft` | `#8B5C1C` / `#F5E9D1` | `#E0B66F` / `#493D29` | Semantic warning |
+| `danger` / `dangerSoft` | `#9A4541` / `#F5E3E1` | `#E8AAA6` / `#483031` | Destructive actions only |
+| `onInk` | `#F6F4EF` | `#1B211E` | Kept for compatibility; no filled `ink` surfaces remain |
+| `scrim` | `#6B28332E` | `#99000000` | Bottom-sheet scrim |
 | `isDark` | `false` | `true` | Lets components pick a skill palette |
+
+Skipped and unfinished activities use neutral colours (`surface2`, `ink2`) with a dash, never `danger`. Status is never carried by colour alone.
+
+Contrast (WCAG, checked pair by pair): `onAccent` on `accent` 5.4 (light) / 8.3 (dark); tonal 6.7 / 6.7; `ink2` on `bg` 5.6, on `surface2` 5.2; every skill `onAccent`/`accent` pair 4.9-5.6 (light) and 8.3-9.4 (dark); every skill content on its container 4.8-5.9. Disabled pairs (2.7 / 3.1) are inactive controls and exempt.
 
 ### 1.2 Skill colours
 
-`Skill.colors(dark: Boolean): SkillColors(container, content)` in `theme/Color.kt`.
+`Skill.colors(dark: Boolean): SkillColors(container, content, accent, onAccent)` in `theme/Color.kt`. `container` tints icon tiles and soft surfaces, `content` is the readable foreground on that container (and on neutral surfaces), `accent` fills the skill's primary actions, progress and step dots, `onAccent` sits on `accent` (`#FFFFFF` light, `#1B211E` dark).
 
-| Skill | Light container | Light content | Dark container | Dark content |
-| --- | --- | --- | --- | --- |
-| Focus | `#E0E9F6` | `#2F5B93` | `#1C2736` | `#93B5E6` |
-| Planning | `#F3E6CD` | `#835610` | `#2E2618` | `#E2B669` |
-| Learning | `#E9E3F6` | `#5C409A` | `#261F36` | `#B9A3EC` |
-| Habits | `#DCEEE2` | `#2D6A42` | `#18291E` | `#88C99E` |
-| Reflection | `#F5E0E0` | `#983A45` | `#321C1F` | `#EA9CA4` |
-| Mindset | `#DEF0F0` | `#28686B` | `#183032` | `#91CED0` |
+| Skill | Light accent | Light container | Light content | Dark accent = content | Dark container |
+| --- | --- | --- | --- | --- | --- |
+| Focus | `#426D9C` | `#E4ECF6` | `#385F8A` | `#9BBCE8` | `#303E51` |
+| Planning | `#94651F` | `#F5E9D1` | `#8B5C1C` | `#E0B66F` | `#493D29` |
+| Learning | `#765A9F` | `#EEE6F6` | `#6C5096` | `#C4AFE8` | `#40354F` |
+| Habits | `#467A60` | `#E1EFE5` | `#3E6E54` | `#95C9A6` | `#30483A` |
+| Reflection | `#A05066` | `#F7E5EA` | `#94435B` | `#E7A8BA` | `#4C333C` |
+| Mindset | `#377A80` | `#E0EFF0` | `#306B70` | `#92CFD0` | `#2B4548` |
 
-Applied to: technique tiles, eyebrows, step dots, mastery bars, skill rows, calendar dots, switch tracks, the focus ring.
+Applied to: technique tiles, eyebrows, step dots, mastery stages, skill rows, calendar dots, switch tracks, the focus ring, and the primary action of a technique's own screens (`SkillActions` / `LocalActionSkill`, set per exercise route). Skill colours never paint whole screens or every card.
 
 ### 1.3 Material 3 mapping
 
 `IteraTheme` builds an M3 `ColorScheme` from the tokens:
 
 ```
-primary = ink            onPrimary = onInk        background = bg          onBackground = ink
-surface = surface        onSurface = ink          surfaceVariant = surface2
-onSurfaceVariant = ink2  surfaceContainerLow = surface
-surfaceContainerHigh = surface                    outline = line
-secondary = accent       scrim = scrim
+primary = accent             onPrimary = onAccent          primaryContainer = accentSoft
+onPrimaryContainer = onAccentSoft                          background = bg     onBackground = ink
+surface = surface            onSurface = ink               surfaceVariant = surface2
+onSurfaceVariant = ink2      surfaceContainer(Low/High) = surface             surfaceContainerHighest = surface2
+outline = line               outlineVariant = line         secondary = accent  onSecondary = onAccent
+error = danger               scrim = scrim
 ```
 
 Dynamic colour is off. Skill colours are **not** in `ColorScheme`; they are content colours reached through `Skill.colors(isDark)`.
@@ -86,17 +100,19 @@ Both projects load bundled variable fonts from `res/font/` by resource ID. Missi
 
 | Style | Family | Size | Weight | Line height | Letter spacing | Used for |
 | --- | --- | --- | --- | --- | --- | --- |
-| `hero` | Display | 42 | Bold | 44 | -0.02em | Welcome headline, exercise intro title, technique detail title |
-| `display` | Display | 34 | Bold | 36 | -0.02em | Screen titles, hero card title, day-complete title |
-| `title` | Display | 30 | Bold | 33 | -0.02em | Flow-screen titles, result title, sheet titles |
-| `headline` | Display | 22 | Bold | 27 | -0.01em | Section headlines, card questions, time values |
-| `bodyLarge` | Body | 18 | Normal | 26 | 0 | Hero subtitle, intro explanation, long text fields |
+| `hero` | Display | 32 | Bold | 35 | -0.02em | Welcome headline, large moments |
+| `display` | Display | 28 | Bold | 32 | -0.02em | Screen titles, greeting, day-complete title |
+| `title` | Display | 24 | Bold | 28 | -0.02em | Technique titles (Today card, detail, intro), flow-screen and sheet titles |
+| `headline` | Display | 20 | Bold | 25 | -0.01em | Section headings, card questions, time values, statistics |
+| `bodyLarge` | Body | 17 | Normal | 25 | 0 | Short descriptions, intro explanation, long text fields |
 | `body` | Body | 16 | Normal | 23 | 0 | Default body, list titles, field text |
-| `bodySmall` | Body | 14 | Normal | 20 | 0 | Secondary text, metadata, chips |
-| `caption` | Body | 13 | Normal | 18 | 0 | Tab labels, pills, ladder labels, captions |
-| `label` | Body | 17 | SemiBold | 22 | 0 | Button labels, row titles, section titles |
-| `eyebrow` | Body | 13 | SemiBold | 16 | 0.06em | Uppercase eyebrows |
+| `bodySmall` | Body | 14 | Normal | 20 | 0 | Secondary text, metadata, chips, mastery stages |
+| `caption` | Body | 13 | Normal | 18 | 0 | Tab labels, pills, captions |
+| `label` | Body | 16 | SemiBold | 21 | 0 | Button labels, row titles, section titles |
+| `eyebrow` | Body | 12 | SemiBold | 16 | 0.06em | Uppercase eyebrows |
 | `timer` | Display | 80 | SemiBold | 84 | -0.04em | Focus timer readout |
+
+Milestone 018 tightened the large styles (screen titles 28, technique titles 24, section headings 20, button labels 16) so the Today schedule reaches the first screen. Components still grow with font scale; nothing is clipped to fit.
 
 `Eyebrow` uppercases at the call site (`text.uppercase()`), never through a style property, so locales where uppercasing is lossy are unaffected.
 
@@ -142,15 +158,18 @@ The bottom block is a sticky action area, outside the scroll. It holds the prima
 | `Divider` | `fillMaxWidth`, height 1, colour `line` |
 | `Eyebrow` | uppercased text, `eyebrow` style, colour `ink2` or a skill content colour |
 | `Pill` | `CircleShape`, padding h10 v4, `caption` SemiBold, caller supplies container + content colours |
-| `IteraButton` | `fillMaxWidth`, `heightIn(min = 56)` (48 or 44 for ghosts), radius **18**, padding h22 v12, `spacedBy(10, CenterHorizontally)`, optional leading icon at 20. Kinds: `Primary` = `ink` on `onInk`; `Secondary` = `surface2` on `ink`; `Ghost` = transparent on `ink2`. Disabled multiplies the background alpha by 0.4 |
+| `IteraButton` | `fillMaxWidth`, `heightIn(min = 52)` (48 for compact pairs), radius **14**, padding h20 v12, `spacedBy(8, CenterHorizontally)`, optional leading icon at 20; the label wraps and the button grows. Kinds (the action hierarchy): `Primary` = `accent` on `onAccent`, or the skill's `accent`/`onAccent` inside a technique (Start, Continue, Finish, Practice now); `Secondary` = tonal `accentSoft` on `onAccentSoft` (or the skill container) for Add, Edit, Next; `Outlined` = transparent with a 1.5 dp `accent` border for lighter alternatives (Cancel and Discard beside a primary); `Ghost` = transparent on `ink2` for Skip, Later, Back; `Danger` = `dangerSoft` on `danger` for destructive confirmations only. Pressed darkens the fill (`accentPressed` for the global primary); disabled uses `disabledBg`/`disabledFg`; focus and ripple come from the theme's indication |
+| `TechniqueNavRow` | Compact navigation row: `surface`, radius 16, `heightIn(min = 60)`, padding h14 v10, 40 dp `TechniqueToken`, name in `body` SemiBold (wraps), optional supporting line in `bodySmall` `ink2`, chevron 18 in `ink2`. Lists use 8 dp gaps. Used for Train's "Explore new techniques" and the detail screen's related techniques; never a filled button for navigation |
+| `StatTile` | A value in `headline` over its label in `caption` `ink2`, on `surface2`, radius 12. The detail mastery card shows practices and practice days as two tiles |
+| `SkillActions` | Provides `LocalActionSkill` so a technique's screens use its accent for their actions |
 | `CircleIconButton` | 44 dp circle, `surface2`, icon 20, `onClickLabel` carries the description |
 | `TopBar` | `CircleIconButton` (Close or Back) + centred title in `bodySmall` SemiBold `ink2` + trailing slot with `widthIn(min = 44)` |
-| `TechniqueToken` | square, size default 48, radius `size * 0.32`, skill container fill, technique icon at `size / 2` in the skill content colour. Sizes in use: 36, 40, 44, 48, 56, 60, 64 |
-| `ChoiceChip` | `heightIn(min = 40)`, `CircleShape`, border 1.5 (`ink` when selected, else `line`), fill `ink` when selected, padding h14 v9, `bodySmall` Medium, `Role.Checkbox` |
+| `TechniqueToken` | square, size default 48, radius `size * 0.26` (12 at 48), skill container fill, technique icon at `size / 2` in the skill content colour. Sizes in use: 36, 40, 44, 48, 56, 60, 64 |
+| `ChoiceChip` | `heightIn(min = 44)`, `CircleShape`, border 1.5 (`accent` when selected, else `line`), fill `accentSoft` with a leading check and `onAccentSoft` text when selected, padding h14 v9, `bodySmall` Medium, `Role.Checkbox` (`RadioButton` for single choice) |
 | `Segmented` | outer radius 16 on `surface2` with padding 4 and `spacedBy(4)`; each segment weight 1, `heightIn(min = 44)`, radius 12, `surface` when selected, `bodySmall` SemiBold, `Role.Tab` |
-| `StepRow` | `heightIn(min = 56)`, `spacedBy(14)`, leading `StepDot`, title `body` SemiBold (strikethrough and `ink2` when done), subtitle `bodySmall` `ink2`, trailing chevron 18 when clickable |
+| `StepRow` | `heightIn(min = 56)`, `spacedBy(14)`, leading `StepDot`, title `body` SemiBold (strikethrough and `ink2` when done; no strikethrough when skipped), subtitle `bodySmall` `ink2` (the state in words), trailing chevron 18 when clickable. `StepDot`: done = filled skill `accent` with a check, now = accent ring with a pulsing dot, next = `line` ring, skipped = neutral `surface2` disc with a dash |
 | `StepDot` | 28 dp. **Done**: filled skill circle, check at `size * 0.57` in `surface`, entering with `scaleIn(spring(MediumBouncy)) + fadeIn`. **Now**: 2 dp skill border with a 10 dp skill dot whose alpha pulses 0.35 to 1 on `infiniteRepeatable(tween(1200), Reverse)`. **Next**: 2 dp `line` border, empty |
-| `MasteryLadder` | four bars, `spacedBy(6)`, each height 8 `CircleShape` on `surface2` filled with the skill colour; fill animates `tween(700, delayMillis = 150 * index)`; label below in `caption`, SemiBold and `ink` when reached |
+| `MasteryLadder` | the four stages as a compact vertical list, `spacedBy(6)`, each row `heightIn(min = 28)`: a 22 dp indicator (reached = filled skill `accent` with a check, future = `line` ring), the localized stage name beside it in `bodySmall` (`ink` when reached, `ink2` otherwise, SemiBold for the current stage) and a "Current" marker in the accent on the current stage. Reached fills animate `tween(700, delayMillis = 150 * index)`. Replaces the four bars whose labels drifted away from them in longer languages |
 | `ProgressBar` | height 6 (default), `CircleShape`, `surface2` track, `tween(800)` fill |
 | `NoteField` | `BasicTextField` in a box: radius 16, `surface`, padding h16 v14, placeholder in `ink2`, cursor `ink`, optional 2 dp `ink` border (`bordered = true` for primary writing surfaces) |
 | `SectionTitle` | `label` on the left, optional `bodySmall` SemiBold `ink2` counter on the right, bottom-aligned |
@@ -170,8 +189,9 @@ Column(fillMaxWidth, background = bg)
                     clickable(role = Role.Tab),
                     padding vertical 6 horizontal 8,
                     CenterHorizontally, spacedBy(4))
-      Icon 24 dp   tint = ink when selected else ink2
-      Text caption, SemiBold when selected else Medium, maxLines 1
+      Box(CircleShape, background = selected when selected, padding h16 v4)
+        Icon 24 dp   tint = onAccentSoft when selected else ink2
+      Text caption, SemiBold and ink when selected else Medium ink2, maxLines 1
 ```
 
 Order is fixed: **Today, Train, Progress, You**. The bar is present only on those four routes.
@@ -180,18 +200,15 @@ Order is fixed: **Today, Train, Progress, You**. The bar is present only on thos
 
 | Radius | Where |
 | --- | --- |
-| 28 | Hero card, exercise intro card |
-| 24 | Default card, dashed coach box |
+| 20 | Cards: Today training card, detail explanation, mastery and history cards, exercise intro card, settings group, review hint |
+| 24 | Older default cards not yet restyled |
 | 22 | Eisenhower quadrant |
-| 20 | Onboarding option row, settings group, list rows, nudge row, review hint box |
-| 18 | Buttons |
-| 16 | Text fields, segmented outer, tab item, focus text controls |
-| 14 | Inline selectable rows, time chip |
-| 13 | 40 dp icon tiles |
-| 12 | Calendar cell, segmented inner, quadrant task chip |
+| 16 | Text fields, navigation rows, segmented outer, tab item, empty-state boxes |
+| 14 | Buttons, inline selectable rows, time chip |
+| 12 | Icon containers (`size * 0.26`), statistics tiles, calendar cell, segmented inner |
 | 8 | Progress day bar |
 | `CircleShape` | Pills, chips, dots, avatars, ladder bars, switches |
-| `size * 0.32` | `TechniqueToken` |
+| `size * 0.26` | `TechniqueToken` |
 
 ## 7. Motion
 
@@ -229,7 +246,7 @@ None. Surfaces are separated by colour. No `shadowElevation`, no M3 tonal elevat
 
 ## 10. Touch targets
 
-The prototype already meets 44 dp: buttons 56, ghost buttons 44-48, circle icon buttons 44, chips 40 with 8 dp gaps, step rows 56, settings rows 56, option rows 72, tab items 72x52, focus controls 72x48. Preserve these when porting; do not shrink a row to fit more on screen.
+Buttons 52 (compact pairs 48), circle icon buttons 44 inside a 48 touch area, chips 44 with 8 dp gaps, navigation rows 60, step rows 56, settings rows 56, option rows 72, tab items 72x52, focus controls 72x48. Preserve these when porting; do not shrink a row to fit more on screen.
 
 ## 11. Production additions
 

@@ -35,8 +35,10 @@ fun IteraTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () ->
     val colors = if (dark) DarkColors else LightColors
     val scheme = if (dark) {
         darkColorScheme(
-            primary = colors.ink,
-            onPrimary = colors.onInk,
+            primary = colors.accent,
+            onPrimary = colors.onAccent,
+            primaryContainer = colors.accentSoft,
+            onPrimaryContainer = colors.onAccentSoft,
             background = colors.bg,
             onBackground = colors.ink,
 
@@ -45,16 +47,24 @@ fun IteraTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () ->
             surfaceVariant = colors.surface2,
             onSurfaceVariant = colors.ink2,
 
+            surfaceContainer = colors.surface,
             surfaceContainerLow = colors.surface,
             surfaceContainerHigh = colors.surface,
+            surfaceContainerHighest = colors.surface2,
             outline = colors.line,
+            outlineVariant = colors.line,
 
-            secondary = colors.accent, scrim = colors.scrim
+            secondary = colors.accent,
+            onSecondary = colors.onAccent,
+            error = colors.danger,
+            scrim = colors.scrim
         )
     } else {
         lightColorScheme(
-            primary = colors.ink,
-            onPrimary = colors.onInk,
+            primary = colors.accent,
+            onPrimary = colors.onAccent,
+            primaryContainer = colors.accentSoft,
+            onPrimaryContainer = colors.onAccentSoft,
             background = colors.bg,
             onBackground = colors.ink,
 
@@ -63,11 +73,17 @@ fun IteraTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () ->
             surfaceVariant = colors.surface2,
             onSurfaceVariant = colors.ink2,
 
+            surfaceContainer = colors.surface,
             surfaceContainerLow = colors.surface,
             surfaceContainerHigh = colors.surface,
+            surfaceContainerHighest = colors.surface2,
             outline = colors.line,
+            outlineVariant = colors.line,
 
-            secondary = colors.accent, scrim = colors.scrim
+            secondary = colors.accent,
+            onSecondary = colors.onAccent,
+            error = colors.danger,
+            scrim = colors.scrim
         )
     }
     val type = rememberIteraType()

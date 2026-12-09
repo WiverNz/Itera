@@ -18,8 +18,8 @@
     <string name="exercise_environment_design_applied_placeholder">Setze die Änderung zuerst um. Wichtige Funktionen und Notfallzugang müssen erreichbar bleiben. Beende die Vorbereitung und beginne die Aufgabe.</string>
     <string name="exercise_environment_design_evaluation_label">Hat es geholfen? · optional</string>
     <string name="exercise_environment_design_evaluation_placeholder">Bei der nächsten Gelegenheit: leichter, unverändert, schwerer oder noch nicht ausprobiert. Was würdest du anpassen?</string>
-    <string name="expansion_catchup">Neue Techniken entdecken</string>
-    <string name="expansion_catchup_hint">Probiere die Einführung aus, wenn es passt. Dein bisheriger Fortschritt bleibt erhalten.</string>
+    <string name="expansion_catchup">Neues ausprobieren</string>
+    <string name="expansion_catchup_hint">Starte eine Einführung, wann es dir passt. Dein Fortschritt bleibt erhalten.</string>
     <string name="breath_title">Atemübungen</string>
     <string name="breath_sub">Box-Atmung oder eine sanfte Pause, jederzeit</string>
     <string name="breath_safety">Übe nur in Ruhe an einem sicheren Ort. Erzwinge weder Tempo noch Atempausen. Bei Schwindel, Luftnot oder Unwohlsein höre auf und atme normal weiter. Du kannst ohne Atempausen üben oder einfach eine Pause machen.</string>

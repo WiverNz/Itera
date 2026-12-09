@@ -16,7 +16,7 @@ If `AGENTS.local.md` exists in this checkout, read it for machine-specific build
 
 ## What this is
 
-**Itera** - a native Android app (Kotlin + Jetpack Compose) that teaches productivity techniques through daily practice. The specification is complete. Milestones 001-004, 007, 009, 010, 011 and 013 are complete; 010 closed the visual and device checks 005, 006, 008 and 012 left open, except the environment-limited ones it records. 011 (release readiness) is complete for the GitHub sideload 1.0 release (Google Play not yet approved); its known verification gaps are recorded in the milestone file. Owner-requested post-MVP follow-ups continue after them: 014 (historical), 015, 016 and, most recently, 017 (Mindset & Resilience techniques and Two-Minute Rule preparation), whose owner device, accessibility and native-speaker review is outstanding. See `docs/issues/README.md` for current status.
+**Itera** - a native Android app (Kotlin + Jetpack Compose) that teaches productivity techniques through daily practice. The specification is complete. Milestones 001-004, 007, 009, 010, 011 and 013 are complete; 010 closed the visual and device checks 005, 006, 008 and 012 left open, except the environment-limited ones it records. 011 (release readiness) is complete for the GitHub sideload 1.0 release (Google Play not yet approved); its known verification gaps are recorded in the milestone file. Owner-requested post-MVP follow-ups continue after them: 014 (historical), 015, 016, 017 (Mindset & Resilience techniques and Two-Minute Rule preparation) and, most recently, 018 (UI/UX refinement); the owner device, accessibility and native-speaker review of 017 and 018 is outstanding. See `docs/issues/README.md` for current status.
 
 ## Repository layout
 

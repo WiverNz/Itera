@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -32,6 +34,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -277,12 +280,20 @@ fun IteraBottomBar(current: AppRoute, onSelect: (AppRoute) -> Unit, modifier: Mo
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Icon(
-                        icon,
-                        null,
-                        tint = if (selected) c.ink else c.ink2,
-                        modifier = Modifier.size(24.dp)
-                    )
+                    // A restrained sage pill marks the selected tab, with the label weight as a second cue.
+                    Box(
+                        Modifier.clip(CircleShape)
+                            .background(if (selected) c.selected else Color.Transparent)
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            icon,
+                            null,
+                            tint = if (selected) c.onAccentSoft else c.ink2,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                     BoxWithConstraints(
                         Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.Center

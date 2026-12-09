@@ -261,7 +261,7 @@ internal fun MicButton(
         modifier
             .size(44.dp)
             .clip(CircleShape)
-            .background(if (listening) c.ink else c.surface)
+            .background(if (listening) c.accent else c.surface)
             .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
             .semantics {
                 contentDescription = label
@@ -273,7 +273,7 @@ internal fun MicButton(
         Icon(
             IteraIcons.Mic,
             contentDescription = null,
-            tint = if (listening) c.onInk else c.ink2,
+            tint = if (listening) c.onAccent else c.ink2,
             modifier = Modifier.size(20.dp)
         )
     }
@@ -294,7 +294,7 @@ internal fun AddButton(
         modifier
             .size(44.dp)
             .clip(CircleShape)
-            .background(if (enabled) c.ink else c.surface2)
+            .background(if (enabled) c.accentSoft else c.surface2)
             .clickable(
                 enabled = enabled,
                 role = Role.Button,
@@ -308,7 +308,7 @@ internal fun AddButton(
         Icon(
             IteraIcons.Plus,
             contentDescription = null,
-            tint = if (enabled) c.onInk else c.ink2,
+            tint = if (enabled) c.onAccentSoft else c.ink2,
             modifier = Modifier.size(20.dp)
         )
     }
@@ -506,19 +506,13 @@ internal fun VoiceStatusPanel(
 
 @Composable
 internal fun PanelActions(actions: List<Pair<String, () -> Unit>>, firstPrimary: Boolean = true) {
-    val c = Itera.colors
-
     @Composable fun Action(index: Int, label: String, action: () -> Unit, modifier: Modifier) {
         IteraButton(
             label,
             action,
-            kind = if (index == 0 && firstPrimary) ButtonKind.Primary else ButtonKind.Secondary,
-            height = 44.dp,
-            modifier = if (index == 0 && firstPrimary) {
-                modifier
-            } else {
-                modifier.border(1.dp, c.ink2, RoundedCornerShape(18.dp))
-            }
+            kind = if (index == 0 && firstPrimary) ButtonKind.Primary else ButtonKind.Outlined,
+            height = 48.dp,
+            modifier = modifier
         )
     }
     if (LocalDensity.current.fontScale > 1.3f) {
@@ -568,14 +562,14 @@ private fun OverflowPreview(
                 stringResource(R.string.voice_insert),
                 { onInsert(text) },
                 enabled = ok,
-                height = 44.dp,
+                height = 48.dp,
                 modifier = Modifier.weight(1f).testTag("VoiceInsert")
             )
             IteraButton(
                 stringResource(R.string.voice_discard),
                 onDiscard,
-                kind = ButtonKind.Secondary,
-                height = 44.dp,
+                kind = ButtonKind.Outlined,
+                height = 48.dp,
                 modifier = Modifier.weight(1f)
             )
         }
