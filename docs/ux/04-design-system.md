@@ -36,6 +36,7 @@ Eleven tokens per theme, in `theme/Color.kt`. Exposed as `Itera.colors` via `Loc
 | Learning | `#E9E3F6` | `#5C409A` | `#261F36` | `#B9A3EC` |
 | Habits | `#DCEEE2` | `#2D6A42` | `#18291E` | `#88C99E` |
 | Reflection | `#F5E0E0` | `#983A45` | `#321C1F` | `#EA9CA4` |
+| Mindset | `#DEF0F0` | `#28686B` | `#183032` | `#91CED0` |
 
 Applied to: technique tiles, eyebrows, step dots, mastery bars, skill rows, calendar dots, switch tracks, the focus ring.
 

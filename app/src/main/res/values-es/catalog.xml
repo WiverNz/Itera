@@ -43,7 +43,7 @@
     <string name="skill_level_building">En desarrollo</string>
     <string name="skill_level_steady">Constante</string>
     <string name="skill_level_strong">Sólido</string>
-    <string name="exercise_two_minute_rule_how_label">Anótalas, hazlas y márcalas. Si una tarda más de dos minutos, también es útil notarlo.</string>
+    <string name="exercise_two_minute_rule_how_label">Prepara dos tareas pequeñas. Aquí puedes editarlas o eliminarlas. Cada una tendrá dos minutos al pulsar Empezar. Puedes terminar antes.</string>
     <string name="exercise_two_minute_rule_tasks_label">Encuentra dos tareas rápidas</string>
     <string name="exercise_two_minute_rule_tasks_placeholder">Añadir otra tarea rápida</string>
     <string name="exercise_pareto_principle_steps_label">¿Qué paso aportaría más al resultado?</string>

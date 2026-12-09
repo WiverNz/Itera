@@ -75,7 +75,8 @@ data class ExerciseRunnerUiState(
     val elapsed: Map<String, Int> = emptyMap(),
     val gate: CompletionGate = CompletionGate.Ready,
     val busy: Boolean = false,
-    val failed: Boolean = false
+    val failed: Boolean = false,
+    val nowMillis: Long = 0
 ) {
     val hasDraft: Boolean get() = values.values.any(CompletionRules::isFilled) ||
         pendingItems.values.any(String::isNotBlank)
@@ -88,6 +89,9 @@ sealed interface ExerciseRunnerEffect {
 
     /** Snoozed, or backed out of the run: return to the previous screen. */
     data object Close : ExerciseRunnerEffect
+
+    /** Explicitly skipped: leave the exercise entirely. */
+    data object Skipped : ExerciseRunnerEffect
 }
 
 /**
@@ -105,7 +109,8 @@ class ExerciseRunnerViewModel @Inject constructor(
     private val complete: CompleteActivityUseCase,
     private val saveDraft: SaveDraftUseCase,
     private val analytics: Analytics,
-    private val clock: Clock
+    private val clock: Clock,
+    private val skip: com.wivernz.itera.domain.training.SkipActivityUseCase
 ) : ViewModel(),
     VoiceCommandHost {
     private val activityId: Long = checkNotNull(saved.get<Long>(ARG_ACTIVITY))
@@ -119,9 +124,6 @@ class ExerciseRunnerViewModel @Inject constructor(
     private var exerciseType: ExerciseType = ExerciseType.TEMPLATE
     private var activityState: ActivityState? = null
 
-    // stopwatch bases: item id -> (seconds already counted, running since)
-    private val running = mutableMapOf<String, Pair<Int, Instant>>()
-    private val pendingSince = mutableMapOf<String, Instant>()
     private var ticker: Job? = null
 
     init {
@@ -140,16 +142,33 @@ class ExerciseRunnerViewModel @Inject constructor(
         activityState = activity.state
         rule = technique.template?.completionRule ?: CompletionRule.Always
         val blocks = technique.template?.blocks.orEmpty()
-        val draft = (plans.draft(activityId) as? ActivityResult.Template)?.values.orEmpty()
-        val values = blocks.associate { it.key to (draft[it.key] ?: emptyValue(it)) }
-        values.values.filterIsInstance<BlockValue.Items>().flatMap { it.items }
-            .filter { !it.done && it.elapsedSeconds != null }
-            .forEach { running[it.id] = (it.elapsedSeconds ?: 0) to clock.instant() }
+        val savedDraft = (plans.draft(activityId) as? ActivityResult.Template)?.values.orEmpty()
+        // Legacy drafts started stopwatches during preparation. Preserve text and completed tasks,
+        // but require an explicit start for unfinished tasks under the new flow.
+        val draft = if (technique.id.value == "two_minute_rule" &&
+            "__task_started" !in savedDraft
+        ) {
+            savedDraft.mapValues { (_, value) ->
+                if (value is BlockValue.Items) {
+                    value.copy(
+                        items = value.items.map {
+                            if (it.done) it else it.copy(elapsedSeconds = null)
+                        }
+                    )
+                } else {
+                    value
+                }
+            }
+        } else {
+            savedDraft
+        }
+        val values = draft + blocks.associate { it.key to (draft[it.key] ?: emptyValue(it)) }
         // Snooze is an AVAILABLE -> SNOOZED transition only.
         val canSnooze = activity.state == ActivityState.AVAILABLE
         mutable.update {
             it.copy(
                 loading = false,
+                nowMillis = clock.millis(),
                 techniqueId = technique.id.value,
                 name = technique.name,
                 skill = technique.skill,
@@ -163,7 +182,12 @@ class ExerciseRunnerViewModel @Inject constructor(
                 snoozeAt = if (canSnooze) snoozeTimeFor(LocalTime.now(clock)) else null,
                 blocks = blocks,
                 values = values,
-                gate = CompletionRules.evaluate(rule, blocks, values),
+                gate = gateFor(technique.id.value, blocks, values),
+                pendingItems = draft.filterKeys {
+                    it.startsWith("__pending_")
+                }.mapKeys {
+                    it.key.removePrefix("__pending_")
+                }.mapValues { (it.value as? BlockValue.Text)?.text.orEmpty() },
                 elapsed = liveElapsed(values)
             )
         }
@@ -289,29 +313,22 @@ class ExerciseRunnerViewModel @Inject constructor(
         edit(key, value.copy(custom = capped(text).ifEmpty { null }))
     }
 
-    /** The checklist's add field. Its first keystroke starts the new item's stopwatch. */
+    /** Preparation input never starts execution. Pending input is part of the persisted draft. */
     fun setPendingItem(key: String, text: String) {
-        if (text.isNotEmpty() && key !in pendingSince) pendingSince[key] = clock.instant()
-        if (text.isEmpty()) pendingSince.remove(key)
         mutable.update { it.copy(pendingItems = it.pendingItems + (key to capped(text))) }
         scheduleDraft()
     }
 
     fun addItem(key: String, block: ExerciseBlock.Checklist) {
         val label = mutable.value.pendingItems[key]?.trim().orEmpty()
-        if (append(key, block, label, pendingSince[key] ?: clock.instant())) {
-            pendingSince.remove(key)
+        if (append(key, block, label)) {
             mutable.update { it.copy(pendingItems = it.pendingItems - key) }
+            scheduleDraft()
         }
     }
 
-    /** The one Add rule, shared by the field and voice; the stopwatch starts at [startedAt]. */
-    private fun append(
-        key: String,
-        block: ExerciseBlock.Checklist,
-        label: String,
-        startedAt: Instant
-    ): Boolean {
+    /** The same preparation rule applies to field and voice input. */
+    private fun append(key: String, block: ExerciseBlock.Checklist, label: String): Boolean {
         val value = mutable.value.values[key] as? BlockValue.Items ?: return false
         if (label.isEmpty() || value.items.size >= block.maxItems) return false
         val id = ((value.items.mapNotNull { it.id.toIntOrNull() }.maxOrNull() ?: 0) + 1).toString()
@@ -319,28 +336,24 @@ class ExerciseRunnerViewModel @Inject constructor(
             id,
             label,
             done = false,
-            elapsedSeconds = if (block.withStopwatch) 0 else null
+            elapsedSeconds = null
         )
-        if (block.withStopwatch) running[id] = 0 to startedAt
+        if (block.withStopwatch && taskStarted()) return false
         edit(key, value.copy(items = value.items + item))
         return true
     }
 
-    /** Ticking freezes the item's stopwatch; unticking lets it run on from there. */
+    /** Only the explicitly started task can be completed. Ordinary checklists still toggle. */
     fun toggleItem(key: String, itemId: String) {
         val value = mutable.value.values[key] as? BlockValue.Items ?: return
-        val now = clock.instant()
+        if (isTwoMinute()) {
+            if (taskActive() != itemId) return
+            endTask(key, itemId, true)
+            return
+        }
         val items = value.items.map { item ->
             if (item.id != itemId) return@map item
-            if (!item.done) {
-                val frozen = running.remove(item.id)?.let { (base, since) ->
-                    base + Duration.between(since, now).seconds.toInt()
-                } ?: item.elapsedSeconds
-                item.copy(done = true, elapsedSeconds = frozen)
-            } else {
-                item.elapsedSeconds?.let { running[item.id] = it to now }
-                item.copy(done = false)
-            }
+            item.copy(done = !item.done)
         }
         edit(key, value.copy(items = items))
     }
@@ -352,7 +365,14 @@ class ExerciseRunnerViewModel @Inject constructor(
         mutable.update { it.copy(busy = true, failed = false) }
         viewModelScope.launch {
             autosave.cancel()
-            complete(activityId, ActivityResult.Template(frozenValues())).onSuccess {
+            complete(
+                activityId,
+                ActivityResult.Template(
+                    frozenValues().filterKeys {
+                        !it.startsWith("__")
+                    }
+                )
+            ).onSuccess {
                 effectChannel.send(ExerciseRunnerEffect.ShowResult(activityId, s.techniqueId))
             }.onFailure {
                 mutable.update { it.copy(busy = false, failed = true) }
@@ -395,7 +415,10 @@ class ExerciseRunnerViewModel @Inject constructor(
             is VoiceCommand.CompleteItem -> {
                 val (_, value) = voiceList() ?: return VoicePlan.Reject(VoiceRejection.NoList)
                 val open = value.items.mapIndexedNotNull { i, item ->
-                    VoiceItem(item.id, item.label, i + 1).takeIf { !item.done }
+                    VoiceItem(item.id, item.label, i + 1).takeIf {
+                        !item.done &&
+                            (!isTwoMinute() || taskActive() == item.id)
+                    }
                 }
                 when (val match = VoiceItemMatcher.match(command.query, open)) {
                     is VoiceMatch.Unique -> VoicePlan.Run(VoiceAction.CompleteItem(match.item))
@@ -417,7 +440,7 @@ class ExerciseRunnerViewModel @Inject constructor(
         is VoiceAction.AddItem -> {
             val (block, _) = voiceList() ?: return VoiceOutcome.Rejected(VoiceRejection.Stale)
             val label = capped(action.text.trim())
-            if (append(block.key, block, label, clock.instant())) {
+            if (append(block.key, block, label)) {
                 VoiceOutcome.Done(VoiceFeedback.Added(label))
             } else {
                 VoiceOutcome.Rejected(VoiceRejection.ListFull)
@@ -426,7 +449,9 @@ class ExerciseRunnerViewModel @Inject constructor(
         is VoiceAction.CompleteItem -> {
             val (block, value) = voiceList() ?: return VoiceOutcome.Rejected(VoiceRejection.Stale)
             val item = value.items.firstOrNull { it.id == action.item.id }
-            if (item == null || item.done || item.label != action.item.label) {
+            if (item == null || item.done || item.label != action.item.label ||
+                (isTwoMinute() && taskActive() != item.id)
+            ) {
                 VoiceOutcome.Rejected(VoiceRejection.Stale)
             } else {
                 toggleItem(block.key, item.id)
@@ -459,7 +484,7 @@ class ExerciseRunnerViewModel @Inject constructor(
 
     /** `ON_STOP`: write the draft now rather than after the debounce. */
     fun flushDraft() {
-        if (mutable.value.loading || mutable.value.missing) return
+        if (mutable.value.loading || mutable.value.missing || mutable.value.busy) return
         if (exerciseType != ExerciseType.TEMPLATE || mutable.value.blocks.isEmpty()) return
         autosave.schedule(ActivityResult.Template(frozenValues()))
         autosave.flush()
@@ -469,8 +494,9 @@ class ExerciseRunnerViewModel @Inject constructor(
         mutable.update { s ->
             val values = s.values + (key to value)
             s.copy(
+                nowMillis = clock.millis(),
                 values = values,
-                gate = CompletionRules.evaluate(rule, s.blocks, values),
+                gate = gateFor(s.techniqueId, s.blocks, values),
                 elapsed = liveElapsed(values)
             )
         }
@@ -485,7 +511,9 @@ class ExerciseRunnerViewModel @Inject constructor(
     /** Values with every running stopwatch read at this instant, as they are stored. */
     private fun frozenValues(): Map<String, BlockValue> {
         val live = liveElapsed(mutable.value.values)
-        return mutable.value.values.mapValues { (_, value) ->
+        return mutable.value.values.filterKeys {
+            !it.startsWith("__pending_")
+        }.mapValues { (_, value) ->
             if (value is BlockValue.Items) {
                 value.copy(
                     items = value.items.map { item ->
@@ -495,31 +523,140 @@ class ExerciseRunnerViewModel @Inject constructor(
             } else {
                 value
             }
-        }
+        } +
+            mutable.value.pendingItems.mapKeys {
+                "__pending_${it.key}"
+            }.mapValues { BlockValue.Text(it.value) }
     }
 
     private fun liveElapsed(values: Map<String, BlockValue>): Map<String, Int> {
-        val now = clock.instant()
+        val active = (values["__task_active"] as? BlockValue.Text)?.text
+        val end = (values["__task_end"] as? BlockValue.Text)?.text?.toLongOrNull()
         return values.values.filterIsInstance<BlockValue.Items>().flatMap { it.items }
             .mapNotNull { item ->
-                val seconds = running[item.id]?.let { (base, since) ->
-                    base + Duration.between(since, now).seconds.toInt().coerceAtLeast(0)
-                } ?: item.elapsedSeconds
+                val seconds = if (active == item.id && end != null) {
+                    120 - ((end - clock.millis() + 999) / 1000).coerceIn(0, 120).toInt()
+                } else {
+                    item.elapsedSeconds
+                }
                 seconds?.let { item.id to it }
             }.toMap()
     }
 
     private fun startTicker() {
-        if (mutable.value.blocks.none { it is ExerciseBlock.Checklist && it.withStopwatch }) return
+        if (!isTwoMinute() && mutable.value.techniqueId != "evening_visualization") return
         ticker?.cancel()
         ticker = viewModelScope.launch {
             while (isActive) {
                 delay(1.seconds)
-                if (running.isNotEmpty()) {
-                    mutable.update { it.copy(elapsed = liveElapsed(it.values)) }
+                val visualizing = metadata("__visual_end").toLongOrNull()
+                    ?.let { it + 1_000 > clock.millis() } == true
+                if (taskActive().isNotBlank() || visualizing) {
+                    mutable.update {
+                        it.copy(elapsed = liveElapsed(it.values), nowMillis = clock.millis())
+                    }
                 }
             }
         }
+    }
+
+    private fun isTwoMinute() = mutable.value.techniqueId == "two_minute_rule"
+    private fun metadata(key: String) =
+        (mutable.value.values[key] as? BlockValue.Text)?.text.orEmpty()
+    private fun taskActive() = metadata("__task_active")
+    private fun taskStarted() = metadata("__task_started") == TASK_STARTED
+    private fun taskRemaining(): Int = metadata("__task_end").toLongOrNull()?.let {
+        ((it - clock.millis() + 999) / 1000).toInt().coerceIn(0, 120)
+    } ?: 0
+
+    fun editTask(key: String, id: String, text: String) {
+        if (taskStarted()) return
+        val value = mutable.value.values[key] as? BlockValue.Items ?: return
+        edit(
+            key,
+            value.copy(
+                items = value.items.map {
+                    if (it.id ==
+                        id
+                    ) {
+                        it.copy(label = capped(text))
+                    } else {
+                        it
+                    }
+                }
+            )
+        )
+    }
+
+    fun removeTask(key: String, id: String) {
+        if (taskStarted()) return
+        val value = mutable.value.values[key] as? BlockValue.Items ?: return
+        edit(key, value.copy(items = value.items.filterNot { it.id == id }))
+    }
+
+    fun startTask() {
+        if (!isTwoMinute() || taskActive().isNotBlank()) return
+        val value = mutable.value.values["tasks"] as? BlockValue.Items ?: return
+        if (value.items.size < 2 || value.items.any { it.label.isBlank() }) return
+        val next = value.items.firstOrNull { !it.done && it.elapsedSeconds == null } ?: return
+        edit("__task_started", BlockValue.Text(TASK_STARTED))
+        edit("__task_end", BlockValue.Text((clock.millis() + 120_000).toString()))
+        edit("__task_active", BlockValue.Text(next.id))
+        flushDraft()
+    }
+
+    fun continueTask() {
+        if (taskActive().isBlank() || taskRemaining() > 0) return
+        endTask("tasks", taskActive(), false)
+    }
+
+    private fun endTask(key: String, id: String, done: Boolean) {
+        val value = mutable.value.values[key] as? BlockValue.Items ?: return
+        val seconds = 120 - taskRemaining()
+        edit(
+            key,
+            value.copy(
+                items = value.items.map {
+                    if (it.id == id) it.copy(done = done, elapsedSeconds = seconds) else it
+                }
+            )
+        )
+        edit("__task_active", BlockValue.Text(""))
+        flushDraft()
+    }
+
+    private fun gateFor(
+        id: String,
+        blocks: List<ExerciseBlock>,
+        values: Map<String, BlockValue>
+    ): CompletionGate {
+        if (id != "two_minute_rule") return CompletionRules.evaluate(rule, blocks, values)
+        val active = (values["__task_active"] as? BlockValue.Text)?.text
+        val items = (values["tasks"] as? BlockValue.Items)?.items.orEmpty()
+        return if (items.any { it.done || (it.elapsedSeconds != null && it.id != active) }) {
+            CompletionGate.Ready
+        } else {
+            CompletionGate.FillBlocks
+        }
+    }
+
+    fun skipExercise() {
+        if (mutable.value.busy) return
+        mutable.update { it.copy(busy = true, failed = false) }
+        autosave.cancel()
+        viewModelScope.launch {
+            saveDraft(activityId, ActivityResult.Template(frozenValues()))
+            skip(activityId).onSuccess { effectChannel.send(ExerciseRunnerEffect.Skipped) }
+                .onFailure { mutable.update { it.copy(busy = false, failed = true) } }
+        }
+    }
+
+    fun visualization(start: Boolean) {
+        edit(
+            "__visual_end",
+            BlockValue.Text(if (start) (clock.millis() + 300_000).toString() else "")
+        )
+        flushDraft()
     }
 
     private fun emptyValue(block: ExerciseBlock): BlockValue = when (block) {
@@ -537,6 +674,9 @@ class ExerciseRunnerViewModel @Inject constructor(
     companion object {
         const val ARG_ACTIVITY = "activityId"
         private const val MITIGATION_KEY = "action"
+
+        /** Value of the additive `__task_started` draft marker (ADR-0025). */
+        const val TASK_STARTED = "true"
     }
 }
 

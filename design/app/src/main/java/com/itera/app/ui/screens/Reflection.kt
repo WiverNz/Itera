@@ -107,6 +107,7 @@ fun ReflectionScreen(vm: AppViewModel, onClose: () -> Unit, onDone: () -> Unit, 
         Text(stringResource(R.string.reflection_title), style = Itera.type.display, color = c.ink)
         IteraButton(stringResource(R.string.pt_entry), onPrediction, kind = ButtonKind.Ghost)
         if (vm.programDay % 7 == 0) WeeklyLookBack(vm, accent)
+        vm.morningIntention?.let { Text(stringResource(R.string.reflection_morning_intention, it), style = Itera.type.bodySmall, color = c.ink2) }
 
         questions.forEachIndexed { i, q ->
             val state = when {

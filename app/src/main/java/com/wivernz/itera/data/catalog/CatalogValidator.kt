@@ -24,7 +24,11 @@ object CatalogKeys {
         "one_percent_improvement" to "onepct",
         "daily_reflection" to "reflect",
         "environment_design" to "environment",
-        "prediction_testing" to "prediction"
+        "prediction_testing" to "prediction",
+        "morning_intention" to "morning_intention",
+        "evening_visualization" to "evening_visualization",
+        "positive_moments" to "positive_moments",
+        "reframing_reaction" to "reframing_reaction"
     )
 
     fun name(id: String) = "t_${SLUGS[id]}_name"
@@ -86,7 +90,8 @@ object CatalogValidator {
         Skill.PLANNING to 3,
         Skill.LEARNING to 2,
         Skill.HABITS to 4,
-        Skill.REFLECTION to 3
+        Skill.REFLECTION to 3,
+        Skill.MINDSET to 4
     )
 
     fun validate(

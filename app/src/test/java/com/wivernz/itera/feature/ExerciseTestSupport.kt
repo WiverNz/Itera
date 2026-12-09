@@ -67,7 +67,7 @@ fun EngineHarness.runnerViewModel(activityId: Long) = tracked(
         args(
             activityId
         ),
-        plans, catalog, start, snooze, abandon, complete, saveDraft, analytics, clock
+        plans, catalog, start, snooze, abandon, complete, saveDraft, analytics, clock, skip
     )
 )
 

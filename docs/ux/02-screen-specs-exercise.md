@@ -36,7 +36,20 @@ Closing leaves the activity available; it is not a skip. Production wires the se
 | Add row | `NoteField(minLines = 1)` with the add-task hint |
 | Primary | "Finish", `enabled = done > 0` |
 
-Production replaces the two sample tasks with user-entered ones and adds the per-item stopwatch described in `docs/data/00-domain-model.md`.
+**Superseded by ADR-0025 (issue 017).** The screen now has two phases in both apps:
+
+| Phase | Content |
+| --- | --- |
+| Preparation | `task_prepare` body; two editable task fields, each with a Ghost **Remove task**; an add field while fewer than two; primary **Start task · 2 min** enabled once both are written |
+| Running | `Eyebrow("Task n of 2")`, task label (`title`), countdown `m:ss` (`title`); primary **Task completed** |
+| Expired | as Running at `0:00`, plus the neutral `task_expired` body (polite live region) and Secondary **Continue** |
+| Between / after | the next task's label with **Start task**; after both, `task_all_handled` body |
+
+Bottom: **Finish exercise** (enabled after one task was practised) and Ghost **Skip exercise**. Adding a task never starts a timer.
+
+## 2a. Mindset exercises — `MindsetScreen` (ui/expansion/MindsetScreen.kt)
+
+Production renders these through the template runner (`MindsetGuidance` + `TemplateBody`). Top: the `mindset_optional` note (`bodySmall`, `ink2`). Morning Intention: `intention_read` body and a `FlowRow` of single-select `ChoiceChip` suggestions that fill the intention field. Evening Visualization: `visualization_guidance` and a Secondary start/stop button for the optional 5-minute timer (countdown in `title`). Positive Moments and Reframing: a short examples/prompts body. Then one multiline field per answer. Bottom: **Finish exercise** (enabled when the required fields are filled) and Ghost **Skip exercise**. Daily Reflection shows today's intention as one `bodySmall` `ink2` line under the title when one was saved.
 
 ## 3. Exercise result - `ExerciseResultScreen` (Exercise.kt)
 

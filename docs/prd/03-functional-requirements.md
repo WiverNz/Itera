@@ -93,3 +93,10 @@ Each requirement links to the document that specifies it fully. `FR-` ids are re
 - **FR-47** Ambiguous/destructive actions require confirmation. Unsupported, invalid and out-of-context commands change nothing; recognition cannot write Room or bypass use cases.
 - **FR-48** Listening, optional partial/final transcript, failure, permission, service/language unavailable, ambiguity, confirmation and cancellation states remain accessible, localised and consistent with `design/`.
 - **FR-49** Select the recognizer as ON_DEVICE → usable SYSTEM DEFAULT → USER-SELECTED INSTALLED PROVIDER → UNAVAILABLE (ADR-0022, amended 2026-09-28). Anything but on-device needs explicit, locally stored, revocable consent that says the provider may process audio remotely; installed providers are picked by the user from a list and named in the consent. Never pre-select, never use the assistant app as an implied default, never fall through silently. Request microphone permission on explicit use and preserve manual input on denial/unavailability.
+
+## Mindset & Two-Minute Rule (ADR-0025, issue 017)
+
+- **FR-50** The Two-Minute Rule separates preparation from execution: exactly two editable/removable tasks, no timer before an explicit Start, one two-minute countdown per task, early completion, a neutral expiry that never marks a task done, Continue, Finish and Skip. State, including unfinished input and a running deadline, survives backgrounding and process recreation.
+- **FR-51** A sixth skill, Mindset & Resilience, contains Morning Intention, Evening Visualization, Journal of Positive Moments and Reframing Your Reaction as full template exercises on Days 17–20, available in the library, Train catch-up, History, export, reset and Unlock all, in all four languages.
+- **FR-52** Mindset exercises are optional and skippable, add no mandatory daily activity or reminder, impose no quota, and make no manifestation, luck, subconscious or guaranteed-outcome claims; they are not presented as treatment.
+- **FR-53** Today's saved Morning Intention appears read-only in that evening's Daily Reflection without adding a step.

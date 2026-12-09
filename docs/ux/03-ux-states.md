@@ -25,7 +25,7 @@ Each empty state names the situation and, where an action exists, offers exactly
 | --- | --- | --- | --- |
 | Today | impossible (a plan always has a reflection) | treat as error | - |
 | Train review card | no reviews due | the card is absent, not empty | - |
-| Library | impossible (16 techniques always) | - | - |
+| Library | impossible (20 techniques always) | - | - |
 | Technique detail practice | never practised | "No practice logged yet." | the Practice button above |
 | Progress | Day 1, nothing done | skills show "Starting" with empty bars and "No practice yet" | none - this is a legitimate first-day view, not an error |
 | History month | a month with no training | "No training logged in {Month}." | none |

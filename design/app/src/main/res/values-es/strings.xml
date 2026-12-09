@@ -99,7 +99,7 @@
     <string name="exercise_later">Ahora no, recuérdamelo luego</string>
     <string name="exercise_did_it">Lo hice</string>
     <string name="two_title">Encuentra dos tareas rápidas</string>
-    <string name="two_sub">Anótalas, hazlas y márcalas. Si una tarda más de dos minutos, también es útil notarlo.</string>
+    <string name="two_sub">Prepara dos tareas pequeñas. Aquí puedes editarlas o eliminarlas. Cada una tendrá dos minutos al pulsar Empezar. Puedes terminar antes.</string>
     <string name="two_sample_1">Responder a Ana sobre el viernes</string>
     <string name="two_sample_2">Pagar la factura de internet</string>
     <string name="two_add_hint">Añadir otra tarea rápida</string>
@@ -350,7 +350,7 @@
     <string name="t_two_name">Regla de los 2 minutos</string>
     <string name="t_two_short">Resuelve las tareas pequeñas antes de que se acumulen.</string>
     <string name="t_two_why">La regla de los dos minutos sirve para tareas pequeñas que, si las dejas, tendrás que seguir recordando. Si puedes terminarlas en dos minutos, hazlas ahora: responder un mensaje sencillo o guardar una taza, por ejemplo.</string>
-    <string name="t_two_task">Anota dos tareas que lleven poco tiempo. Hazlas y márcalas al terminar. Si alguna necesita más tiempo, resérvale un rato después.</string>
+    <string name="t_two_task">Prepara dos tareas pequeñas. Aquí puedes editarlas o eliminarlas. Cada una tendrá dos minutos al pulsar Empezar. Puedes terminar antes.</string>
 
     <string name="t_pomodoro_name">Pomodoro</string>
     <string name="t_pomodoro_short">Trabaja en una tarea y luego haz una pausa.</string>

@@ -8,7 +8,7 @@
     <string name="error_content_missing">This content is unavailable.</string>
     <string name="error_export">Could not export. Check available storage and try again.</string>
 <string name="t_two_name">2-minute rule</string>
-<string name="t_two_task">Write down two genuinely quick tasks. Do each one, then tick it off. If it needs longer, leave it for a planned work session.</string>
+<string name="t_two_task">Prepare two small tasks. Edit or remove them here. Each gets its own two minutes after you tap Start. Finish early whenever you are done.</string>
 <string name="t_pomodoro_name">Pomodoro</string>
 <string name="t_pomodoro_task">Choose one task. Work on it for 25 minutes without switching tasks, then take a five-minute break. After four rounds, take a longer break.</string>
 <string name="t_eisenhower_name">Eisenhower matrix</string>

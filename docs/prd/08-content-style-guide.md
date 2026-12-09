@@ -2,7 +2,7 @@
 
 ## Usability follow-up (2026-12-07)
 
-Content version 4 rewrites all sixteen techniques in EN/RU/DE/ES. Short descriptions describe the practical use; explanations include an everyday example; tasks explain the action before starting. The four-key structure and stable technique IDs remain unchanged. Examples live in `why`, not a separate resource family.
+Content version 4 rewrites all sixteen techniques in EN/RU/DE/ES. Short descriptions describe the practical use; explanations include an everyday example; tasks explain the action before starting. The four-key structure and stable technique IDs remain unchanged. Examples live in `why`, not a separate resource family. Content version 5 adds the four Mindset & Resilience techniques in `mindset.xml` (production and prototype); their wording follows `docs/proposals/mindset/research.md`: realistic, editable, no guarantees, manifestation or treatment claims.
 
 Voice, terminology and the review checklist live in `docs/ux/09-copy-deck.md`. This document is for the person writing or reviewing **technique content**.
 

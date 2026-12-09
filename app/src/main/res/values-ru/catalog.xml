@@ -43,7 +43,7 @@
     <string name="skill_level_building">Рост</string>
     <string name="skill_level_steady">Стабильно</string>
     <string name="skill_level_strong">Сильно</string>
-    <string name="exercise_two_minute_rule_how_label">Запиши их, выполни и отметь. Если какая-то заняла больше двух минут - это тоже полезно заметить.</string>
+    <string name="exercise_two_minute_rule_how_label">Подготовьте две небольшие задачи. Здесь их можно изменить или удалить. Каждая получит две минуты после нажатия «Начать». Можно закончить раньше.</string>
     <string name="exercise_two_minute_rule_tasks_label">Найди две быстрые задачи</string>
     <string name="exercise_two_minute_rule_tasks_placeholder">Добавить ещё быструю задачу</string>
     <string name="exercise_pareto_principle_steps_label">Какой шаг больше всего поможет результату?</string>

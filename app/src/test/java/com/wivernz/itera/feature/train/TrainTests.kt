@@ -221,9 +221,9 @@ class LibraryViewModelTest : TrainTestBase() {
         val vm = library()
         val stop = vm.state.subscribe()
         try {
-            val all = vm.state.await { it.rows.size == 16 && it.unlockedCount == 2 }
-            assertEquals(14, all.rows.count { !it.unlocked })
-            for ((skill, count) in Skill.entries.zip(listOf(4, 3, 2, 4, 3))) {
+            val all = vm.state.await { it.rows.size == 20 && it.unlockedCount == 2 }
+            assertEquals(18, all.rows.count { !it.unlocked })
+            for ((skill, count) in Skill.entries.zip(listOf(4, 3, 2, 4, 3, 4))) {
                 vm.onEvent(LibraryUiEvent.Filter(skill))
                 val s = vm.state.await { it.filter == skill }
                 assertEquals(count, s.rows.size)
@@ -239,15 +239,15 @@ class LibraryViewModelTest : TrainTestBase() {
         val vm = library()
         val stop = vm.state.subscribe()
         try {
-            val s = vm.state.await { it.rows.size == 16 && it.unlockedCount == 10 }
+            val s = vm.state.await { it.rows.size == 20 && it.unlockedCount == 10 }
             assertEquals(
-                listOf("daily_reflection", "two_minute_rule", "pomodoro", "eisenhower_matrix", "five_second_rule", "habit_stacking", "feynman_technique", "two_list_strategy", "deep_work", "pareto_principle", "spaced_repetition", "information_diet", "premortem", "one_percent_improvement", "environment_design", "prediction_testing"),
+                listOf("daily_reflection", "two_minute_rule", "pomodoro", "eisenhower_matrix", "five_second_rule", "habit_stacking", "feynman_technique", "two_list_strategy", "deep_work", "pareto_principle", "spaced_repetition", "information_diet", "premortem", "one_percent_improvement", "environment_design", "prediction_testing", "morning_intention", "evening_visualization", "positive_moments", "reframing_reaction"),
                 s.rows.map {
                     it.technique.id.value
                 }
             )
             h.unlock(20)
-            assertEquals(16, vm.state.await { it.unlockedCount == 16 }.rows.size)
+            assertEquals(20, vm.state.await { it.unlockedCount == 20 }.rows.size)
         } finally {
             stop()
         }

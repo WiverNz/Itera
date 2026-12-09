@@ -177,7 +177,8 @@ private fun showResult(actions: NavigationActions): (Long, String) -> Unit =
 private fun runnerNavigation(actions: NavigationActions) = ExerciseRunnerNavigation(
     openBody = { actions.navigate(it.body.route(it.activityId, it.techniqueId)) },
     showResult = { actions.showResult(ExerciseResult(it.activityId, it.techniqueId)) },
-    close = actions.back
+    close = actions.back,
+    skipped = actions.backToToday
 )
 
 /** Where each exercise body lives; the selection itself is `bodyFor` (ADR-0007). */

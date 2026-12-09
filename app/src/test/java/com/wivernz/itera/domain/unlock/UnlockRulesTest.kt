@@ -37,7 +37,18 @@ class UnlockRulesTest {
                     day.coerceAtMost(13)
                 ) + "daily_reflection" +
                     (if (day >= 15) listOf("environment_design") else emptyList()) +
-                    (if (day >= 16) listOf("prediction_testing") else emptyList())
+                    (if (day >= 16) listOf("prediction_testing") else emptyList()) +
+                    listOf(
+                        "morning_intention",
+                        "evening_visualization",
+                        "positive_moments",
+                        "reframing_reaction"
+                    ).take(
+                        (
+                            day -
+                                16
+                            ).coerceAtLeast(0)
+                    )
                 ).map(::TechniqueId).toSet()
             assertEquals("day $day", expected, UnlockRules.unlockedSet(catalog, day))
             assertTrue(TechniqueId("daily_reflection") in UnlockRules.unlockedSet(catalog, day))

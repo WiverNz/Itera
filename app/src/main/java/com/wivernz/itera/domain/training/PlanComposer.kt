@@ -51,6 +51,7 @@ data class ComposedPlan(
  * No randomness and no clock; every choice has an explicit, total tiebreak.
  */
 object PlanComposer {
+    private val EVENING_TECHNIQUES = setOf("evening_visualization", "positive_moments")
     val REFLECTION: TechniqueId = TechniqueId("daily_reflection")
     val POMODORO: TechniqueId = TechniqueId("pomodoro")
     val DEEP_WORK: TechniqueId = TechniqueId("deep_work")
@@ -120,7 +121,7 @@ object PlanComposer {
         val slots = listOf(
             setOf(Skill.PLANNING),
             setOf(Skill.FOCUS, Skill.LEARNING, Skill.HABITS),
-            setOf(Skill.REFLECTION)
+            setOf(Skill.REFLECTION, Skill.MINDSET)
         )
         return slots.map { skills ->
             eligible.filter { it.skill in skills }.sortedWith(order).firstOrNull() ?: return null
@@ -176,7 +177,13 @@ object PlanComposer {
                     programTechnique.id,
                     programTechnique.exerciseType,
                     ActivitySource.PROGRAM,
-                    DayPart.MORNING,
+                    if (programTechnique.id.value in
+                        EVENING_TECHNIQUES
+                    ) {
+                        DayPart.EVENING
+                    } else {
+                        DayPart.MORNING
+                    },
                     "activity_program",
                     linkedMapOf(
                         "technique" to programTechnique.id.value,
@@ -184,7 +191,13 @@ object PlanComposer {
                     ),
                     programTechnique.estimatedMinutes,
                     optional = programTechnique.id.value == "prediction_testing",
-                    scheduledAt = prefs.morningTime
+                    scheduledAt = if (programTechnique.id.value in
+                        EVENING_TECHNIQUES
+                    ) {
+                        prefs.eveningTime
+                    } else {
+                        prefs.morningTime
+                    }
                 )
             )
         }
@@ -343,7 +356,14 @@ object PlanComposer {
         technique.id,
         technique.exerciseType,
         if (technique.id.value in
-            setOf("environment_design", "prediction_testing")
+            setOf(
+                "environment_design",
+                "prediction_testing",
+                "morning_intention",
+                "evening_visualization",
+                "positive_moments",
+                "reframing_reaction"
+            )
         ) {
             ActivitySource.MANUAL
         } else {

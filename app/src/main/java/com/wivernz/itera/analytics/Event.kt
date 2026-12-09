@@ -376,7 +376,11 @@ enum class AnalyticsTechnique(val id: String) {
     INFORMATION_DIET("information_diet"),
     PREMORTEM("premortem"),
     ONE_PERCENT_IMPROVEMENT("one_percent_improvement"),
-    DAILY_REFLECTION("daily_reflection");
+    DAILY_REFLECTION("daily_reflection"),
+    MORNING_INTENTION("morning_intention"),
+    EVENING_VISUALIZATION("evening_visualization"),
+    POSITIVE_MOMENTS("positive_moments"),
+    REFRAMING_REACTION("reframing_reaction");
 
     companion object {
         fun of(id: String): AnalyticsTechnique? = entries.firstOrNull { it.id == id }

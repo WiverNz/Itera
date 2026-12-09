@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skill_mindset">Мышление и эмоциональная устойчивость</string>
+    <string name="skill_mindset_desc">Взгляд на события, намерения и осознанные реакции</string>
+    <string name="practice_skip">Пропустить упражнение</string>
+    <string name="task_start">Начать задачу · 2 мин</string>
+    <string name="task_done">Задача выполнена</string>
+    <string name="task_next">Продолжить</string>
+    <string name="task_remove">Удалить задачу</string>
+    <string name="task_remove_named">Удалить задачу: %1$s</string>
+    <string name="task_expired">Две минуты прошли. Можно отложить задачу и продолжить. Это не неудача.</string>
+    <string name="task_prepare">Подготовьте две небольшие задачи. Здесь их можно изменить или удалить. Каждая получит две минуты после нажатия «Начать». Можно закончить раньше.</string>
+    <string name="intention_read">Перед сохранением прочитайте или произнесите установку. Выберите и измените вариант или напишите свой.</string>
+    <string name="visualization_start">Начать визуализацию · 5 мин (необязательно)</string>
+    <string name="visualization_guidance">Представьте ситуацию, затем шаги, препятствие и действие на завтра. Можно остановиться в любой момент.</string>
+    <string name="visualization_stop">Остановить визуализацию</string>
+    <string name="visualization_done">Время вышло. Переходите к вопросам, когда будете готовы.</string>
+    <string name="mindset_optional">Необязательная практика. Сохраните то, что полезно; пропустите, если сегодня не подходит. Прошлые записи доступны в истории.</string>
+    <string name="t_morning_intention_name">Утренняя установка</string>
+    <string name="t_morning_intention_short">Выберите реалистичный настрой на сегодня.</string>
+    <string name="t_morning_intention_why">Утренняя установка — короткое напоминание о том, как вы хотите прожить день. Выберите слова, которым верите, прочитайте или произнесите их и при желании свяжите с действием. Например: «Я могу двигаться небольшими шагами» — открыть документ и написать одно предложение. Это ориентир, а не обещание успеха.</string>
+    <string name="t_morning_intention_task">Выберите реалистичный настрой на сегодня.</string>
+    <string name="exercise_morning_intention_intention_label">Моя установка на сегодня</string>
+    <string name="exercise_morning_intention_intention_placeholder">Моя установка на сегодня</string>
+    <string name="exercise_morning_intention_action_label">Действие в поддержку установки (необязательно)</string>
+    <string name="exercise_morning_intention_action_placeholder">Действие в поддержку установки (необязательно)</string>
+    <string name="t_evening_visualization_name">Визуализация перед сном</string>
+    <string name="t_evening_visualization_short">Представьте путь к цели и один шаг на завтра.</string>
+    <string name="t_evening_visualization_why">Перед сном представьте важный для вас результат и действия, которые могут к нему привести. Отметьте детали и чувства, возможное препятствие и небольшой шаг на завтра. Если вы ищете работу, представьте предложение, а затем подготовку резюме и ответы на собеседовании. Завтра можно обновить один раздел резюме. Само воображение не меняет внешние события.</string>
+    <string name="t_evening_visualization_task">Представьте путь к цели и один шаг на завтра.</string>
+    <string name="exercise_evening_visualization_goal_label">Важная для меня цель</string>
+    <string name="exercise_evening_visualization_goal_placeholder">Важная для меня цель</string>
+    <string name="exercise_evening_visualization_scene_label">Представьте результат: детали и чувства</string>
+    <string name="exercise_evening_visualization_scene_placeholder">Представьте результат: детали и чувства</string>
+    <string name="exercise_evening_visualization_process_label">Действия и решения на пути к цели</string>
+    <string name="exercise_evening_visualization_process_placeholder">Действия и решения на пути к цели</string>
+    <string name="exercise_evening_visualization_obstacle_label">Возможное препятствие</string>
+    <string name="exercise_evening_visualization_obstacle_placeholder">Возможное препятствие</string>
+    <string name="exercise_evening_visualization_action_label">Один небольшой шаг завтра</string>
+    <string name="exercise_evening_visualization_action_placeholder">Один небольшой шаг завтра</string>
+    <string name="exercise_evening_visualization_reflection_label">Короткое размышление</string>
+    <string name="exercise_evening_visualization_reflection_placeholder">Короткое размышление</string>
+    <string name="t_positive_moments_name">Журнал удачных моментов</string>
+    <string name="t_positive_moments_short">Замечайте небольшие события, которые хочется сохранить.</string>
+    <string name="t_positive_moments_why">В конце дня запишите что-то приятное, что легко забыть: помощь коллеги, автобус, на который удалось успеть, тёплый разговор. При желании отметьте, что этому способствовало, не пытаясь объяснить случайности. Нормы записей нет. Журнал дополняет ежедневную рефлексию: не нужно повторять одну историю в обоих упражнениях.</string>
+    <string name="t_positive_moments_task">Замечайте небольшие события, которые хочется сохранить.</string>
+    <string name="exercise_positive_moments_moments_label">Удачные моменты — один или несколько</string>
+    <string name="exercise_positive_moments_moments_placeholder">Удачные моменты — один или несколько</string>
+    <string name="exercise_positive_moments_contribution_label">Что этому способствовало? (необязательно)</string>
+    <string name="exercise_positive_moments_contribution_placeholder">Что этому способствовало? (необязательно)</string>
+    <string name="t_reframing_reaction_name">Взгляд на ситуацию по-новому</string>
+    <string name="t_reframing_reaction_short">Признайте свои чувства и выберите следующий шаг.</string>
+    <string name="t_reframing_reaction_why">Когда что-то идёт не по плану, отделите событие от первой реакции. Попробуйте другой реалистичный взгляд, отметьте, на что можете повлиять, и выберите полезный шаг. После отказа в работе: «Мне обидно, но один отказ не определяет моё будущее». Можно улучшить часть резюме. Не нужно искать пользу в каждом событии, подавлять чувства или мириться с вредом.</string>
+    <string name="t_reframing_reaction_task">Признайте свои чувства и выберите следующий шаг.</string>
+    <string name="exercise_reframing_reaction_situation_label">Что произошло?</string>
+    <string name="exercise_reframing_reaction_situation_placeholder">Что произошло?</string>
+    <string name="exercise_reframing_reaction_reaction_label">Моя первая реакция</string>
+    <string name="exercise_reframing_reaction_reaction_placeholder">Моя первая реакция</string>
+    <string name="exercise_reframing_reaction_perspective_label">Другой возможный взгляд</string>
+    <string name="exercise_reframing_reaction_perspective_placeholder">Другой возможный взгляд</string>
+    <string name="exercise_reframing_reaction_control_label">На что я могу повлиять?</string>
+    <string name="exercise_reframing_reaction_control_placeholder">На что я могу повлиять?</string>
+    <string name="exercise_reframing_reaction_lesson_label">Есть ли здесь урок? (необязательно)</string>
+    <string name="exercise_reframing_reaction_lesson_placeholder">Есть ли здесь урок? (необязательно)</string>
+    <string name="exercise_reframing_reaction_action_label">Мой следующий полезный шаг</string>
+    <string name="exercise_reframing_reaction_action_placeholder">Мой следующий полезный шаг</string>
+    <string name="exercise_positive_moments_how_label">Подойдут и мелочи: быстро нашлось место для парковки, успели на автобус, кто-то сделал комплимент, коллега помог, наконец закончили отложенное дело, неожиданно приятный разговор. Бывают дни, когда таких моментов мало или нет совсем, — это нормально.</string>
+    <string name="exercise_reframing_reaction_how_label">Вопросы, если помогут: на что я могу повлиять сейчас? Можно ли посмотреть на это иначе? Что бы я сказал(а) другу? Какой самый маленький полезный шаг? Не всё зависит от меня, и расстроиться — нормально.</string>
+    <string-array name="morning_intentions">
+        <item>Сегодня я буду замечать новые возможности.</item>
+        <item>Я сосредоточусь на том, на что могу повлиять.</item>
+        <item>Мне не нужно делать всё идеально.</item>
+        <item>Я могу двигаться небольшими шагами.</item>
+        <item>Я буду замечать то, что получается.</item>
+        <item>Даже после неудачи я могу выбрать следующий шаг.</item>
+    </string-array>
+    <string name="reflection_morning_intention">Утренняя установка: «%1$s»</string>
+    <string name="task_progress">Задача %1$d из %2$d</string>
+    <string name="task_all_handled">Обе задачи пройдены. Завершите упражнение, чтобы сохранить его, даже если одну задачу вы отложили.</string>
+</resources>

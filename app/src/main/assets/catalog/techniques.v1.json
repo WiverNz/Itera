@@ -1,5 +1,5 @@
 {
-  "contentVersion": 4,
+  "contentVersion": 5,
   "techniques": [
     {
       "id": "daily_reflection",
@@ -43,7 +43,7 @@
             "type": "checklist",
             "key": "tasks",
             "minItems": 2,
-            "maxItems": 5,
+            "maxItems": 2,
             "withStopwatch": true
           }
         ]
@@ -360,6 +360,210 @@
             "key": "outcome",
             "minLines": 2,
             "maxLines": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "morning_intention",
+      "skill": "MINDSET",
+      "introDay": 17,
+      "exerciseType": "TEMPLATE",
+      "estimatedMinutes": 1,
+      "reviewEligible": false,
+      "related": [
+        "daily_reflection",
+        "evening_visualization"
+      ],
+      "defaults": {},
+      "template": {
+        "completionRule": {
+          "type": "requireBlocks",
+          "keys": [
+            "intention"
+          ]
+        },
+        "blocks": [
+          {
+            "type": "textInput",
+            "key": "intention",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "action",
+            "minLines": 2,
+            "maxLines": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "evening_visualization",
+      "skill": "MINDSET",
+      "introDay": 18,
+      "exerciseType": "TEMPLATE",
+      "estimatedMinutes": 5,
+      "reviewEligible": false,
+      "related": [
+        "daily_reflection",
+        "positive_moments"
+      ],
+      "defaults": {},
+      "template": {
+        "completionRule": {
+          "type": "requireBlocks",
+          "keys": [
+            "goal",
+            "action",
+            "reflection"
+          ]
+        },
+        "blocks": [
+          {
+            "type": "textInput",
+            "key": "goal",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "scene",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "process",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "obstacle",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "action",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "reflection",
+            "minLines": 2,
+            "maxLines": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "positive_moments",
+      "skill": "MINDSET",
+      "introDay": 19,
+      "exerciseType": "TEMPLATE",
+      "estimatedMinutes": 2,
+      "reviewEligible": false,
+      "related": [
+        "daily_reflection",
+        "reframing_reaction"
+      ],
+      "defaults": {},
+      "template": {
+        "completionRule": {
+          "type": "requireBlocks",
+          "keys": [
+            "moments"
+          ]
+        },
+        "blocks": [
+          {
+            "type": "instruction",
+            "key": "how",
+            "emphasis": false
+          },
+          {
+            "type": "textInput",
+            "key": "moments",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "contribution",
+            "minLines": 2,
+            "maxLines": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "reframing_reaction",
+      "skill": "MINDSET",
+      "introDay": 20,
+      "exerciseType": "TEMPLATE",
+      "estimatedMinutes": 3,
+      "reviewEligible": false,
+      "related": [
+        "daily_reflection",
+        "morning_intention"
+      ],
+      "defaults": {},
+      "template": {
+        "completionRule": {
+          "type": "requireBlocks",
+          "keys": [
+            "situation",
+            "reaction",
+            "perspective",
+            "control",
+            "action"
+          ]
+        },
+        "blocks": [
+          {
+            "type": "instruction",
+            "key": "how",
+            "emphasis": false
+          },
+          {
+            "type": "textInput",
+            "key": "situation",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "reaction",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "perspective",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "control",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "lesson",
+            "minLines": 2,
+            "maxLines": 8
+          },
+          {
+            "type": "textInput",
+            "key": "action",
+            "minLines": 2,
+            "maxLines": 8
           }
         ]
       }

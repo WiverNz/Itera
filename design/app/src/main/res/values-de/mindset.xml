@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skill_mindset">Denkweise &amp; innere Stärke</string>
+    <string name="skill_mindset_desc">Perspektiven, Intentionen und hilfreiche Reaktionen</string>
+    <string name="practice_skip">Übung überspringen</string>
+    <string name="task_start">Aufgabe starten · 2 Min.</string>
+    <string name="task_done">Aufgabe erledigt</string>
+    <string name="task_next">Weiter</string>
+    <string name="task_remove">Aufgabe entfernen</string>
+    <string name="task_remove_named">Aufgabe entfernen: %1$s</string>
+    <string name="task_expired">Die zwei Minuten sind um. Du kannst die Aufgabe später angehen und weitergehen. Das ist kein Scheitern.</string>
+    <string name="task_prepare">Bereite zwei kleine Aufgaben vor. Hier kannst du sie ändern oder entfernen. Jede bekommt nach Start eigene zwei Minuten. Du kannst früher fertig sein.</string>
+    <string name="intention_read">Lies oder sprich deine Intention vor dem Speichern. Wähle und bearbeite einen Vorschlag oder schreibe selbst.</string>
+    <string name="visualization_start">Freiwillige Visualisierung starten · 5 Min.</string>
+    <string name="visualization_guidance">Stelle dir die Szene vor, dann Schritte, ein Hindernis und die Handlung für morgen. Du kannst jederzeit aufhören.</string>
+    <string name="visualization_stop">Visualisierung beenden</string>
+    <string name="visualization_done">Die Zeit ist um. Mach mit den Fragen weiter, wenn du so weit bist.</string>
+    <string name="mindset_optional">Freiwillige Übung. Halte Hilfreiches fest oder überspringe sie heute. Frühere Einträge findest du im Verlauf.</string>
+    <string name="t_morning_intention_name">Intention für den Morgen</string>
+    <string name="t_morning_intention_short">Gib deinem Tag eine realistische Richtung.</string>
+    <string name="t_morning_intention_why">Eine Intention am Morgen erinnert dich daran, wie du den Tag angehen möchtest. Wähle glaubwürdige Worte, lies oder sprich sie und verbinde sie bei Bedarf mit einer Handlung. Zum Beispiel: „Kleine Schritte bringen mich weiter“ — das Dokument öffnen und einen Satz schreiben. Das ist eine Richtung, keine Erfolgsgarantie.</string>
+    <string name="t_morning_intention_task">Gib deinem Tag eine realistische Richtung.</string>
+    <string name="exercise_morning_intention_intention_label">Meine Intention für heute</string>
+    <string name="exercise_morning_intention_intention_placeholder">Meine Intention für heute</string>
+    <string name="exercise_morning_intention_action_label">Eine passende Handlung (freiwillig)</string>
+    <string name="exercise_morning_intention_action_placeholder">Eine passende Handlung (freiwillig)</string>
+    <string name="t_evening_visualization_name">Visualisierung am Abend</string>
+    <string name="t_evening_visualization_short">Stelle dir den Weg vor und wähle einen Schritt für morgen.</string>
+    <string name="t_evening_visualization_why">Stelle dir vor dem Schlafengehen ein wichtiges Ziel und die nötigen Schritte vor. Achte auf Einzelheiten und Gefühle, dann auf ein Hindernis und einen kleinen Schritt für morgen. Bei der Jobsuche: erst ein Angebot vorstellen, dann den Lebenslauf überarbeiten und Antworten fürs Gespräch üben. Morgen einen Abschnitt aktualisieren. Vorstellung allein verändert keine äußeren Ereignisse.</string>
+    <string name="t_evening_visualization_task">Stelle dir den Weg vor und wähle einen Schritt für morgen.</string>
+    <string name="exercise_evening_visualization_goal_label">Ein wichtiges Ziel</string>
+    <string name="exercise_evening_visualization_goal_placeholder">Ein wichtiges Ziel</string>
+    <string name="exercise_evening_visualization_scene_label">Das Ergebnis: Einzelheiten und Gefühle</string>
+    <string name="exercise_evening_visualization_scene_placeholder">Das Ergebnis: Einzelheiten und Gefühle</string>
+    <string name="exercise_evening_visualization_process_label">Handlungen und Entscheidungen auf dem Weg</string>
+    <string name="exercise_evening_visualization_process_placeholder">Handlungen und Entscheidungen auf dem Weg</string>
+    <string name="exercise_evening_visualization_obstacle_label">Ein mögliches Hindernis</string>
+    <string name="exercise_evening_visualization_obstacle_placeholder">Ein mögliches Hindernis</string>
+    <string name="exercise_evening_visualization_action_label">Ein kleiner Schritt für morgen</string>
+    <string name="exercise_evening_visualization_action_placeholder">Ein kleiner Schritt für morgen</string>
+    <string name="exercise_evening_visualization_reflection_label">Ein kurzer Rückblick</string>
+    <string name="exercise_evening_visualization_reflection_placeholder">Ein kurzer Rückblick</string>
+    <string name="t_positive_moments_name">Tagebuch schöner Momente</string>
+    <string name="t_positive_moments_short">Halte kleine Erlebnisse fest, die dir guttun.</string>
+    <string name="t_positive_moments_why">Halte abends etwas Angenehmes fest, das sonst untergehen könnte: Hilfe von einer Kollegin, den Bus erwischt oder ein freundliches Gespräch. Du kannst ergänzen, was dazu beigetragen hat, ohne Zufälle erklären zu müssen. Es gibt keine tägliche Mindestzahl. Das freiwillige Tagebuch ergänzt die tägliche Reflexion; dieselbe Geschichte musst du nicht zweimal aufschreiben.</string>
+    <string name="t_positive_moments_task">Halte kleine Erlebnisse fest, die dir guttun.</string>
+    <string name="exercise_positive_moments_moments_label">Schöne Momente — einer oder mehrere</string>
+    <string name="exercise_positive_moments_moments_placeholder">Schöne Momente — einer oder mehrere</string>
+    <string name="exercise_positive_moments_contribution_label">Was hat dazu beigetragen? (freiwillig)</string>
+    <string name="exercise_positive_moments_contribution_placeholder">Was hat dazu beigetragen? (freiwillig)</string>
+    <string name="t_reframing_reaction_name">Eine andere Sicht auf die Situation</string>
+    <string name="t_reframing_reaction_short">Lass Gefühle zu und wähle deinen nächsten Schritt.</string>
+    <string name="t_reframing_reaction_why">Wenn etwas schiefgeht, trenne das Ereignis von deiner ersten Reaktion. Suche eine andere realistische Sicht, deinen Handlungsspielraum und einen hilfreichen Schritt. Nach einer Absage: „Das enttäuscht mich, aber eine Absage bestimmt nicht meine Zukunft.“ Vielleicht verbesserst du einen Teil der Bewerbung. Du musst nichts schönreden, Gefühle unterdrücken oder schädliches Verhalten hinnehmen.</string>
+    <string name="t_reframing_reaction_task">Lass Gefühle zu und wähle deinen nächsten Schritt.</string>
+    <string name="exercise_reframing_reaction_situation_label">Was ist passiert?</string>
+    <string name="exercise_reframing_reaction_situation_placeholder">Was ist passiert?</string>
+    <string name="exercise_reframing_reaction_reaction_label">Meine erste Reaktion</string>
+    <string name="exercise_reframing_reaction_reaction_placeholder">Meine erste Reaktion</string>
+    <string name="exercise_reframing_reaction_perspective_label">Eine andere mögliche Sicht</string>
+    <string name="exercise_reframing_reaction_perspective_placeholder">Eine andere mögliche Sicht</string>
+    <string name="exercise_reframing_reaction_control_label">Was kann ich beeinflussen?</string>
+    <string name="exercise_reframing_reaction_control_placeholder">Was kann ich beeinflussen?</string>
+    <string name="exercise_reframing_reaction_lesson_label">Kann ich etwas lernen? (freiwillig)</string>
+    <string name="exercise_reframing_reaction_lesson_placeholder">Kann ich etwas lernen? (freiwillig)</string>
+    <string name="exercise_reframing_reaction_action_label">Mein nächster hilfreicher Schritt</string>
+    <string name="exercise_reframing_reaction_action_placeholder">Mein nächster hilfreicher Schritt</string>
+    <string name="exercise_positive_moments_how_label">Kleinigkeiten zählen: schnell einen Parkplatz gefunden, den Bus noch erwischt, ein Kompliment bekommen, Hilfe von einer Kollegin, endlich etwas Aufgeschobenes erledigt, ein unerwartet angenehmes Gespräch. An manchen Tagen gibt es kaum solche Momente – das ist in Ordnung.</string>
+    <string name="exercise_reframing_reaction_how_label">Fragen, falls sie helfen: Worauf habe ich jetzt Einfluss? Kann ich das auch anders sehen? Was würde ich einer Freundin oder einem Freund sagen? Was ist der kleinste sinnvolle nächste Schritt? Manches liegt nicht in meiner Hand, und Enttäuschung darf sein.</string>
+    <string-array name="morning_intentions">
+        <item>Heute achte ich auf neue Möglichkeiten.</item>
+        <item>Ich konzentriere mich auf das, was ich beeinflussen kann.</item>
+        <item>Ich muss nicht alles perfekt machen.</item>
+        <item>Kleine Schritte bringen mich weiter.</item>
+        <item>Ich nehme wahr, was gut läuft.</item>
+        <item>Auch nach einem Rückschlag kann ich meinen nächsten Schritt wählen.</item>
+    </string-array>
+    <string name="task_progress">Aufgabe %1$d von %2$d</string>
+    <string name="task_all_handled">Beide Aufgaben sind erledigt oder vertagt. Beende die Übung, um sie zu speichern.</string>
+    <string name="reflection_morning_intention">Deine Absicht von heute Morgen: „%1$s“</string>
+</resources>

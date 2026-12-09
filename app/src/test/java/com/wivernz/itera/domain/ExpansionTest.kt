@@ -47,14 +47,15 @@ class ExpansionTest {
         val h = harness()
         try {
             val catalog = h.catalog.catalog()
-            assertEquals(16, catalog.size)
+            assertEquals(20, catalog.size)
             assertEquals(
                 mapOf(
                     Skill.FOCUS to 4,
                     Skill.PLANNING to 3,
                     Skill.LEARNING to 2,
                     Skill.HABITS to 4,
-                    Skill.REFLECTION to 3
+                    Skill.REFLECTION to 3,
+                    Skill.MINDSET to 4
                 ),
                 catalog.groupingBy {
                     it.skill
@@ -195,6 +196,35 @@ class ExpansionTest {
                 assertEquals(day >= 15, states.getValue("environment_design").unlocked)
                 assertEquals(day >= 16, states.getValue("prediction_testing").unlocked)
                 assertEquals(MasteryLevel.NONE, h.mastery("prediction_testing"))
+            } finally {
+                h.close()
+            }
+        }
+    }
+
+    /** ADR-0025: a content-version-4 user keeps stored days and progress; the four Mindset rows appear. */
+    @Test fun mindsetUpgradeFromVersionFourKeepsProgressAndUnlocksReachedDays() = runBlocking {
+        val mindset = listOf(
+            17 to "morning_intention",
+            18 to "evening_visualization",
+            19 to "positive_moments",
+            20 to "reframing_reaction"
+        )
+        for (day in listOf(3, 16, 18, 25)) {
+            val h = harness(day)
+            try {
+                val before = h.ensureToday()
+                val masteryBefore = h.mastery("two_minute_rule")
+                h.prefs.update { it.copy(contentVersion = 4) }
+                assertTrue(h.reconciler.reconcile())
+                assertEquals(before, h.ensureToday())
+                assertEquals(day, h.programDay())
+                assertEquals(masteryBefore, h.mastery("two_minute_rule"))
+                val states = h.states.all().associateBy { it.techniqueId.value }
+                for ((intro, technique) in mindset) {
+                    assertEquals(day >= intro, states.getValue(technique).unlocked)
+                    assertEquals(MasteryLevel.NONE, h.mastery(technique))
+                }
             } finally {
                 h.close()
             }

@@ -134,7 +134,7 @@ fun TrainScreen(
                         Column(Modifier.weight(1f)) {
                             if (stacked) Text(label, style = dayStyle, color = c.accent)
                             Text(title, style = Itera.type.label, color = c.ink)
-                            Text(stringResource(R.string.nav_today) + " Р’В· " + stringResource((t?.skill ?: Skill.Planning).title), style = Itera.type.caption, color = c.ink2)
+                            Text(stringResource(R.string.nav_today) + " · " + stringResource((t?.skill ?: Skill.Planning).title), style = Itera.type.caption, color = c.ink2)
                         }
                         Icon(IteraIcons.Chevron, null, tint = c.ink2, modifier = Modifier.size(18.dp))
                       }

@@ -31,10 +31,15 @@ import java.time.YearMonth
 
 /** Synthetic, resource-backed content; no personal data or screenshot-only production paths. */
 internal val auditScreens =
-    listOf("PredictionPrepare", "PredictionReady", "PredictionCompare", "PredictionReviewed", "BreathingPause", "BreathingRunning", "BreathingBox", "BreathingBoxHold", "EnvironmentDesign", "Welcome", "Goals", "Rhythm", "FirstWeek", "Today", "Intro", "Result", "FocusSetup", "FocusTimer", "Reflection", "DayComplete", "EisenhowerEntry", "EisenhowerBoard", "Feynman", "FeynmanFeedback", "Review", "ReviewRevealed", "Premortem", "HabitStack", "Combination", "Train", "Library", "Technique", "Progress", "History", "You", "Topics", "VoicePermission", "VoiceDenied", "VoiceListening", "VoiceUnavailable")
+    mindsetScreens +
+        listOf("PredictionPrepare", "PredictionReady", "PredictionCompare", "PredictionReviewed", "BreathingPause", "BreathingRunning", "BreathingBox", "BreathingBoxHold", "EnvironmentDesign", "Welcome", "Goals", "Rhythm", "FirstWeek", "Today", "Intro", "Result", "FocusSetup", "FocusTimer", "Reflection", "DayComplete", "EisenhowerEntry", "EisenhowerBoard", "Feynman", "FeynmanFeedback", "Review", "ReviewRevealed", "Premortem", "HabitStack", "Combination", "Train", "Library", "Technique", "Progress", "History", "You", "Topics", "VoicePermission", "VoiceDenied", "VoiceListening", "VoiceUnavailable")
 
 @Composable
 internal fun AuditScreen(name: String) {
+    if (name in mindsetScreens) {
+        MindsetFixture(name)
+        return
+    }
     val title = stringResource(R.string.t_pomodoro_name)
     val technique =
         Technique(
@@ -308,7 +313,7 @@ internal fun AuditScreen(name: String) {
         )
         "Train" -> TrainScreen(
             TrainUiState(
-                catalogCount = 16,
+                catalogCount = 20,
                 loading = false,
                 nodes = listOf(
                     TrainNode(
@@ -324,7 +329,7 @@ internal fun AuditScreen(name: String) {
         )
         "Library" -> LibraryScreen(
             LibraryUiState(
-                catalogCount = 16,
+                catalogCount = 20,
                 rows = listOf(LibraryRow(technique, false, MasteryLevel.NONE))
             ),
             {
@@ -340,7 +345,7 @@ internal fun AuditScreen(name: String) {
             },
             {}
         )
-        "Progress" -> ProgressScreen(emptyProgress().copy(catalogCount = 16), {}, {}, {})
+        "Progress" -> ProgressScreen(emptyProgress().copy(catalogCount = 20), {}, {}, {})
         "History" -> HistoryScreen(
             HistoryUiState(
                 YearMonth.from(today),

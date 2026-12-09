@@ -35,6 +35,7 @@ import com.wivernz.itera.domain.model.Difficulty
 import com.wivernz.itera.domain.model.ExerciseBlock
 import com.wivernz.itera.domain.model.ExerciseType
 import com.wivernz.itera.domain.model.MasteryLevel
+import com.wivernz.itera.domain.model.Skill
 import com.wivernz.itera.domain.model.TrainingDayStatus
 import com.wivernz.itera.feature.MainDispatcherRule
 import com.wivernz.itera.feature.await
@@ -120,7 +121,7 @@ class ExerciseRunnerViewModelTest {
         val vm = main.track(
             ExerciseRunnerViewModel(
                 SavedStateHandle(mapOf("activityId" to h.twoMinuteId)), h.plans, catalog,
-                h.start, h.snooze, h.abandon, h.complete, h.saveDraft, h.analytics, h.clock
+                h.start, h.snooze, h.abandon, h.complete, h.saveDraft, h.analytics, h.clock, h.skip
             )
         )
         try {
@@ -174,26 +175,33 @@ class ExerciseRunnerViewModelTest {
         vm.onPrimary()
         vm.effects.awaitFirst()
         vm.addTask("Reply to Anna")
+        vm.addTask("Pay the bill")
+        vm.startTask()
         h.clock.advance(Duration.ofSeconds(40))
         vm.toggleItem("tasks", "1")
         vm.flushDraft()
         val draft = eventually { runBlocking { h.plans.draft(id) } as? ActivityResult.Template }
-        val item = (draft.values["tasks"] as BlockValue.Items).items.single()
+        val item = (draft.values["tasks"] as BlockValue.Items).items.first()
         assertEquals(ChecklistItem("1", "Reply to Anna", true, 40), item)
         val again = h.runnerViewModel(id).state.await { !it.loading }
         assertEquals(draft.values["tasks"], again.values["tasks"])
     }
 
-    @Test fun requireCheckedGatesThenCompletesWithStopwatches() {
+    @Test fun explicitStartsGiveEachTaskItsOwnCountdown() {
         val id = h.twoMinuteId
         val vm = h.runnerViewModel(id)
         vm.state.await { !it.loading }
         vm.addTask("Reply to Anna")
         vm.addTask("Pay the bill")
+        h.clock.advance(Duration.ofSeconds(300))
+        assertTrue(vm.state.value.elapsed.isEmpty())
+        vm.finish() // preparation never earns completion
+        assertEquals(CompletionGate.FillBlocks, vm.state.value.gate)
+        vm.startTask()
         h.clock.advance(Duration.ofSeconds(30))
         vm.toggleItem("tasks", "1")
-        assertEquals(CompletionGate.TickMore(1), vm.state.value.gate)
-        vm.finish() // gated: nothing happens
+        assertEquals(CompletionGate.Ready, vm.state.value.gate)
+        vm.startTask()
         h.clock.advance(Duration.ofSeconds(100))
         vm.toggleItem("tasks", "2")
         assertEquals(CompletionGate.Ready, vm.state.value.gate)
@@ -204,7 +212,7 @@ class ExerciseRunnerViewModelTest {
         )
         val result = runBlocking { h.plans.activity(id) }!!.result as ActivityResult.Template
         val items = (result.values["tasks"] as BlockValue.Items).items
-        assertEquals(listOf(30, 130), items.map { it.elapsedSeconds })
+        assertEquals(listOf(30, 100), items.map { it.elapsedSeconds })
         assertTrue(items.all { it.done })
     }
 
@@ -305,6 +313,27 @@ class ExerciseRunnerScreenTest {
         compose.onNodeWithTag("RunPrimary").assertIsEnabled()
     }
 
+    @Test fun visualizationExpiryIsNeutralAndOffersAnotherRound() {
+        var state by mutableStateOf(
+            intro.copy(
+                techniqueId = "evening_visualization",
+                skill = Skill.MINDSET,
+                values = mapOf("__visual_end" to BlockValue.Text("61000")),
+                nowMillis = 0
+            )
+        )
+        compose.setContent { IteraTheme { ExerciseRunScreen(state, NoTemplateActions, {}, {}) } }
+        compose.onNodeWithText("1:01").assertExists()
+        compose.onNodeWithText("Stop visualization").assertExists()
+        compose.onNodeWithTag("VisualizationDone").assertDoesNotExist()
+        // the deadline passed, for example while the app was not running
+        state = state.copy(nowMillis = 90_000)
+        compose.onNodeWithTag("VisualizationDone").assertExists()
+        compose.onNodeWithText("Stop visualization").assertDoesNotExist()
+        compose.onNodeWithText("0:00").assertDoesNotExist()
+        compose.onNodeWithText("Start optional visualization", substring = true).assertExists()
+    }
+
     @Test fun resultRatingPersistsAcrossBackAndForward() {
         var result by mutableStateOf(
             ExerciseResultUiState(loading = false, name = "2-minute rule", level = MasteryLevel.MET)
@@ -363,7 +392,9 @@ class ExerciseCompletionIntegrationTest {
         vm.effects.awaitFirst()
         vm.addTask("Reply to Anna")
         vm.addTask("Pay the bill")
+        vm.startTask()
         vm.toggleItem("tasks", "1")
+        vm.startTask()
         vm.toggleItem("tasks", "2")
         vm.finish()
         vm.effects.awaitFirst()

@@ -43,7 +43,7 @@
     <string name="skill_level_building">Building</string>
     <string name="skill_level_steady">Steady</string>
     <string name="skill_level_strong">Strong</string>
-    <string name="exercise_two_minute_rule_how_label">Write them down, do them, tap when finished. If one runs over two minutes, that’s useful to notice too.</string>
+    <string name="exercise_two_minute_rule_how_label">Prepare two small tasks. Edit or remove them here. Each gets its own two minutes after you tap Start. Finish early whenever you are done.</string>
     <string name="exercise_two_minute_rule_tasks_label">Find two quick tasks</string>
     <string name="exercise_two_minute_rule_tasks_placeholder">Add another quick task</string>
     <string name="exercise_pareto_principle_steps_label">Which step would make the biggest difference?</string>

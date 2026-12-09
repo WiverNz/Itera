@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skill_mindset">Mentalidad y resiliencia</string>
+    <string name="skill_mindset_desc">Perspectivas, intenciones y respuestas constructivas</string>
+    <string name="practice_skip">Omitir ejercicio</string>
+    <string name="task_start">Empezar tarea · 2 min</string>
+    <string name="task_done">Tarea completada</string>
+    <string name="task_next">Continuar</string>
+    <string name="task_remove">Eliminar tarea</string>
+    <string name="task_remove_named">Eliminar tarea: %1$s</string>
+    <string name="task_expired">Han pasado dos minutos. Puedes dejar esta tarea para después y continuar. No es un fracaso.</string>
+    <string name="task_prepare">Prepara dos tareas pequeñas. Aquí puedes editarlas o eliminarlas. Cada una tendrá dos minutos al pulsar Empezar. Puedes terminar antes.</string>
+    <string name="intention_read">Lee o di tu intención antes de guardarla. Elige y edita una sugerencia o escribe la tuya.</string>
+    <string name="visualization_start">Iniciar visualización opcional · 5 min</string>
+    <string name="visualization_guidance">Imagina la escena, los pasos, un obstáculo y la acción de mañana. Puedes parar cuando quieras.</string>
+    <string name="visualization_stop">Detener visualización</string>
+    <string name="visualization_done">Se acabó el tiempo. Sigue con las preguntas cuando quieras.</string>
+    <string name="mindset_optional">Práctica opcional. Guarda lo que te sirva u omítela hoy. Las entradas anteriores están en el historial.</string>
+    <string name="t_morning_intention_name">Intención de la mañana</string>
+    <string name="t_morning_intention_short">Elige una orientación realista para hoy.</string>
+    <string name="t_morning_intention_why">Una intención por la mañana te recuerda cómo quieres afrontar el día. Elige palabras creíbles, léelas o dilas y, si quieres, relaciónalas con una acción. Por ejemplo: «Puedo avanzar con pasos pequeños»: abrir el documento y escribir una frase. Es una orientación, no una garantía de éxito.</string>
+    <string name="t_morning_intention_task">Elige una orientación realista para hoy.</string>
+    <string name="exercise_morning_intention_intention_label">Mi intención para hoy</string>
+    <string name="exercise_morning_intention_intention_placeholder">Mi intención para hoy</string>
+    <string name="exercise_morning_intention_action_label">Una acción coherente (opcional)</string>
+    <string name="exercise_morning_intention_action_placeholder">Una acción coherente (opcional)</string>
+    <string name="t_evening_visualization_name">Visualización nocturna</string>
+    <string name="t_evening_visualization_short">Imagina los pasos y elige uno para mañana.</string>
+    <string name="t_evening_visualization_why">Antes de dormir, imagina un resultado importante y las acciones que podrían acercarte a él. Observa detalles y emociones, después un obstáculo y un pequeño paso para mañana. Si buscas empleo, imagina una oferta y luego preparar el currículum y ensayar la entrevista. Mañana puedes actualizar una sección. Imaginar por sí solo no cambia los acontecimientos externos.</string>
+    <string name="t_evening_visualization_task">Imagina los pasos y elige uno para mañana.</string>
+    <string name="exercise_evening_visualization_goal_label">Un objetivo importante</string>
+    <string name="exercise_evening_visualization_goal_placeholder">Un objetivo importante</string>
+    <string name="exercise_evening_visualization_scene_label">Imagina el resultado: detalles y emociones</string>
+    <string name="exercise_evening_visualization_scene_placeholder">Imagina el resultado: detalles y emociones</string>
+    <string name="exercise_evening_visualization_process_label">Acciones y decisiones durante el camino</string>
+    <string name="exercise_evening_visualization_process_placeholder">Acciones y decisiones durante el camino</string>
+    <string name="exercise_evening_visualization_obstacle_label">Un posible obstáculo</string>
+    <string name="exercise_evening_visualization_obstacle_placeholder">Un posible obstáculo</string>
+    <string name="exercise_evening_visualization_action_label">Un pequeño paso para mañana</string>
+    <string name="exercise_evening_visualization_action_placeholder">Un pequeño paso para mañana</string>
+    <string name="exercise_evening_visualization_reflection_label">Una breve reflexión</string>
+    <string name="exercise_evening_visualization_reflection_placeholder">Una breve reflexión</string>
+    <string name="t_positive_moments_name">Diario de buenos momentos</string>
+    <string name="t_positive_moments_short">Recuerda pequeñas experiencias agradables.</string>
+    <string name="t_positive_moments_why">Al final del día, anota algo agradable que podría pasar desapercibido: la ayuda de alguien, llegar a tiempo al autobús o una conversación amable. Puedes añadir qué contribuyó a ello, sin tener que explicar las casualidades. No hay un mínimo diario. Este diario opcional complementa la reflexión diaria; no necesitas repetir la misma historia en ambos.</string>
+    <string name="t_positive_moments_task">Recuerda pequeñas experiencias agradables.</string>
+    <string name="exercise_positive_moments_moments_label">Buenos momentos: uno o varios</string>
+    <string name="exercise_positive_moments_moments_placeholder">Buenos momentos: uno o varios</string>
+    <string name="exercise_positive_moments_contribution_label">¿Qué contribuyó? (opcional)</string>
+    <string name="exercise_positive_moments_contribution_placeholder">¿Qué contribuyó? (opcional)</string>
+    <string name="t_reframing_reaction_name">Otra perspectiva de la situación</string>
+    <string name="t_reframing_reaction_short">Da espacio a tus emociones y elige el siguiente paso.</string>
+    <string name="t_reframing_reaction_why">Cuando algo sale mal, separa lo ocurrido de tu primera reacción. Considera otra perspectiva realista, lo que puedes influir y una acción útil. Tras un rechazo laboral: «Me decepciona, pero una decisión no determina mi futuro». Podrías mejorar una parte de la candidatura. No tienes que encontrar algo bueno, reprimir tus emociones ni aceptar un daño.</string>
+    <string name="t_reframing_reaction_task">Da espacio a tus emociones y elige el siguiente paso.</string>
+    <string name="exercise_reframing_reaction_situation_label">¿Qué ocurrió?</string>
+    <string name="exercise_reframing_reaction_situation_placeholder">¿Qué ocurrió?</string>
+    <string name="exercise_reframing_reaction_reaction_label">Mi primera reacción</string>
+    <string name="exercise_reframing_reaction_reaction_placeholder">Mi primera reacción</string>
+    <string name="exercise_reframing_reaction_perspective_label">Otra perspectiva posible</string>
+    <string name="exercise_reframing_reaction_perspective_placeholder">Otra perspectiva posible</string>
+    <string name="exercise_reframing_reaction_control_label">¿En qué puedo influir?</string>
+    <string name="exercise_reframing_reaction_control_placeholder">¿En qué puedo influir?</string>
+    <string name="exercise_reframing_reaction_lesson_label">¿Algo que aprender? (opcional)</string>
+    <string name="exercise_reframing_reaction_lesson_placeholder">¿Algo que aprender? (opcional)</string>
+    <string name="exercise_reframing_reaction_action_label">Mi siguiente acción útil</string>
+    <string name="exercise_reframing_reaction_action_placeholder">Mi siguiente acción útil</string>
+    <string name="exercise_positive_moments_how_label">Las cosas pequeñas cuentan: encontrar aparcamiento enseguida, llegar a tiempo al autobús, recibir un cumplido, la ayuda de un compañero, terminar por fin algo pendiente, una conversación inesperadamente agradable. Algunos días hay pocos momentos así o ninguno, y no pasa nada.</string>
+    <string name="exercise_reframing_reaction_how_label">Preguntas, si te sirven: ¿En qué puedo influir ahora? ¿Hay otra forma de verlo? ¿Qué le diría a un amigo? ¿Cuál es el siguiente paso útil más pequeño? Hay cosas que no dependen de mí, y sentir decepción está permitido.</string>
+    <string-array name="morning_intentions">
+        <item>Hoy prestaré atención a nuevas oportunidades.</item>
+        <item>Me centraré en lo que puedo influir.</item>
+        <item>No necesito hacerlo todo perfectamente.</item>
+        <item>Puedo avanzar con pasos pequeños.</item>
+        <item>Me fijaré en lo que sale bien.</item>
+        <item>Incluso tras un contratiempo puedo elegir mi siguiente paso.</item>
+    </string-array>
+    <string name="task_progress">Tarea %1$d de %2$d</string>
+    <string name="task_all_handled">Ya has pasado por las dos tareas. Termina el ejercicio para guardarlo, aunque hayas dejado una para después.</string>
+    <string name="reflection_morning_intention">Tu intención de esta mañana: «%1$s»</string>
+</resources>

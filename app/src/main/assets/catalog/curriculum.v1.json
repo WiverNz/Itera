@@ -1,5 +1,5 @@
 {
-  "contentVersion": 4,
+  "contentVersion": 5,
   "days": [
     {
       "day": 1,
@@ -79,6 +79,22 @@
     {
       "day": 16,
       "newTechnique": "prediction_testing"
+    },
+    {
+      "day": 17,
+      "newTechnique": "morning_intention"
+    },
+    {
+      "day": 18,
+      "newTechnique": "evening_visualization"
+    },
+    {
+      "day": 19,
+      "newTechnique": "positive_moments"
+    },
+    {
+      "day": 20,
+      "newTechnique": "reframing_reaction"
     }
   ]
 }

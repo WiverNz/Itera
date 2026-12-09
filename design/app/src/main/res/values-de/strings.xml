@@ -99,7 +99,7 @@
     <string name="exercise_later">Nicht jetzt - später erinnern</string>
     <string name="exercise_did_it">Erledigt</string>
     <string name="two_title">Finde zwei schnelle Aufgaben</string>
-    <string name="two_sub">Schreib sie auf, erledige sie und tippe sie ab. Dauert eine länger als zwei Minuten, ist auch das gut zu wissen.</string>
+    <string name="two_sub">Bereite zwei kleine Aufgaben vor. Hier kannst du sie ändern oder entfernen. Jede bekommt nach Start eigene zwei Minuten. Du kannst früher fertig sein.</string>
     <string name="two_sample_1">Anna wegen Freitag antworten</string>
     <string name="two_sample_2">Internetrechnung bezahlen</string>
     <string name="two_add_hint">Weitere schnelle Aufgabe hinzufügen</string>
@@ -346,7 +346,7 @@
     <string name="t_two_name">2-Minuten-Regel</string>
     <string name="t_two_short">Erledige Kleinigkeiten, bevor sie sich ansammeln.</string>
     <string name="t_two_why">Die Zwei-Minuten-Regel passt zu kleinen Aufgaben, die du sonst im Kopf behalten müsstest. Dauert etwas höchstens zwei Minuten, erledige es gleich: etwa eine kurze Nachricht beantworten oder eine Tasse wegräumen.</string>
-    <string name="t_two_task">Notiere zwei kurze Aufgaben. Erledige sie und hake sie danach ab. Braucht eine länger, plane dafür später Zeit ein.</string>
+    <string name="t_two_task">Bereite zwei kleine Aufgaben vor. Hier kannst du sie ändern oder entfernen. Jede bekommt nach Start eigene zwei Minuten. Du kannst früher fertig sein.</string>
 
     <string name="t_pomodoro_name">Pomodoro</string>
     <string name="t_pomodoro_short">Arbeite an einer Sache und mache dann Pause.</string>

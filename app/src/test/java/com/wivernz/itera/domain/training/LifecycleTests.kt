@@ -283,6 +283,37 @@ class AdvanceProgramDayUseCaseTest {
         }
     }
 
+    @Test fun skippedPrimaryRepeatsTheDayEvenWhenTheReflectionIsDone() = runTest {
+        listOf(1, 18).forEach { programDay ->
+            val h = harness(programDay)
+            try {
+                val day = h.ensureToday()
+                val reflection = day.activities.single { it.source == ActivitySource.REFLECTION }
+                h.at(LocalTime.of(21, 30))
+                h.refresh()
+                h.skip(day.program().id).getOrThrow()
+                h.start(reflection.id).getOrThrow()
+                h.complete(reflection.id, h.resultFor(reflection)).getOrThrow()
+                assertTrue(TrainingDayStatus.COMPLETE != h.plans.day(day.id)!!.status)
+                assertEquals(programDay, h.programDay())
+                h.nextMorning()
+                val next = h.ensureToday()
+                assertEquals(TrainingDayStatus.ABANDONED, h.plans.day(day.id)!!.status)
+                assertEquals(programDay, next.programDay)
+                assertEquals(day.program().techniqueId, next.program().techniqueId)
+                // doing it on the repeated day advances as usual
+                h.at(LocalTime.of(21, 30))
+                h.refresh()
+                h.completeProgram(next).getOrThrow()
+                h.skip(next.activities.single { it.source == ActivitySource.REFLECTION }.id)
+                    .getOrThrow()
+                assertEquals(programDay + 1, h.programDay())
+            } finally {
+                h.close()
+            }
+        }
+    }
+
     @Test fun recoversAnAdvanceLostAfterTheCommit() = runTest {
         val h = harness()
         try {

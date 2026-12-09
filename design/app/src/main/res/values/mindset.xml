@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skill_mindset">Mindset &amp; Resilience</string>
+    <string name="skill_mindset_desc">Perspective, intentions and constructive responses</string>
+    <string name="practice_skip">Skip exercise</string>
+    <string name="task_start">Start task · 2 min</string>
+    <string name="task_done">Task completed</string>
+    <string name="task_next">Continue</string>
+    <string name="task_remove">Remove task</string>
+    <string name="task_remove_named">Remove task: %1$s</string>
+    <string name="task_expired">Two minutes are up. You can leave this task for later and continue. This is not a failure.</string>
+    <string name="task_prepare">Prepare two small tasks. Edit or remove them here. Each gets its own two minutes after you tap Start. Finish early whenever you are done.</string>
+    <string name="intention_read">Read or say your intention before saving. Choose a suggestion to edit, or write your own.</string>
+    <string name="visualization_start">Start optional visualization · 5 min</string>
+    <string name="visualization_guidance">Picture the scene, then the steps, an obstacle and tomorrow’s action. You can stop whenever you wish.</string>
+    <string name="visualization_stop">Stop visualization</string>
+    <string name="visualization_done">Time is up. Continue with the questions whenever you are ready.</string>
+    <string name="mindset_optional">Optional practice. Save what is useful; skip if this does not fit today. Previous entries are in History.</string>
+    <string name="t_morning_intention_name">Morning Intention</string>
+    <string name="t_morning_intention_short">Choose a realistic direction for today.</string>
+    <string name="t_morning_intention_why">A morning intention is a practical reminder of how you want to approach the day. Choose words you can believe, read or say them, and optionally connect them to an action. For example: “I can make progress through small actions” — open the document and write one sentence. It is a direction, not a promise of success.</string>
+    <string name="t_morning_intention_task">Choose a realistic direction for today.</string>
+    <string name="exercise_morning_intention_intention_label">My intention for today</string>
+    <string name="exercise_morning_intention_intention_placeholder">My intention for today</string>
+    <string name="exercise_morning_intention_action_label">One matching action (optional)</string>
+    <string name="exercise_morning_intention_action_placeholder">One matching action (optional)</string>
+    <string name="t_evening_visualization_name">Evening Visualization</string>
+    <string name="t_evening_visualization_short">Imagine the steps, then choose one for tomorrow.</string>
+    <string name="t_evening_visualization_why">Before bed, picture a meaningful outcome and the actions that could lead toward it. Notice details and feelings, then an obstacle and one small step for tomorrow. For a job search, imagine an offer, then preparing your resume and practicing interview answers. Tomorrow, update one section of your resume. Imagining alone does not produce external results.</string>
+    <string name="t_evening_visualization_task">Imagine the steps, then choose one for tomorrow.</string>
+    <string name="exercise_evening_visualization_goal_label">A meaningful goal</string>
+    <string name="exercise_evening_visualization_goal_placeholder">A meaningful goal</string>
+    <string name="exercise_evening_visualization_scene_label">Imagine the outcome: details and feelings</string>
+    <string name="exercise_evening_visualization_scene_placeholder">Imagine the outcome: details and feelings</string>
+    <string name="exercise_evening_visualization_process_label">Actions and decisions along the way</string>
+    <string name="exercise_evening_visualization_process_placeholder">Actions and decisions along the way</string>
+    <string name="exercise_evening_visualization_obstacle_label">A possible obstacle</string>
+    <string name="exercise_evening_visualization_obstacle_placeholder">A possible obstacle</string>
+    <string name="exercise_evening_visualization_action_label">One small action tomorrow</string>
+    <string name="exercise_evening_visualization_action_placeholder">One small action tomorrow</string>
+    <string name="exercise_evening_visualization_reflection_label">A short reflection</string>
+    <string name="exercise_evening_visualization_reflection_placeholder">A short reflection</string>
+    <string name="t_positive_moments_name">Journal of Positive Moments</string>
+    <string name="t_positive_moments_short">Notice small experiences worth remembering.</string>
+    <string name="t_positive_moments_why">At the end of the day, record something pleasant that might otherwise slip past. A helpful colleague, catching the bus or a kind conversation is enough. You may note what contributed, without needing to explain chance. There is no daily quota. This optional journal complements Daily Reflection; you do not need to repeat the same story in both.</string>
+    <string name="t_positive_moments_task">Notice small experiences worth remembering.</string>
+    <string name="exercise_positive_moments_moments_label">Positive moments — one or more</string>
+    <string name="exercise_positive_moments_moments_placeholder">Positive moments — one or more</string>
+    <string name="exercise_positive_moments_contribution_label">What contributed? (optional)</string>
+    <string name="exercise_positive_moments_contribution_placeholder">What contributed? (optional)</string>
+    <string name="t_reframing_reaction_name">Reframing Your Reaction</string>
+    <string name="t_reframing_reaction_short">Make room for feelings and choose your next step.</string>
+    <string name="t_reframing_reaction_why">When something goes wrong, separate what happened from your first reaction. Consider another realistic perspective, what you can influence and one useful action. After a job rejection: “This is disappointing; one decision does not define my future.” You might improve one part of your application. You do not have to find a benefit, suppress feelings or accept harm.</string>
+    <string name="t_reframing_reaction_task">Make room for feelings and choose your next step.</string>
+    <string name="exercise_reframing_reaction_situation_label">What happened?</string>
+    <string name="exercise_reframing_reaction_situation_placeholder">What happened?</string>
+    <string name="exercise_reframing_reaction_reaction_label">My first reaction</string>
+    <string name="exercise_reframing_reaction_reaction_placeholder">My first reaction</string>
+    <string name="exercise_reframing_reaction_perspective_label">Another possible perspective</string>
+    <string name="exercise_reframing_reaction_perspective_placeholder">Another possible perspective</string>
+    <string name="exercise_reframing_reaction_control_label">What can I influence?</string>
+    <string name="exercise_reframing_reaction_control_placeholder">What can I influence?</string>
+    <string name="exercise_reframing_reaction_lesson_label">Anything to learn? (optional)</string>
+    <string name="exercise_reframing_reaction_lesson_placeholder">Anything to learn? (optional)</string>
+    <string name="exercise_reframing_reaction_action_label">My next useful action</string>
+    <string name="exercise_reframing_reaction_action_placeholder">My next useful action</string>
+    <string name="exercise_positive_moments_how_label">Small things count: a parking space found quickly, a bus caught on time, a compliment, a colleague’s help, something finally finished, an unexpectedly pleasant conversation. Some days have only one or none — that is fine.</string>
+    <string name="exercise_reframing_reaction_how_label">Prompts, if useful: What can I influence right now? Is there another way to see this? What would I tell a friend? What is the smallest useful next step? Some things are outside my control, and feeling disappointed is allowed.</string>
+    <string-array name="morning_intentions">
+        <item>Today I will notice opportunities.</item>
+        <item>I will focus on what I can influence.</item>
+        <item>I do not need to do everything perfectly.</item>
+        <item>I can make progress through small actions.</item>
+        <item>I will notice things that go well.</item>
+        <item>I can choose my next step, even after a setback.</item>
+    </string-array>
+    <string name="task_progress">Task %1$d of %2$d</string>
+    <string name="task_all_handled">Both tasks are handled. Finish the exercise to save it, even if one was left for later.</string>
+    <string name="reflection_morning_intention">This morning’s intention: “%1$s”</string>
+</resources>

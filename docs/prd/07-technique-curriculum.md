@@ -1,12 +1,13 @@
 # Technique curriculum
 
-The authored program through Day 16 (content version 3). Source of truth for the content in `curriculum.v1.json`; engine behaviour is in `docs/engine/01-training-plan-engine.md`.
+The authored program through Day 20 (content version 5). Source of truth for the content in `curriculum.v1.json`; engine behaviour is in `docs/engine/01-training-plan-engine.md`.
 
 ## 1. Shape
 
 - **Week 1 - Foundations**: small wins. Six techniques plus the first review.
 - **Week 2 - Depth**: longer focus and learning. Six techniques, ending in the first combination.
-- **Days 15–16 - Extend**: Environment Design and Prediction Testing. From Day 17, practice and combinations of techniques already met, plus spaced reviews at 1, 4, 9, 21 and 60 days.
+- **Days 15–16 - Extend**: Environment Design and Prediction Testing.
+- **Days 17–20 - Mindset & Resilience**: Morning Intention, Evening Visualization, Journal of Positive Moments and Reframing Your Reaction (ADR-0025). From Day 21, practice and combinations of techniques already met, plus spaced reviews at 1, 4, 9, 21 and 60 days.
 
 Daily reflection runs every evening from Day 1 and is never "the day's technique".
 
@@ -30,6 +31,10 @@ Daily reflection runs every evening from Day 1 and is never "the day's technique
 | 14 | **First combination** | - | combination | Eisenhower -> 80/20 -> Deep Work -> tonight's reflection. **weekly look-back** |
 | 15 | Environment Design | Habits | applied environment-change template | next-opportunity evaluation is optional |
 | 16 | Prediction Testing | Reflection | durable preparation and evidence review | review may happen on a later calendar day |
+| 17 | Morning Intention | Mindset | template (intention + optional action) | morning slot; suggestions can be edited |
+| 18 | Evening Visualization | Mindset | template + optional 5-min guided timer | evening slot |
+| 19 | Journal of Positive Moments | Mindset | template (free entries, no quota) | evening slot; separate from the reflection |
+| 20 | Reframing Your Reaction | Mindset | template (situation → next action) | morning slot; also on demand from Train |
 
 Day 14 is the first combination (R-07).
 
@@ -48,11 +53,11 @@ Day 14 is the first combination (R-07).
 | Premortem on Day 12 | The hardest reflective exercise, once the reflection habit is two weeks old |
 | Combination on Day 14 | Three techniques the user has met, used as one move |
 
-## 4. Day 17 onwards
+## 4. Day 21 onwards
 
 Generated, not authored:
 
-- Every third day (Days 17, 20, 23, ...) is a **combination**: three techniques at `PRACTICED` or better, one each from three different skills, ordered Planning -> Focus/Learning/Habits -> Reflection, preferring the user's focus areas, with a deterministic tiebreak by intro day.
+- Every third day counted from the first authored combination (Days 23, 26, 29, ...; before content version 5 also 17 and 20) is a **combination**: three techniques at `PRACTICED` or better, one each from three different skills, ordered Planning -> Focus/Learning/Habits -> Reflection/Mindset, preferring the user's focus areas, with a deterministic tiebreak by intro day.
 - Other days are a **deepening practice** of a technique chosen by the practice-prompt rule (lowest non-zero mastery, then oldest last use, then focus-area membership).
 - Reviews continue on the ladder regardless.
 - If fewer than three techniques qualify for a combination, the day falls back to a single practice.
@@ -92,3 +97,16 @@ Content version 2 extends existing techniques without adding a day, skill or tec
 Preparation is optional, bounded and separate from doing the target task. No automatic success, extra completion credit, required follow-up, missed-day message or new notification. Returning users receive the updated copy wherever they practice; no reset or replay of introductory days is required.
 
 Examples can combine with the existing 2-minute rule (complete a genuinely short preparation action), Pomodoro (have the document ready before starting the timer), Planning (prepare the first step of the chosen priority), or Premortem (remove a concrete anticipated obstacle). These are applications of existing actions, not additional generated combination steps. Avoid a general tidying checklist or requiring an ideal environment before starting.
+
+## 9. Mindset & Resilience extension (ADR-0025, content version 5)
+
+Four reflective practices are appended as Days 17–20 in a sixth skill, Mindset & Resilience. Earlier days, IDs and stored plans are unchanged. A user already past Day 16 does not replay anything: the four appear in Train as missed introductions (catch-up), can be opened from the library at any time, and Unlock all exposes them immediately. Days already generated are never regenerated.
+
+| Technique | Purpose | Placement |
+| --- | --- | --- |
+| Morning Intention | A realistic direction for the day and, optionally, one consistent action | Morning slot on its day; on demand afterwards. Today's saved intention is shown read-only in that evening's reflection, with no extra step |
+| Evening Visualization | Clarify an outcome, rehearse the steps, name an obstacle and a small action for tomorrow | Evening slot; optional guided 5-minute timer started only by the user |
+| Journal of Positive Moments | Notice small good things; optionally note what contributed | Evening slot; independent of Daily Reflection questions; entries appear in History |
+| Reframing Your Reaction | Separate event and first reaction, find a realistic alternative view, what is controllable and a next step | On demand from Train/library whenever something goes wrong |
+
+None of them adds a mandatory daily slot, a reminder or a quota; each can be skipped from its screen. See `docs/proposals/mindset/research.md` for the evidence review and wording limits.

@@ -7,8 +7,8 @@
 
 A native Android app that teaches productivity techniques through daily practice, not through another list of things to do.
 
-> **Status: milestone 015 implementation; public release gated on manual visual and accessibility review.**
-> Every MVP milestone is implemented and release readiness (011) is complete for the GitHub sideload release; Google Play is not yet approved. The first public release is tagged by the owner; see the [changelog](CHANGELOG.md) for downloads and known limitations, and the issue index for [milestone status](docs/issues/README.md#current-status-2026-10-21).
+> **Status: milestone 017 (Mindset & Resilience techniques and Two-Minute Rule preparation) implemented; owner device, accessibility and native-speaker review outstanding. Public release gated on manual visual and accessibility review.**
+> Every MVP milestone is implemented and release readiness (011) is complete for the GitHub sideload release; Google Play is not yet approved. The first public release is tagged by the owner; see the [changelog](CHANGELOG.md) for downloads and known limitations, and the issue index for [milestone status](docs/issues/README.md#mindset--two-minute-rule-2026-12-09).
 
 ## What it is
 
@@ -27,11 +27,11 @@ Each day has three touchpoints:
 - **During the day (optional):** a focus block with a Pomodoro or Deep Work timer.
 - **Evening:** a two-minute reflection on what went well, what didn't, and what changes tomorrow.
 
-Daily reflection is available from Day 1. The original thirteen introductions remain on Days 1–13. Day 14 remains the first combination. Environment Design follows on Day 15 and Prediction Testing on Day 16. Generated practice starts on Day 17, with combinations on Days 17, 20, 23 and so on. Spaced reviews bring earlier material back.
+Daily reflection is available from Day 1. The original thirteen introductions remain on Days 1–13. Day 14 remains the first combination. Environment Design follows on Day 15 and Prediction Testing on Day 16. Days 17–20 introduce the four Mindset & Resilience practices. Generated practice starts on Day 21, with combinations on Days 23, 26 and so on. Spaced reviews bring earlier material back.
 
 Program days advance when you train, not by the calendar. Missing a day never resets anything and never shows a warning.
 
-## The sixteen techniques
+## The twenty techniques
 
 | Skill | Techniques |
 | --- | --- |
@@ -40,15 +40,16 @@ Program days advance when you train, not by the calendar. Missing a day never re
 | Learning | Feynman technique, Spaced repetition |
 | Habits | 2-minute rule, Habit stacking, 1% improvement, Environment Design |
 | Reflection | Daily reflection, Premortem, Prediction Testing |
+| Mindset & Resilience | Morning Intention, Evening Visualization, Journal of Positive Moments, Reframing Your Reaction |
 
-All sixteen are visible in the library from the start. Locked ones can be opened and read before they unlock. The unlock order is in [`docs/engine/04-unlock-rules.md`](docs/engine/04-unlock-rules.md).
+All twenty are visible in the library from the start. Locked ones can be opened and read before they unlock. The unlock order is in [`docs/engine/04-unlock-rules.md`](docs/engine/04-unlock-rules.md).
 
-Returning users keep their existing plans, program day and history. Train offers catch-up entry points for the new techniques once unlocked. Prediction experiments can be resumed across days from Train → Saved experiments; only an evidence review counts as practice. Train → Breathing pause opens an optional 1–3 minute guide with no practice credit. See [milestone 015](docs/issues/015-discoverable-techniques.md) for validation and review gates.
+Returning users keep their existing plans, program day and history. Train offers catch-up entry points for the new techniques once unlocked. Prediction experiments can be resumed across days from Train → Saved experiments; only an evidence review counts as practice. The Mindset & Resilience practices are optional reflective exercises, not therapy; they can be skipped, and Reframing Your Reaction can be opened from the library whenever needed. Train → Breathing pause opens an optional 1–3 minute guide with no practice credit. See [milestone 015](docs/issues/015-discoverable-techniques.md) for validation and review gates.
 
 ## Key features
 
 - **Dedicated exercises:** Eisenhower matrix, Feynman technique, habit stacking, premortem, the focus timer and combination days. Simpler techniques use a shared exercise runner.
-- **Progress without pressure:** five skill rows, a 14-day regularity strip, a history calendar, and a weekly look-back in the evening reflection.
+- **Progress without pressure:** six skill rows, a 14-day regularity strip, a history calendar, and a weekly look-back in the evening reflection.
 - **Four languages:** English, Russian, German and Spanish, covering the whole app including technique content. You can switch from Welcome or Settings at any time, and the choice survives restarts. It uses Android's per-app language setting, so the phone's system language is left alone. Switching recreates the screen in the new language; no app restart is needed.
 - **Push-to-talk voice input:**
   - dictation into text fields

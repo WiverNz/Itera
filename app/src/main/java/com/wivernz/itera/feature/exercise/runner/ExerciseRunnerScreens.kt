@@ -51,7 +51,9 @@ import com.wivernz.itera.feature.voice.rememberExerciseVoice
 class ExerciseRunnerNavigation(
     val openBody: (ExerciseRunnerEffect.OpenBody) -> Unit,
     val showResult: (ExerciseRunnerEffect.ShowResult) -> Unit,
-    val close: () -> Unit
+    val close: () -> Unit,
+    /** After an explicit skip; never back to the intro of the skipped activity. */
+    val skipped: () -> Unit = close
 )
 
 @Composable
@@ -78,9 +80,12 @@ fun ExerciseRunRoute(vm: ExerciseRunnerViewModel, navigation: ExerciseRunnerNavi
     LaunchedEffect(state.loading) { if (!state.loading) vm.enterRun() }
     ObserveRunnerEffects(
         vm,
-        ExerciseRunnerNavigation(navigation.openBody, navigation.showResult) {
-            voice.onClosed(navigation.close, toToday)
-        }
+        ExerciseRunnerNavigation(
+            navigation.openBody,
+            navigation.showResult,
+            { voice.onClosed(navigation.close, toToday) },
+            navigation.skipped
+        )
     )
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.flushDraft() }
     ProvideVoiceCommands(voice.host) {
@@ -98,11 +103,18 @@ private fun ObserveRunnerEffects(
             is ExerciseRunnerEffect.OpenBody -> navigation.openBody(effect)
             is ExerciseRunnerEffect.ShowResult -> navigation.showResult(effect)
             ExerciseRunnerEffect.Close -> navigation.close()
+            ExerciseRunnerEffect.Skipped -> navigation.skipped()
         }
     }
 }
 
 fun ExerciseRunnerViewModel.templateActions() = object : TemplateActions {
+    override fun onEditTask(key: String, id: String, text: String) = editTask(key, id, text)
+    override fun onRemoveTask(key: String, id: String) = removeTask(key, id)
+    override fun onStartTask() = startTask()
+    override fun onContinueTask() = continueTask()
+    override fun onVisualization(start: Boolean) = visualization(start)
+    override fun onSkip() = skipExercise()
     override fun onText(key: String, text: String) = setText(key, text)
     override fun onPendingItem(key: String, text: String) = setPendingItem(key, text)
     override fun onAddItem(block: ExerciseBlock.Checklist) = addItem(block.key, block)
@@ -216,6 +228,16 @@ fun ExerciseRunScreen(
                 enabled = reason == null && !state.busy && !state.loading,
                 modifier = Modifier.testTag("RunPrimary").gated(reason)
             )
+            if (state.techniqueId == "two_minute_rule" ||
+                state.skill == com.wivernz.itera.domain.model.Skill.MINDSET
+            ) {
+                IteraButton(
+                    stringResource(R.string.practice_skip),
+                    actions::onSkip,
+                    kind = ButtonKind.Ghost,
+                    enabled = !state.busy
+                )
+            }
         }
     ) {
         TopBar(state.name, back, IteraIcons.Back, trailing = {
@@ -225,14 +247,19 @@ fun ExerciseRunScreen(
             }
         })
         VoiceCommandAction(Modifier.align(Alignment.End))
-        TemplateBody(
-            state.blocks,
-            state.values,
-            state.pendingItems,
-            state.elapsed,
-            state.skill,
-            actions
-        )
+        if (state.techniqueId == "two_minute_rule") {
+            PreparedTasks(state, actions)
+        } else {
+            MindsetGuidance(state, actions)
+            TemplateBody(
+                state.blocks,
+                state.values,
+                state.pendingItems,
+                state.elapsed,
+                state.skill,
+                actions
+            )
+        }
         if (state.blocks.isEmpty() && !state.loading) {
             Text(state.task, style = Itera.type.headline, color = c.ink)
         }

@@ -8,7 +8,7 @@
     <string name="error_content_missing">Dieser Inhalt ist nicht verfügbar.</string>
     <string name="error_export">Export fehlgeschlagen. Prüfe den freien Speicher und versuche es erneut.</string>
 <string name="t_two_name">2-Minuten-Regel</string>
-<string name="t_two_task">Notiere zwei kurze Aufgaben. Erledige sie und hake sie danach ab. Braucht eine länger, plane dafür später Zeit ein.</string>
+<string name="t_two_task">Bereite zwei kleine Aufgaben vor. Hier kannst du sie ändern oder entfernen. Jede bekommt nach Start eigene zwei Minuten. Du kannst früher fertig sein.</string>
 <string name="t_pomodoro_name">Pomodoro</string>
 <string name="t_pomodoro_task">Wähle eine Aufgabe und arbeite 25 Minuten daran, ohne zu wechseln. Mache dann fünf Minuten Pause. Nach vier Runden folgt eine längere Pause.</string>
 <string name="t_eisenhower_name">Eisenhower-Matrix</string>

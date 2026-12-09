@@ -107,7 +107,7 @@
     <string name="exercise_later">Not now - remind me later</string>
     <string name="exercise_did_it">I did it</string>
     <string name="two_title">Find two quick tasks</string>
-    <string name="two_sub">Write them down, do them, tap when finished. If one runs over two minutes, that’s useful to notice too.</string>
+    <string name="two_sub">Prepare two small tasks. Edit or remove them here. Each gets its own two minutes after you tap Start. Finish early whenever you are done.</string>
     <string name="two_sample_1">Reply to Anna about Friday</string>
     <string name="two_sample_2">Pay the internet bill</string>
     <string name="two_add_hint">Add another quick task</string>
@@ -367,7 +367,7 @@
     <string name="t_two_name">2-minute rule</string>
     <string name="t_two_short">Clear small tasks before they pile up.</string>
     <string name="t_two_why">Use the 2-minute rule when a small task is ready to do and would take longer to keep track of. If you can finish it in two minutes, do it now—for example, reply to a simple message or put a dish away.</string>
-    <string name="t_two_task">Write down two genuinely quick tasks. Do each one, then tick it off. If it needs longer, leave it for a planned work session.</string>
+    <string name="t_two_task">Prepare two small tasks. Edit or remove them here. Each gets its own two minutes after you tap Start. Finish early whenever you are done.</string>
 
     <string name="t_pomodoro_name">Pomodoro</string>
     <string name="t_pomodoro_short">Work on one task, then take a short break.</string>

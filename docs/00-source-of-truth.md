@@ -461,3 +461,15 @@ Prediction Testing uses prototype-only local atomic storage excluded from backup
 ## Milestone 015 expansion decision
 
 The owner's 2026-11-30 production request supersedes the fourteen-technique limit and the prototype-only authorization in ADR-0023. ADR-0024 authorizes sixteen techniques in the existing five skills, durable Prediction Testing and an optional Breathing Pause. Milestone 014 remains a historical record. The four-state production/prototype flow replaces the seven-screen experiment prototype. Manual visual and spoken accessibility acceptance is still outstanding; implementation authorization does not close that gate.
+
+## Milestone 017 decisions (2026-12-09)
+
+The owner's request extends ADR-0024's sixteen-technique, five-skill scope: [ADR-0025](architecture/adr/0025-mindset-and-task-preparation.md) adds a sixth skill, Mindset & Resilience, with four template techniques on Days 17–20 (content version 5, schema unchanged), and replaces the Two-Minute Rule's keystroke-started stopwatches with explicit preparation and one explicit two-minute countdown per task. See [017](issues/017-mindset-and-two-minute-preparation.md).
+
+- Two-Minute Rule: exactly two tasks; preparation never starts a timer; expiry is neutral and never marks a task done; draft metadata keys start with `__` and are stripped from results.
+- Mindset practices are optional reflective exercises, not treatment, and make no manifestation, luck or guaranteed-outcome claims (`docs/proposals/mindset/research.md`).
+- Placement: Morning Intention and Reframing in the morning slot, Evening Visualization and Positive Moments in the evening slot, on their authored days only. No additional mandatory daily activity, reminder or notification. Reframing is also available on demand from the library at any time.
+- Today's completed Morning Intention is shown read-only in that evening's Daily Reflection; Positive Moments does not repeat the reflection's questions.
+- Two-Minute and the four Mindset exercises can be skipped even when they are the day's program activity. Day completion keeps the existing rollover rule: a day with a program (or combination) activity completes only when that activity was completed. Skipping it — even if the reflection is done — leaves the program day to repeat next time, exactly like a missed day: no reset, no warning. Skipping an exercise returns to Today, never to its intro.
+- An unfinished manually started Two-Minute or Mindset attempt is resumed from the library until it is completed or skipped, also after date rollover.
+

@@ -163,7 +163,11 @@ class TrainViewModel @Inject constructor(
                         catchUp = techniques.filter { technique ->
                             technique.id.value in setOf(
                                 "environment_design",
-                                "prediction_testing"
+                                "prediction_testing",
+                                "morning_intention",
+                                "evening_visualization",
+                                "positive_moments",
+                                "reframing_reaction"
                             ) &&
                                 facts.any {
                                     it.techniqueId == technique.id && it.unlocked &&

@@ -117,6 +117,7 @@ object Routes {
         ExerciseKind.Pareto -> COMBINATION
         ExerciseKind.Review -> REVIEW
         ExerciseKind.Reflection -> REFLECTION
+        ExerciseKind.Mindset -> "mindset/${t.name}"
         ExerciseKind.Environment -> ENVIRONMENT
         ExerciseKind.Prediction -> PREDICTION
         ExerciseKind.Generic -> result(t)
@@ -243,7 +244,7 @@ fun IteraApp(vm: AppViewModel) {
                 ExerciseResultScreen(vm, technique(e), onDone = { nav.backToToday() })
             }
             composable(Routes.TWO_MINUTE) {
-                TwoMinuteScreen(onClose = { nav.popBackStack() }, onFinish = { nav.navigate(Routes.result(Technique.TwoMinute)) })
+                TwoMinuteScreen(onClose = { nav.popBackStack() }, onFinish = { nav.navigate(Routes.result(Technique.TwoMinute)) }, onSkip = { nav.backToToday() })
             }
             composable(
                 Routes.FOCUS,
@@ -299,6 +300,13 @@ fun IteraApp(vm: AppViewModel) {
 
             composable(Routes.PREDICTION_HISTORY) {
                 com.itera.app.ui.expansion.ExpansionPredictionHistory(expansionVm, vm.isUnlocked(Technique.Prediction), { nav.popBackStack() }, { nav.navigate(Routes.PREDICTION) })
+            }
+            composable("mindset/{technique}", arguments = listOf(techArg)) { entry ->
+                val t = technique(entry)
+                com.itera.app.ui.expansion.MindsetScreen(t, { nav.popBackStack() }, { answers ->
+                    if (t == Technique.MorningIntention) vm.morningIntention = answers.first().takeIf { it.isNotBlank() }
+                    nav.navigate(Routes.result(t))
+                }, onSkip = { nav.backToToday() })
             }
             composable(Routes.ENVIRONMENT) {
                 com.itera.app.ui.expansion.EnvironmentScreen({ nav.popBackStack() }, { nav.navigate(Routes.result(Technique.Environment)) })

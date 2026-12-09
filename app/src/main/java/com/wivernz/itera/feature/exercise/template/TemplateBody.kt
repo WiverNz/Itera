@@ -41,6 +41,12 @@ import com.wivernz.itera.feature.exercise.runner.CappedNoteField
 
 /** Everything a template body can change. */
 interface TemplateActions {
+    fun onEditTask(key: String, id: String, text: String) {}
+    fun onRemoveTask(key: String, id: String) {}
+    fun onStartTask() {}
+    fun onContinueTask() {}
+    fun onVisualization(start: Boolean) {}
+    fun onSkip() {}
     fun onText(key: String, text: String)
     fun onPendingItem(key: String, text: String)
     fun onAddItem(block: ExerciseBlock.Checklist)

@@ -89,6 +89,14 @@ fun Skill.colors(dark: Boolean): SkillColors = when (this) {
     } else {
         SkillColors(Color(0xFFDCEEE2), Color(0xFF2D6A42))
     }
+    Skill.MINDSET -> if (dark) {
+        SkillColors(
+            Color(0xFF183032),
+            Color(0xFF91CED0)
+        )
+    } else {
+        SkillColors(Color(0xFFDEF0F0), Color(0xFF28686B))
+    }
     Skill.REFLECTION -> if (dark) {
         SkillColors(
             Color(0xFF321C1F),

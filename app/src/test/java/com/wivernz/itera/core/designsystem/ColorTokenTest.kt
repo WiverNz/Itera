@@ -71,14 +71,16 @@ class ColorTokenTest {
             0xFFF3E6CD to 0xFF835610,
             0xFFE9E3F6 to 0xFF5C409A,
             0xFFDCEEE2 to 0xFF2D6A42,
-            0xFFF5E0E0 to 0xFF983A45
+            0xFFF5E0E0 to 0xFF983A45,
+            0xFFDEF0F0 to 0xFF28686B
         )
         val dark = listOf(
             0xFF1C2736 to 0xFF93B5E6,
             0xFF2E2618 to 0xFFE2B669,
             0xFF261F36 to 0xFFB9A3EC,
             0xFF18291E to 0xFF88C99E,
-            0xFF321C1F to 0xFFEA9CA4
+            0xFF321C1F to 0xFFEA9CA4,
+            0xFF183032 to 0xFF91CED0
         )
         Skill.entries.forEachIndexed { i, skill ->
             assertEquals(

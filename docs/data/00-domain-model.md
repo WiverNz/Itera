@@ -11,7 +11,7 @@ Package: `com.wivernz.itera.domain.model`
 ## 1. Enumerations
 
 ```kotlin
-enum class Skill { FOCUS, PLANNING, LEARNING, HABITS, REFLECTION }
+enum class Skill { FOCUS, PLANNING, LEARNING, HABITS, REFLECTION, MINDSET }
 
 /** Which UI body renders the exercise. One-to-one with a composable in feature/exercise. */
 enum class ExerciseType {

@@ -8,7 +8,7 @@
     <string name="error_content_missing">Este contenido no está disponible.</string>
     <string name="error_export">No se pudo exportar. Comprueba el espacio disponible e inténtalo de nuevo.</string>
 <string name="t_two_name">Regla de los 2 minutos</string>
-<string name="t_two_task">Anota dos tareas que lleven poco tiempo. Hazlas y márcalas al terminar. Si alguna necesita más tiempo, resérvale un rato después.</string>
+<string name="t_two_task">Prepara dos tareas pequeñas. Aquí puedes editarlas o eliminarlas. Cada una tendrá dos minutos al pulsar Empezar. Puedes terminar antes.</string>
 <string name="t_pomodoro_name">Pomodoro</string>
 <string name="t_pomodoro_task">Elige una tarea y dedícale 25 minutos sin cambiar a otra cosa. Descansa cinco minutos. Después de cuatro rondas, haz una pausa más larga.</string>
 <string name="t_eisenhower_name">Matriz de Eisenhower</string>

@@ -19,6 +19,10 @@ fun techniqueIcon(techniqueId: String): ImageVector = when (techniqueId) {
     "one_percent_improvement" -> IteraIcons.OnePercent
     "environment_design" -> IteraIcons.Environment
     "prediction_testing" -> IteraIcons.Prediction
+    "morning_intention" -> IteraIcons.Reflection
+    "evening_visualization" -> IteraIcons.Reflection
+    "positive_moments" -> IteraIcons.Reflection
+    "reframing_reaction" -> IteraIcons.Reflection
     "daily_reflection" -> IteraIcons.Reflection
     else -> IteraIcons.OnePercent
 }

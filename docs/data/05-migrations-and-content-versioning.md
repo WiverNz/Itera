@@ -87,4 +87,8 @@ A user who sideloads an older APK over a newer database hits Room's downgrade pa
 
 Both catalog assets use content version 3. The two new IDs are `environment_design` and `prediction_testing`. Days 15 and 16 are authored introductions; existing generated days, including untouched plans, take precedence over new generation. Generator version 2 describes new plans only. Content reconciliation adds/unlocks missing states without resetting existing practice. Train catch-up choices expose introductions missed by returning users.
 
+## Milestone 017: schema 2, content 5
+
+Content version 5 adds the `MINDSET` skill and `morning_intention`, `evening_visualization`, `positive_moments`, `reframing_reaction` on Days 17–20, and lowers the Two-Minute Rule checklist `maxItems` from 5 to 2 (stored results with more items still decode and display). No Room migration: results and drafts use the existing `ActivityResult.Template` payload. Draft-only metadata keys (`__task_started`, `__task_active`, `__task_end`, `__visual_end`, `__pending_<key>`) are additive, ignored by older readers, and removed before a result is stored. Reconciliation inserts/unlocks the four rows for returning users without touching existing states or history.
+
 Prediction records survive ordinary daily expiry and calendar changes. Preparation becomes immutable at `preparedAt`; only observation/review fields remain editable. Completion and the corresponding ordinary practice activity are written in one transaction, with repeat completion returning the existing record. Both reset tiers delete all experiments, including unfinished ones; reset confirmation names them. Journal export includes paired preparation and evidence once, with localized labels.

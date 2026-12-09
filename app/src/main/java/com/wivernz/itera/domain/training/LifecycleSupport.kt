@@ -17,6 +17,7 @@ internal val TERMINAL_STATES =
     setOf(ActivityState.COMPLETED, ActivityState.SKIPPED, ActivityState.EXPIRED)
 
 internal fun PlanActivity.transitionFacts(day: TrainingDay, zone: ZoneId) = TransitionFacts(
+    techniqueId = techniqueId.value,
     exerciseType = exerciseType,
     source = source,
     optional = optional,
@@ -31,7 +32,8 @@ internal fun secondsBetween(from: Instant?, to: Instant): Int =
     from?.let { Duration.between(it, to).seconds.coerceIn(0, Int.MAX_VALUE.toLong()).toInt() } ?: 0
 
 /**
- * Completion effect 6, first half: when every non-optional activity is COMPLETED or SKIPPED, marks the day
+ * Completion effect 6, first half: when every non-optional activity is COMPLETED or SKIPPED and the primary
+ * activity (if the day has one) is COMPLETED, marks the day
  * COMPLETE and stamps `completedAt`. A no-op on a day that is already COMPLETE. Returns true when this call
  * completed the day; the caller then runs `AdvanceProgramDayUseCase` after the transaction commits.
  */
@@ -49,6 +51,12 @@ internal suspend fun completeDayIfDone(
             it.state == ActivityState.SKIPPED
     }
     if (required.isEmpty() || !done) return false
+    // Same rule as DayRollover: a day with a primary activity completes only when it was done.
+    // Two-Minute and Mindset primaries can be skipped; skipping one leaves the program day to repeat.
+    val primaries = day.activities.filter { isPrimary(it.source, it.exerciseType) }
+    if (primaries.isNotEmpty() && primaries.none { it.state == ActivityState.COMPLETED }) {
+        return false
+    }
     plans.updateDayStatus(dayId, TrainingDayStatus.COMPLETE, now)
     analytics.append(
         Event.DayCompleted(

@@ -178,6 +178,34 @@ class AddManualPracticeUseCase @Inject constructor(
             return failure(DomainError.ContentMissing(techniqueId.value))
         }
         val today = ensureToday()
+        // These writing exercises resume the latest unfinished attempt, including after date rollover.
+        // A later completion or explicit skip closes that attempt; it must never be copied again.
+        val resumable = techniqueId.value in setOf(
+            "two_minute_rule",
+            "morning_intention",
+            "evening_visualization",
+            "positive_moments",
+            "reframing_reaction"
+        )
+        val latest = if (resumable) {
+            (plans.daysBefore(today.date) + today).asReversed()
+                .flatMap { it.activities.sortedByDescending(PlanActivity::id) }
+                .firstOrNull { it.techniqueId == techniqueId && plans.draft(it.id) != null }
+        } else {
+            null
+        }
+        val closedAfter = latest != null && (plans.daysBefore(today.date) + today)
+            .flatMap { it.activities }.any {
+                it.techniqueId == techniqueId && it.id > latest.id &&
+                    it.state in setOf(ActivityState.COMPLETED, ActivityState.SKIPPED)
+            }
+        val resume = latest?.takeUnless { closedAfter }
+        if (resume != null && resume.trainingDayId == today.id &&
+            resume.state in
+            setOf(ActivityState.AVAILABLE, ActivityState.IN_PROGRESS, ActivityState.SNOOZED)
+        ) {
+            return Result.success(resume.id)
+        }
         val id = plans.insertActivity(
             today.id,
             PlannedActivity(
@@ -197,6 +225,9 @@ class AddManualPracticeUseCase @Inject constructor(
                 scheduledAt = null
             )
         )
+        if (resume?.state == ActivityState.EXPIRED) {
+            plans.draft(resume.id)?.let { plans.saveDraft(id, it) }
+        }
         return Result.success(id)
     }
 }

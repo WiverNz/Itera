@@ -4,7 +4,7 @@ import org.junit.Test
 class EnumCoverageTest {
     @Test fun constantsMatchDocument() {
         assertEquals(
-            "FOCUS PLANNING LEARNING HABITS REFLECTION".split(" "),
+            "FOCUS PLANNING LEARNING HABITS REFLECTION MINDSET".split(" "),
             Skill.entries.map { it.name }
         )
         assertEquals(

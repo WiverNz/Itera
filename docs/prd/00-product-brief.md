@@ -62,9 +62,9 @@ Today is the default and the only tab that pushes. The others are pulled on dema
 
 ## Core training domains (skills)
 
-Focus, Planning, Learning, Habits, Reflection. Each technique feeds exactly one skill.
+Focus, Planning, Learning, Habits, Reflection, Mindset & Resilience (ADR-0025). Each technique feeds exactly one skill.
 
-## The 16 techniques
+## The 20 techniques
 
 | Skill | Techniques |
 | --- | --- |
@@ -73,6 +73,7 @@ Focus, Planning, Learning, Habits, Reflection. Each technique feeds exactly one 
 | Learning | Feynman technique, Spaced repetition |
 | Habits | 2-minute rule, Habit stacking, 1% improvement, Environment Design |
 | Reflection | Daily reflection, Premortem, Prediction Testing |
+| Mindset & Resilience | Morning Intention, Evening Visualization, Journal of Positive Moments, Reframing Your Reaction |
 
 ## Progression
 

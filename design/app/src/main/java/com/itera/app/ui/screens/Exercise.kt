@@ -40,6 +40,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -94,53 +96,52 @@ fun ExerciseIntroScreen(vm: AppViewModel, technique: Technique, onClose: () -> U
     }
 }
 
-private const val TWO_MINUTE_MAX_TASKS = 5
-
-/** 2-minute rule: find two quick tasks, do them, tick them off. */
+/** Preparation is separate from execution; each explicit start gets two minutes. */
 @Composable
-fun TwoMinuteScreen(onClose: () -> Unit, onFinish: () -> Unit) {
+fun TwoMinuteScreen(onClose: () -> Unit, onFinish: () -> Unit, onSkip: () -> Unit = onClose) {
     val c = Itera.colors
     val sc = Technique.TwoMinute.skill.colors(c.isDark)
-    // sample rows keep their string id so a language switch re-reads them; typed rows are plain text
-    val tasks = remember { mutableStateListOf<Pair<Any, Boolean>>(R.string.two_sample_1 to true, R.string.two_sample_2 to false) }
-    var extra by remember { mutableStateOf("") }
-    val done = tasks.count { it.second }
-    ScreenColumn(gap = 22.dp, bottom = { IteraButton(stringResource(R.string.two_finish), onFinish, enabled = done > 0) }) {
-        TopBar(stringResource(Technique.TwoMinute.title), onClose, IteraIcons.Back) {
-            Pill("$done / ${tasks.size}", sc.container, sc.content)
-        }
+    var tasks by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
+    var extra by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var started by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var index by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
+    var done by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
+    var end by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0L) }
+    var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(end) { while (end > 0) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(1000) } }
+    ScreenColumn(gap = 22.dp, bottom = {
+        IteraButton(stringResource(R.string.two_finish), onFinish, enabled = started)
+        IteraButton(stringResource(R.string.practice_skip), onSkip, kind = ButtonKind.Ghost)
+    }) {
+        TopBar(stringResource(Technique.TwoMinute.title), onClose, IteraIcons.Back) { Pill("$done / ${tasks.size}", sc.container, sc.content) }
         VoiceCommandPill(Modifier.align(Alignment.End))
-        Text(stringResource(R.string.two_title), style = Itera.type.title, color = c.ink)
-        Text(stringResource(R.string.two_sub), style = Itera.type.body, color = c.ink2)
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            tasks.forEachIndexed { i, (label, checked) ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 68.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(c.surface)
-                        .toggleable(value = checked, role = Role.Checkbox) { tasks[i] = label to it }
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    CheckCircle(checked, sc.content)
-                    Text(
-                        if (label is Int) stringResource(label) else label.toString(),
-                        style = Itera.type.body.copy(fontWeight = FontWeight.Medium, textDecoration = if (checked) TextDecoration.LineThrough else null),
-                        color = if (checked) c.ink2 else c.ink,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+        if (!started) {
+            Text(stringResource(R.string.task_prepare), style = Itera.type.body, color = c.ink2)
+            tasks.forEachIndexed { i, text ->
+                val position = stringResource(R.string.task_progress, i + 1, tasks.size)
+                val remove = stringResource(R.string.task_remove)
+                val removeNamed = stringResource(R.string.task_remove_named, position)
+                NoteField(text, { changed -> tasks = tasks.toMutableList().also { it[i] = changed } }, position, minLines = 1, dictation = true)
+                IteraButton(remove, { tasks = tasks.filterIndexed { j, _ -> i != j } }, Modifier.semantics { contentDescription = removeNamed }, kind = ButtonKind.Ghost)
             }
-            // the app hides the add field at the checklist's maxItems (techniques.v1.json)
-            if (tasks.size < TWO_MINUTE_MAX_TASKS) {
-                NoteField(extra, { extra = it }, stringResource(R.string.two_add_hint), minLines = 1, dictation = true, onAdd = {
-                    tasks += extra.trim() to false
-                    extra = ""
-                })
-            }
+            if (tasks.size < 2) NoteField(extra, { extra = it }, stringResource(R.string.two_add_hint), minLines = 1, dictation = true, onAdd = {
+                if (extra.isNotBlank()) { tasks = tasks + extra.trim(); extra = "" }
+            })
+        }
+        if (started && index < tasks.size) {
+            Eyebrow(stringResource(R.string.task_progress, index + 1, tasks.size))
+            Text(tasks[index], style = Itera.type.title, color = c.ink)
+        }
+        if (end > 0) {
+            val left = ((end - now + 999) / 1000).coerceIn(0, 120).toInt()
+            Text("%d:%02d".format(left / 60, left % 60), style = Itera.type.title, color = c.ink)
+            if (left == 0) Text(stringResource(R.string.task_expired), style = Itera.type.body, color = c.ink2)
+            IteraButton(stringResource(R.string.task_done), { done++; index++; end = 0 })
+            if (left == 0) IteraButton(stringResource(R.string.task_next), { index++; end = 0 }, kind = ButtonKind.Secondary)
+        } else if (index < tasks.size) {
+            IteraButton(stringResource(R.string.task_start), { started = true; now = System.currentTimeMillis(); end = now + 120_000 }, enabled = tasks.size == 2 && tasks.all { it.isNotBlank() })
+        } else if (started) {
+            Text(stringResource(R.string.task_all_handled), style = Itera.type.body, color = c.ink2)
         }
     }
 }

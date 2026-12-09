@@ -213,3 +213,11 @@ Ownership follows D-15: each test belongs to the issue that builds the thing it 
 - Data: experiment history, four-language paired journal export and both reset tiers.
 - UI: prediction preparation/ready/comparison/result; Environment Design; breathing idle/running. Existing headless locale/theme/large-text audit and golden matrix applies.
 - Manual release gate: owner reviews both themes, four languages, 2x text, keyboard/scrolling, TalkBack labels/order/live announcements, motion disabled and interruption behavior on a device. Synthetic renders do not close these checks.
+
+## Milestone 017 (ADR-0025)
+
+- Two-Minute Rule: preparation edit/remove/pending-input restore without a running clock; explicit start; deadline restored after recreation; expiry is not completion; finish strips metadata; skip gives no credit; voice cannot complete a task that is not running (`MindsetPracticeTest`, `VoiceExerciseIntegrationTest`).
+- Mindset: four flows persist, restore, complete and appear in History; optional fields and no quota; visualization timer starts only explicitly; cross-day library resume; morning intention in reflection (`MindsetPracticeTest`).
+- Engine: Day 17–20 slot placement and one reflection (`GenerateDailyPlanUseCaseTest`); version-4 upgrade keeps plans/progress and unlocks reached days (`ExpansionTest`); 20 IDs, 4/3/2/4/3/4 skills (catalog, unlock, library tests).
+- UI goldens: MorningIntention, EveningVisualization, PositiveMoments, ReframingReaction, TaskPreparation, TaskRunning, TaskExpired in all five variants.
+- Manual gate: device walk-through, spoken TalkBack, soft keyboard, expiry after real process death, native-speaker review.

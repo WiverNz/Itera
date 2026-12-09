@@ -48,7 +48,8 @@ data class TransitionFacts(
     val becomesAvailableAt: Instant,
     val snoozedUntil: Instant?,
     // exclusive: the start of the next local day
-    val endOfDay: Instant
+    val endOfDay: Instant,
+    val techniqueId: String = ""
 )
 
 object ActivityStateMachine {
@@ -103,7 +104,15 @@ object ActivityStateMachine {
     }
 
     private fun canSkip(facts: TransitionFacts) =
-        facts.optional || facts.source == ActivitySource.REFLECTION
+        facts.optional || facts.source == ActivitySource.REFLECTION ||
+            facts.techniqueId in
+            setOf(
+                "two_minute_rule",
+                "morning_intention",
+                "evening_visualization",
+                "positive_moments",
+                "reframing_reaction"
+            )
 
     private fun eventName(event: ActivityEvent): String = when (event) {
         ActivityEvent.Reach -> "Reach"

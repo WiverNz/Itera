@@ -40,6 +40,10 @@ There is **no** performance gate: the user cannot fail to unlock the next techni
 | 14 | - (first combination day) | - | `COMBINATION` |
 | 15 | Environment Design | Habits | `TEMPLATE` |
 | 16 | Prediction Testing | Reflection | dedicated durable flow |
+| 17 | Morning Intention | Mindset | `TEMPLATE` |
+| 18 | Evening Visualization | Mindset | `TEMPLATE` |
+| 19 | Journal of Positive Moments | Mindset | `TEMPLATE` |
+| 20 | Reframing Your Reaction | Mindset | `TEMPLATE` |
 
 Daily reflection is unlocked at seed time because it runs every evening from Day 1.
 
@@ -47,7 +51,7 @@ Counts check out against the IA board's dots: Focus 4 (Pomodoro, 5-second, Deep 
 
 ## 3. What a locked technique can do
 
-Locked techniques are **visible**. The library shows all 16 from day one: "All 16 techniques. Your program unlocks them in order - you can open any of them to peek."
+Locked techniques are **visible**. The library shows all 20 from day one: "All 20 techniques. Your program unlocks them in order - you can open any of them to peek."
 
 | Surface | Locked behaviour |
 | --- | --- |

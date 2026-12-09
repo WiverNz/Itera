@@ -61,6 +61,7 @@ fun Skill.colors(dark: Boolean): SkillColors = when (this) {
     Skill.Planning -> if (dark) SkillColors(Color(0xFF2E2618), Color(0xFFE2B669)) else SkillColors(Color(0xFFF3E6CD), Color(0xFF835610))
     Skill.Learning -> if (dark) SkillColors(Color(0xFF261F36), Color(0xFFB9A3EC)) else SkillColors(Color(0xFFE9E3F6), Color(0xFF5C409A))
     Skill.Habits -> if (dark) SkillColors(Color(0xFF18291E), Color(0xFF88C99E)) else SkillColors(Color(0xFFDCEEE2), Color(0xFF2D6A42))
+    Skill.Mindset -> if (dark) SkillColors(Color(0xFF183032), Color(0xFF91CED0)) else SkillColors(Color(0xFFDEF0F0), Color(0xFF28686B))
     Skill.Reflection -> if (dark) SkillColors(Color(0xFF321C1F), Color(0xFFEA9CA4)) else SkillColors(Color(0xFFF5E0E0), Color(0xFF983A45))
 }
 

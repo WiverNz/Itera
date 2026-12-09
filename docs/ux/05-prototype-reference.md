@@ -120,3 +120,7 @@ Production `feature/prediction/PredictionScreen.kt` corresponds to `design/.../u
 Navigation: Train → Technique library → Habits → Environment Design; Train → Technique library → Reflection → Prediction Testing. Locked details remain readable. Once unlocked, Practice opens the exercise. Train also offers missing new introductions and Saved experiments. History → Saved experiments opens full preparation/evidence records. Daily reflection offers an optional Prediction Testing link without changing ordinary reflection completion. Train → Breathing Pause and Focus technique detail → Breathing Pause open the transient tool.
 
 Experiments have four presentation states: prepare, ready/resume, review and read-only result. Confidence controls are optional and collapsed during preparation. Save and leave retains work; beginning freezes the original prediction/action/evidence. No outcome is presented as better than another.
+
+## Milestone 017 additions
+
+Mindset techniques: production template runner (`feature/exercise/runner/MindsetGuidance.kt` + `TemplateBody`) corresponds to `design/.../ui/expansion/MindsetScreen.kt` (route `mindset/{technique}`). Two-Minute Rule preparation and countdown: production `feature/exercise/runner/PreparedTasks.kt` corresponds to `TwoMinuteScreen` in `ui/screens/Exercise.kt`. The prototype's Daily Reflection shows the intention saved in the same session. Navigation: Train → Technique library → Mindset & Resilience → technique → Practice.

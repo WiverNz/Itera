@@ -198,7 +198,7 @@ class ProgressPerformanceTest {
             val elapsedMs = (System.nanoTime() - began) / 1_000_000
             assertEquals(14, summary.windowDays)
             assertEquals(1500, summary.activityCount)
-            assertEquals(16, techniques2.size)
+            assertEquals(20, techniques2.size)
             assertTrue("took $elapsedMs ms", elapsedMs < 300)
         } finally {
             h.close()
@@ -282,7 +282,8 @@ class DailyLoopIntegrationTest {
                             }.weeklyLookBack
                         )
                     }
-                    programDay == 17 -> assertEquals(ExerciseType.COMBINATION, primary.exerciseType)
+                    // ADR-0025: Day 17 is now an authored Mindset day, not a generated combination
+                    programDay == 17 -> assertEquals("morning_intention", primary.techniqueId.value)
                     else -> assertEquals(ActivitySource.PROGRAM, primary.source)
                 }
                 if (day.activities.any { it.exerciseType == ExerciseType.REVIEW }) reviewSeen = true

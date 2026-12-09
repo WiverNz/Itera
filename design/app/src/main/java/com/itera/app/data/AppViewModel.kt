@@ -34,6 +34,8 @@ class AppViewModel : ViewModel() {
     var dailyMinutes by mutableStateOf(15)
     var themeMode by mutableStateOf(ThemeMode.System)
     var unlockAllTechniques by mutableStateOf(false)
+    /** Today's saved Morning Intention, shown read-only in the evening reflection (ADR-0025). */
+    var morningIntention by mutableStateOf<String?>(null)
     var pace by mutableStateOf(1) // 0 gentle, 1 standard, 2 intense
     val notifications = mutableStateListOf(true, true, true, true)
     var systemRecognition by mutableStateOf(false)

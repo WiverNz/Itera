@@ -134,6 +134,12 @@ Frozen. Any change is a breaking content change.
 
 | `environment_design` | HABITS | 15 | `TEMPLATE` | 5 | habit_stacking, information_diet, prediction_testing |
 | `prediction_testing` | REFLECTION | 16 | `TEMPLATE` (dedicated body) | 5 active minutes over two visits | daily_reflection, premortem, environment_design |
+| `morning_intention` | MINDSET | 17 | `TEMPLATE` | 1 | daily_reflection, evening_visualization |
+| `evening_visualization` | MINDSET | 18 | `TEMPLATE` | 5 | daily_reflection, positive_moments |
+| `positive_moments` | MINDSET | 19 | `TEMPLATE` | 2 | daily_reflection, reframing_reaction |
+| `reframing_reaction` | MINDSET | 20 | `TEMPLATE` | 3 | daily_reflection, morning_intention |
+
+The Two-Minute Rule checklist has `minItems` 2 and `maxItems` 2 from content version 5 (ADR-0025).
 
 ## 4. String resource naming
 
@@ -174,7 +180,7 @@ class AssetTechniqueCatalogRepository(
 
 `CatalogValidationTest` (JVM, reads the real asset) asserts:
 
-1. exactly the registered stable IDs (currently 16 techniques), ids matching the frozen table;
+1. exactly the registered stable IDs (currently 20 techniques), ids matching the frozen table;
 2. `introDay` values match authored introduction days exactly, with no duplicates; Day 14 remains a combination;
 3. skill counts are Focus 4, Planning 3, Learning 2, Habits 4, Reflection 3;
 4. every `related` id exists and no technique relates to itself;

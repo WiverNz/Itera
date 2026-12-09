@@ -1,5 +1,9 @@
 # Issue backlog
 
+## Mindset & Two-Minute Rule (2026-12-09)
+
+Current follow-up: [017 — Mindset & Resilience techniques and Two-Minute Rule preparation](017-mindset-and-two-minute-preparation.md), requested by the owner (ADR-0025). Implemented and automatically verified; partly checked on an emulator (see the final verification pass in the issue). Owner device walkthrough, spoken TalkBack, native-speaker and owner visual review outstanding.
+
 ## Usability follow-up (2026-12-07)
 
 Current follow-up: [016 — Manual-testing usability fixes](016-manual-testing-usability.md), requested by the owner. See that file for verification and remaining limitations.

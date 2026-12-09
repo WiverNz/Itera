@@ -83,7 +83,9 @@ class VoiceExerciseIntegrationTest {
             "typed, not yet added",
             vm.state.value.pendingItems["tasks"]
         )
-        // stopwatch semantics are unchanged: voice-added items start now and run
+        // Voice prepares tasks; only explicit Start begins a countdown.
+        assertTrue(vm.state.value.elapsed.isEmpty())
+        vm.startTask()
         h.clock.advance(Duration.ofSeconds(40))
         assertEquals(
             VoiceOutcome.Done(VoiceFeedback.Completed("Reply to Anna")),
@@ -104,31 +106,27 @@ class VoiceExerciseIntegrationTest {
         }
     }
 
-    @Test fun duplicateAndPartialLabelsNeedAChoiceAndStaleTargetsAreRejected() {
+    @Test fun onlyActiveTaskMatchesAndStaleTargetsAreRejected() {
         val vm = h.runnerViewModel(twoMinuteId)
         vm.state.await { !it.loading }
-        listOf("Call Anna", "Water plants", "Call Anna").forEach {
-            vm.run(VoiceCommand.AddItem(it))
-        }
-        val plan = vm.planVoice(VoiceCommand.CompleteItem("call anna"))
+        vm.run(VoiceCommand.AddItem("Call Anna"))
+        vm.run(VoiceCommand.AddItem("Call Anna"))
         assertEquals(
-            VoicePlan.Choose(
-                listOf(VoiceItem("1", "Call Anna", 1), VoiceItem("3", "Call Anna", 3))
-            ),
-            plan
+            VoicePlan.Reject(VoiceRejection.NoMatch("call anna")),
+            vm.planVoice(VoiceCommand.CompleteItem("call anna"))
         )
+        vm.startTask()
         assertEquals(
-            VoicePlan.Choose(listOf(VoiceItem("2", "Water plants", 2))),
-            vm.planVoice(VoiceCommand.CompleteItem("plants"))
+            VoicePlan.Run(VoiceAction.CompleteItem(VoiceItem("1", "Call Anna", 1))),
+            vm.planVoice(VoiceCommand.CompleteItem("call anna"))
         )
-        // ticked by touch before the voice confirmation: nothing changes
-        vm.toggleItem("tasks", "3")
+        vm.toggleItem("tasks", "1")
         val stale =
             runBlocking {
-                vm.executeVoice(VoiceAction.CompleteItem(VoiceItem("3", "Call Anna", 3)))
+                vm.executeVoice(VoiceAction.CompleteItem(VoiceItem("1", "Call Anna", 1)))
             }
         assertEquals(VoiceOutcome.Rejected(VoiceRejection.Stale), stale)
-        assertEquals(listOf(false, false, true), vm.items().map { it.done })
+        assertEquals(listOf(true, false), vm.items().map { it.done })
     }
 
     @Test fun exerciseCompletionKeepsEveryGate() {
@@ -142,14 +140,19 @@ class VoiceExerciseIntegrationTest {
             VoicePlan.Reject(VoiceRejection.ExerciseNotReady),
             vm.planVoice(VoiceCommand.CompleteCurrentExercise)
         )
+        vm.startTask()
         vm.run(VoiceCommand.CompleteItem("one"))
+        vm.startTask()
         vm.run(VoiceCommand.CompleteItem("two"))
         assertEquals(CompletionGate.Ready, vm.state.value.gate)
         assertEquals(
             VoicePlan.Confirm(VoiceAction.CompleteExercise),
             vm.planVoice(VoiceCommand.CompleteCurrentExercise)
         )
-        assertEquals(ActivityState.IN_PROGRESS, runBlocking { h.plans.activity(id) }!!.state)
+        // enterRun() starts the activity asynchronously
+        eventually {
+            runBlocking { h.plans.activity(id) }?.takeIf { it.state == ActivityState.IN_PROGRESS }
+        }
         runBlocking { vm.executeVoice(VoiceAction.CompleteExercise) }
         eventually {
             runBlocking { h.plans.activity(id) }?.takeIf {

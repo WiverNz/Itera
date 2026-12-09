@@ -3,7 +3,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 /** Domain model, docs/data/00-domain-model.md section 1. */
-enum class Skill { FOCUS, PLANNING, LEARNING, HABITS, REFLECTION }
+enum class Skill { FOCUS, PLANNING, LEARNING, HABITS, REFLECTION, MINDSET }
 
 /** Which UI body renders the exercise. One-to-one with a composable in feature/exercise. */
 

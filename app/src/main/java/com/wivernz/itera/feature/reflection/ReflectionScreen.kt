@@ -189,6 +189,14 @@ fun ReflectionScreen(
             kind = ButtonKind.Ghost
         )
         state.lookBack?.let { LookBack(it, accent) }
+        state.morningIntention?.let {
+            Text(
+                stringResource(R.string.reflection_morning_intention, it),
+                style = Itera.type.bodySmall,
+                color = Itera.colors.ink2,
+                modifier = Modifier.testTag("ReflectionMorningIntention")
+            )
+        }
         if (state.failed) {
             Text(
                 stringResource(R.string.error_generic),

@@ -58,6 +58,8 @@ data class ReflectionUiState(
     // null once a draft exists or the pre-fill has been applied
     val prefill: List<PrefillPart>? = null,
     val lookBack: WeeklyLookBack? = null,
+    // today's completed Morning Intention, shown read-only; never a required step (ADR-0025)
+    val morningIntention: String? = null,
     val saving: Boolean = false,
     val failed: Boolean = false
 )
@@ -120,6 +122,16 @@ class ReflectionViewModel @Inject constructor(
         } else {
             null
         }
+        val intention = day?.activities.orEmpty()
+            .filter {
+                it.techniqueId.value == MORNING_INTENTION_ID &&
+                    it.state == com.wivernz.itera.domain.model.ActivityState.COMPLETED
+            }
+            .maxByOrNull { it.id }
+            ?.let { (it.result as? ActivityResult.Template)?.values?.get("intention") }
+            ?.let { (it as? com.wivernz.itera.domain.model.BlockValue.Text)?.text }
+            ?.takeIf(String::isNotBlank)
+        mutable.update { it.copy(morningIntention = intention) }
         mutable.update { state ->
             if (draft != null) {
                 state.copy(
@@ -306,5 +318,6 @@ class ReflectionViewModel @Inject constructor(
         private const val SECONDS_PER_MINUTE = 60
         private val DRAFT_DEBOUNCE = 400.milliseconds
         private const val REFLECTION_ID = "daily_reflection"
+        private const val MORNING_INTENTION_ID = "morning_intention"
     }
 }

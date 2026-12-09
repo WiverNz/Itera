@@ -91,7 +91,7 @@ class ResetProgramUseCaseTest {
             assertEquals(eraseOnly.getValue("habit_stack"), h.db.count("habit_stack"))
             assertTrue(h.db.count("event_log") >= eraseOnly.getValue("event_log"))
             val states = h.states.all()
-            assertEquals(16, states.size)
+            assertEquals(20, states.size)
             assertEquals(
                 listOf("daily_reflection"),
                 states.filter {

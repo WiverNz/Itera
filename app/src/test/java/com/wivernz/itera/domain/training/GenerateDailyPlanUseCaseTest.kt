@@ -350,7 +350,7 @@ class GenerateDailyPlanUseCaseTest {
 
     @Test fun day15PlusForEveryPace() {
         ProgramPace.entries.forEach { pace ->
-            for (day in 17..30) {
+            for (day in 21..30) {
                 val plan = PlanComposer.compose(
                     inputs(
                         day,
@@ -380,13 +380,13 @@ class GenerateDailyPlanUseCaseTest {
         }
         // 2 eligible: falls back to a single practice
         val two = PlanComposer.compose(
-            inputs(17, mastery = eligible("eisenhower_matrix", "pomodoro"))
+            inputs(23, mastery = eligible("eisenhower_matrix", "pomodoro"))
         )
         assertFalse(two.combinationDay)
         assertEquals(ActivitySource.PROGRAM, two.activities.first().source)
         // 3 from three different skills: Planning -> Focus/Learning -> Reflection
         val three = PlanComposer.compose(
-            inputs(17, mastery = eligible("pareto_principle", "feynman_technique", "premortem"))
+            inputs(23, mastery = eligible("pareto_principle", "feynman_technique", "premortem"))
         )
         assertTrue(three.combinationDay)
         assertEquals(
@@ -400,7 +400,7 @@ class GenerateDailyPlanUseCaseTest {
         // 3 eligible but two share a skill: no valid chain
         assertNull(
             PlanComposer.generatedCombination(
-                inputs(17, mastery = eligible("pomodoro", "deep_work", "premortem"))
+                inputs(23, mastery = eligible("pomodoro", "deep_work", "premortem"))
             )
         )
         // 5 eligible: focus areas first, then intro day; the reflection step folds into the evening
@@ -414,12 +414,12 @@ class GenerateDailyPlanUseCaseTest {
             )
         assertEquals(
             listOf("eisenhower_matrix", "pomodoro", "daily_reflection"),
-            PlanComposer.generatedCombination(inputs(17, mastery = five))?.map { it.id.value }
+            PlanComposer.generatedCombination(inputs(23, mastery = five))?.map { it.id.value }
         )
         val learning = UserPreferences(focusAreas = setOf(Skill.LEARNING))
         assertEquals(
             listOf("eisenhower_matrix", "feynman_technique", "daily_reflection"),
-            PlanComposer.generatedCombination(inputs(17, learning, mastery = five))?.map {
+            PlanComposer.generatedCombination(inputs(23, learning, mastery = five))?.map {
                 it.id.value
             }
         )
@@ -535,5 +535,25 @@ class GenerateDailyPlanUseCaseTest {
         } finally {
             h.close()
         }
+    }
+
+    /** ADR-0025: Days 17-20; evening practices use the evening slot and add no mandatory activity. */
+    @Test fun mindsetDaysUseTheirSlotAndKeepOneReflection() {
+        for ((day, technique, part) in listOf(
+            Triple(17, "morning_intention", DayPart.MORNING),
+            Triple(18, "evening_visualization", DayPart.EVENING),
+            Triple(19, "positive_moments", DayPart.EVENING),
+            Triple(20, "reframing_reaction", DayPart.MORNING)
+        )) {
+            val plan = PlanComposer.compose(inputs(day))
+            val program = plan.activities.single { it.source == ActivitySource.PROGRAM }
+            assertEquals(technique, program.techniqueId.value)
+            assertEquals(part, program.dayPart)
+            assertEquals(if (part == DayPart.EVENING) evening else morning, program.scheduledAt)
+            assertEquals(1, plan.activities.count { it.source == ActivitySource.REFLECTION })
+            assertFalse(plan.combinationDay)
+        }
+        // generated combinations keep their cadence from the first authored combination
+        assertFalse(PlanComposer.compose(inputs(21)).combinationDay)
     }
 }

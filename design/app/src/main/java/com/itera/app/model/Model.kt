@@ -13,6 +13,7 @@ enum class Skill(@StringRes val title: Int, @StringRes val description: Int) {
     Learning(R.string.skill_learning, R.string.skill_learning_desc),
     Habits(R.string.skill_habits, R.string.skill_habits_desc),
     Reflection(R.string.skill_reflection, R.string.skill_reflection_desc),
+    Mindset(R.string.skill_mindset, R.string.skill_mindset_desc),
 }
 
 /** Mastery ladder for one technique. */
@@ -24,7 +25,7 @@ enum class Mastery(@StringRes val title: Int) {
 }
 
 /** Which interactive screen runs the exercise of a technique. */
-enum class ExerciseKind { TwoMinute, Focus, Eisenhower, Feynman, Premortem, HabitStack, Pareto, Review, Reflection, Environment, Prediction, Generic }
+enum class ExerciseKind { TwoMinute, Focus, Eisenhower, Feynman, Premortem, HabitStack, Pareto, Review, Reflection, Environment, Prediction, Mindset, Generic }
 
 enum class Technique(
     val skill: Skill,
@@ -50,6 +51,10 @@ enum class Technique(
     OnePercent(Skill.Habits, R.string.t_onepct_name, R.string.t_onepct_short, R.string.t_onepct_why, R.string.t_onepct_task, 5, ExerciseKind.Generic),
     Environment(Skill.Habits, R.string.t_environment_name, R.string.t_environment_short, R.string.t_environment_why, R.string.t_environment_task, 5, ExerciseKind.Environment),
     Prediction(Skill.Reflection, R.string.t_prediction_name, R.string.t_prediction_short, R.string.t_prediction_why, R.string.t_prediction_task, 5, ExerciseKind.Prediction),
+    MorningIntention(Skill.Mindset, R.string.t_morning_intention_name, R.string.t_morning_intention_short, R.string.t_morning_intention_why, R.string.t_morning_intention_task, 1, ExerciseKind.Mindset),
+    EveningVisualization(Skill.Mindset, R.string.t_evening_visualization_name, R.string.t_evening_visualization_short, R.string.t_evening_visualization_why, R.string.t_evening_visualization_task, 5, ExerciseKind.Mindset),
+    PositiveMoments(Skill.Mindset, R.string.t_positive_moments_name, R.string.t_positive_moments_short, R.string.t_positive_moments_why, R.string.t_positive_moments_task, 2, ExerciseKind.Mindset),
+    ReframingReaction(Skill.Mindset, R.string.t_reframing_reaction_name, R.string.t_reframing_reaction_short, R.string.t_reframing_reaction_why, R.string.t_reframing_reaction_task, 3, ExerciseKind.Mindset),
     DailyReflection(Skill.Reflection, R.string.t_reflect_name, R.string.t_reflect_short, R.string.t_reflect_why, R.string.t_reflect_task, 2, ExerciseKind.Reflection);
 
     val icon: ImageVector
@@ -69,6 +74,7 @@ enum class Technique(
             OnePercent -> IteraIcons.OnePercent
             Environment -> IteraIcons.Environment
             Prediction -> IteraIcons.Prediction
+            MorningIntention, EveningVisualization, PositiveMoments, ReframingReaction -> IteraIcons.Reflection
             DailyReflection -> IteraIcons.Reflection
         }
 
@@ -90,6 +96,7 @@ enum class Technique(
             OnePercent -> listOf(HabitStack, DailyReflection, TwoMinute)
             Environment -> listOf(HabitStack, InfoDiet, Prediction)
             Prediction -> listOf(DailyReflection, Premortem, Environment)
+            MorningIntention, EveningVisualization, PositiveMoments, ReframingReaction -> listOf(DailyReflection, Environment)
             DailyReflection -> listOf(Premortem, OnePercent, Feynman)
         }
 }
@@ -109,11 +116,15 @@ object Program {
     const val WEEK_LENGTH = 7
 
     /** Technique introduced on [day], or null on combination days. */
-    val authoredLength = 16
+    val authoredLength = 20
 
     fun techniqueFor(day: Int): Technique? = when (day) {
         15 -> Technique.Environment
         16 -> Technique.Prediction
+        17 -> Technique.MorningIntention
+        18 -> Technique.EveningVisualization
+        19 -> Technique.PositiveMoments
+        20 -> Technique.ReframingReaction
         else -> days.getOrNull(day - 1)
     }
 

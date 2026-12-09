@@ -16,7 +16,7 @@ If `AGENTS.local.md` exists in this checkout, read it for machine-specific build
 
 ## What this is
 
-**Itera** - a native Android app (Kotlin + Jetpack Compose) that teaches productivity techniques through daily practice. The specification is complete. Milestones 001-004, 007, 009, 010, 011 and 013 are complete; 010 closed the visual and device checks 005, 006, 008 and 012 left open, except the environment-limited ones it records. 011 (release readiness) is complete for the GitHub sideload 1.0 release (Google Play not yet approved); its known verification gaps are recorded in the milestone file. See `docs/issues/README.md` for current status.
+**Itera** - a native Android app (Kotlin + Jetpack Compose) that teaches productivity techniques through daily practice. The specification is complete. Milestones 001-004, 007, 009, 010, 011 and 013 are complete; 010 closed the visual and device checks 005, 006, 008 and 012 left open, except the environment-limited ones it records. 011 (release readiness) is complete for the GitHub sideload 1.0 release (Google Play not yet approved); its known verification gaps are recorded in the milestone file. Owner-requested post-MVP follow-ups continue after them: 014 (historical), 015, 016 and, most recently, 017 (Mindset & Resilience techniques and Two-Minute Rule preparation), whose owner device, accessibility and native-speaker review is outstanding. See `docs/issues/README.md` for current status.
 
 ## Repository layout
 
@@ -71,6 +71,18 @@ When `design/` and a product rule conflict, the product rule wins and the discre
 
 - If review or verification cannot be completed, explicitly report that the change is **not CI-ready**, naming any stale baselines or failing/unrun checks. Do not describe known golden failures as an optional follow-up while reporting validation as passed.
 - Headless renders of synthetic test fixtures do not capture the user's display. Use them when display capture is prohibited; do not infer permission for desktop/device capture.
+
+### Line endings
+
+- **Every text file is LF in the working copy too** (`.gitattributes`, `.editorconfig`); only `*.bat`/`*.cmd` are CRLF. Git normalizes on `git add`, but a CRLF working copy produces "CRLF will be replaced by LF" warnings and noisy diffs.
+- **Scripts that write files on Windows must not translate newlines.** Python's `Path.write_text()` and `open(path, "w")` write `\r\n` on Windows: use `open(path, "w", encoding="utf-8", newline="")` or `write_bytes`. Likewise avoid PowerShell `Set-Content`/`Out-File` defaults; write with an explicit LF encoder or use the guarded `itera-session.ps1 -Action WriteFiles` / `itera-maintenance.ps1 -Action NormalizeLf` helpers.
+- **Before reporting work done**, check that no changed or new file has CRLF; this must print nothing:
+
+  ```bash
+  git ls-files --eol -m -o --exclude-standard | grep 'w/crlf' | grep -vE '\.(bat|cmd)$'
+  ```
+
+  The same check over staged files: `git diff --cached --name-only | xargs git ls-files --eol -- | grep 'w/crlf'`.
 
 ## Non-negotiables
 

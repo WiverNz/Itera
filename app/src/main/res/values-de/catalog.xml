@@ -43,7 +43,7 @@
     <string name="skill_level_building">Im Aufbau</string>
     <string name="skill_level_steady">Stabil</string>
     <string name="skill_level_strong">Stark</string>
-    <string name="exercise_two_minute_rule_how_label">Schreib sie auf, erledige sie und tippe sie ab. Dauert eine länger als zwei Minuten, ist auch das gut zu wissen.</string>
+    <string name="exercise_two_minute_rule_how_label">Bereite zwei kleine Aufgaben vor. Hier kannst du sie ändern oder entfernen. Jede bekommt nach Start eigene zwei Minuten. Du kannst früher fertig sein.</string>
     <string name="exercise_two_minute_rule_tasks_label">Finde zwei schnelle Aufgaben</string>
     <string name="exercise_two_minute_rule_tasks_placeholder">Weitere schnelle Aufgabe hinzufügen</string>
     <string name="exercise_pareto_principle_steps_label">Welcher Schritt würde am meisten bewirken?</string>
