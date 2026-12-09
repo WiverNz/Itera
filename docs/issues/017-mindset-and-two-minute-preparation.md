@@ -60,3 +60,16 @@ Every Mindset screen states that the practice is optional and offers **Skip exer
 - **Issues found and fixed:** the expired visualization showed "0:00" with a Stop button (now a neutral "Time is up" line, announced politely, and a restart button; the ticker stops); skipping from the run step returned to the skipped activity's intro (now returns to Today, in both apps); task fields were announced as "Add another quick task" and remove buttons were indistinguishable for TalkBack (now "Task 1 of 2" / "Remove task: Task 1 of 2"); a pre-existing mojibake "Р’В·" on the prototype Train screen.
 - **Not verified on the emulator (the owner will check manually):** the Two-Minute run, expiry and continuation; Reframing in production; dark theme; TalkBack speech output; production Positive Moments and History review. The last session ended while the emulator stopped responding to `adb`.
 - The five one-off generator scripts in `tools/` were deleted.
+
+## Owner design decisions and second emulator pass (2026-12-09)
+
+- **Icons:** each Mindset technique has its own icon in the existing hand-authored set (24-unit grid, 1.9 stroke, round caps): `Sunrise`, `MoonStar`, `Journal` (notebook with a heart) and `Reframe` (two arrows turning around a point, mirrored from `Spaced`). Production `TechniqueIcons.kt` and prototype `Technique.icon` map them; the prototype gallery lists them. No screenshot fixture shows these icons, so no baseline changed (47/47 goldens match).
+- **Prototype parity:** the prototype Train screen now has production's "New techniques to explore" section, with the same content, order, visibility rule (unlocked, not yet practised) and destination (technique detail). It copies production's layout, including buttons stacked with no gap; whether to add spacing in production is an open owner decision.
+- **History detail fix:** a template entry repeated its first answer, which was already shown as the summary, and left gaps for empty optional answers. Blank and duplicate answers are now omitted. Field labels are still not shown (pre-existing).
+- **Emulator verified (API 36 image):**
+  - Icons at list, detail and History sizes, in light and dark themes.
+  - Two-Minute Rule: Start, countdown, early completion, the next task waiting for its own Start, expiry while the app was force-stopped, the neutral expired message, Continue, "both tasks handled" and Finish.
+  - Production Reframing in the dark theme: all fields, the optional lesson left blank, completion and level "Met".
+  - Production Journal of Positive Moments: two lines, completion, and the History list and entry in the dark theme.
+  - Prototype Train catch-up section.
+- **Not verified:** spoken TalkBack. TalkBack is installed on the image, but it logs speech text only with verbose developer logging; that was enabled, then the pass was stopped at the owner's request before any announcement was captured. Native-speaker review and physical-device behaviour remain open.

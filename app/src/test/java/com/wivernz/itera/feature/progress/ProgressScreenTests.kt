@@ -84,6 +84,28 @@ class ProgressHonestyTest {
 class HistoryScreenTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test fun templateEntryShowsEachAnswerOnceAndNoEmptyRows() {
+        val moments = "Caught the bus\nKind colleague"
+        val entry = com.wivernz.itera.feature.planActivity(
+            1,
+            "positive_moments",
+            com.wivernz.itera.domain.model.ActivitySource.MANUAL,
+            com.wivernz.itera.domain.model.ExerciseType.TEMPLATE,
+            com.wivernz.itera.domain.model.ActivityState.COMPLETED,
+            title = "Journal of Positive Moments",
+            result = com.wivernz.itera.domain.model.ActivityResult.Template(
+                mapOf(
+                    "how" to com.wivernz.itera.domain.model.BlockValue.Text(""),
+                    "moments" to com.wivernz.itera.domain.model.BlockValue.Text(moments),
+                    "contribution" to com.wivernz.itera.domain.model.BlockValue.Text("Took a walk")
+                )
+            )
+        )
+        compose.setContent { IteraTheme { HistoryResultScreen(entry) {} } }
+        compose.onAllNodesWithText(moments).assertCountEquals(1)
+        compose.onAllNodesWithText("Took a walk").assertCountEquals(1)
+    }
+
     @Test fun boundedCalendarScrollsToRestDay() {
         val date = LocalDate.of(2026, 9, 26)
         val days =

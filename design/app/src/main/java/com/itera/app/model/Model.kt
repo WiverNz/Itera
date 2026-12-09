@@ -74,7 +74,10 @@ enum class Technique(
             OnePercent -> IteraIcons.OnePercent
             Environment -> IteraIcons.Environment
             Prediction -> IteraIcons.Prediction
-            MorningIntention, EveningVisualization, PositiveMoments, ReframingReaction -> IteraIcons.Reflection
+            MorningIntention -> IteraIcons.Sunrise
+            EveningVisualization -> IteraIcons.MoonStar
+            PositiveMoments -> IteraIcons.Journal
+            ReframingReaction -> IteraIcons.Reframe
             DailyReflection -> IteraIcons.Reflection
         }
 

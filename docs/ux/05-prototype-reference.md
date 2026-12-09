@@ -23,7 +23,7 @@ Walk the whole loop once before writing any UI code: onboarding -> exercise -> r
 | --- | --- | --- | --- |
 | Theme, colours, type | `ui/theme/Color.kt`, `Type.kt`, `Theme.kt` | `IteraTheme`, `IteraColors`, `IteraType` | 003 |
 | Shared components | `ui/components/Components.kt` | 15 composables | 004 |
-| Icons | `ui/components/IteraIcons.kt` | 33 `ImageVector`s | 003 |
+| Icons | `ui/components/IteraIcons.kt` | 38 `ImageVector`s | 003, 017 |
 | Navigation, bottom bar | `ui/IteraApp.kt` | `IteraApp`, `Routes`, `BottomBar`, `switchTab`, `backToToday` | 015 |
 | Welcome | `ui/screens/Onboarding.kt` | `WelcomeScreen`, `RisingPath` | 016 |
 | Goals | `ui/screens/Onboarding.kt` | `GoalsScreen`, `OnboardingHeader` | 016 |
@@ -123,4 +123,4 @@ Experiments have four presentation states: prepare, ready/resume, review and rea
 
 ## Milestone 017 additions
 
-Mindset techniques: production template runner (`feature/exercise/runner/MindsetGuidance.kt` + `TemplateBody`) corresponds to `design/.../ui/expansion/MindsetScreen.kt` (route `mindset/{technique}`). Two-Minute Rule preparation and countdown: production `feature/exercise/runner/PreparedTasks.kt` corresponds to `TwoMinuteScreen` in `ui/screens/Exercise.kt`. The prototype's Daily Reflection shows the intention saved in the same session. Navigation: Train → Technique library → Mindset & Resilience → technique → Practice.
+Mindset techniques: production template runner (`feature/exercise/runner/MindsetGuidance.kt` + `TemplateBody`) corresponds to `design/.../ui/expansion/MindsetScreen.kt` (route `mindset/{technique}`). Two-Minute Rule preparation and countdown: production `feature/exercise/runner/PreparedTasks.kt` corresponds to `TwoMinuteScreen` in `ui/screens/Exercise.kt`. The prototype's Daily Reflection shows the intention saved in the same session. Navigation: Train → Technique library → Mindset & Resilience → technique → Practice. Train's "New techniques to explore" section (production `TrainScreens.kt`, `TrainUiState.catchUp`) is mirrored in the prototype's `TrainScreen`: Environment Design, Prediction Testing and the four Mindset techniques, in that order, when unlocked and not yet practised; each opens its technique detail. Skip on Two-Minute and Mindset exercises returns to Today in both apps.

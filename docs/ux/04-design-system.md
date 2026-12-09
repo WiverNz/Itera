@@ -216,9 +216,9 @@ All from the prototype. Reproduce the specs, not approximations.
 
 ## 8. Iconography
 
-`ui/components/IteraIcons.kt`: 31 hand-authored `ImageVector`s on a 24x24 grid, stroke width **1.9**, round caps and joins, no fill except `Play`.
+`ui/components/IteraIcons.kt`: 38 hand-authored `ImageVector`s on a 24x24 grid, stroke width **1.9**, round caps and joins, no fill except `Play`.
 
-Technique icons: `TwoMinute, Pomodoro, Eisenhower, Feynman, FiveSecond, InfoDiet, OnePercent, DeepWork, Premortem, HabitStack, Pareto, TwoList, Reflection, Spaced`.
+Technique icons: `TwoMinute, Pomodoro, Eisenhower, Feynman, FiveSecond, InfoDiet, OnePercent, DeepWork, Premortem, HabitStack, Pareto, TwoList, Reflection, Spaced, Environment, Prediction`, and for Mindset & Resilience (issue 017) `Sunrise` (Morning Intention), `MoonStar` (Evening Visualization), `Journal` (Journal of Positive Moments, a notebook with a heart) and `Reframe` (Reframing Your Reaction: two arrows turning around a point, mirrored from `Spaced` so the two stay distinguishable). Production maps technique ids to icons in `core/designsystem/icon/TechniqueIcons.kt`; the prototype in `Technique.icon` (`model/Model.kt`).
 Navigation and UI: `Today, Train, Progress, You, Close, Back, Chevron, Check, Plus, Lock, Play, Pause, Spark, Bell, ArrowDown, Eye, Globe`.
 
 Port the file as-is. **No `material-icons-extended` dependency** (D-12).

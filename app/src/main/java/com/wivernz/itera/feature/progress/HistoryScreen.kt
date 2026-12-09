@@ -413,14 +413,13 @@ fun HistoryResultScreen(activity: PlanActivity, back: () -> Unit) {
                 style = Itera.type.body,
                 color = Itera.colors.ink2
             )
-        } else {
-            Text(
-                summaryText(practiceSummary(activity.result, activity.title)),
-                style = Itera.type.userText,
-                color = Itera.colors.ink
-            )
         }
-        resultText(activity.result).forEach {
+        val summary = summaryText(practiceSummary(activity.result, activity.title))
+        if (activity.state != ActivityState.SKIPPED) {
+            Text(summary, style = Itera.type.userText, color = Itera.colors.ink)
+        }
+        // The summary is usually the first answer: do not repeat it, and leave out empty optional answers.
+        resultText(activity.result).filter { it.isNotBlank() && it != summary }.forEach {
             Text(it, style = Itera.type.userText, color = Itera.colors.ink)
         }
         activity.note?.let { Text(it, style = Itera.type.userText, color = Itera.colors.ink2) }

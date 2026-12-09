@@ -160,6 +160,20 @@ fun TrainScreen(
                 }
             }
         }
+        // Same as production TrainScreens: introductions added after launch that are unlocked but not yet met,
+        // in catalog order; each opens the technique's detail.
+        val catchUp = listOf(
+            Technique.Environment, Technique.Prediction, Technique.MorningIntention,
+            Technique.EveningVisualization, Technique.PositiveMoments, Technique.ReframingReaction,
+        ).filter { vm.isUnlocked(it) && vm.practiceCount(it) == 0 }
+        if (catchUp.isNotEmpty()) {
+            // One list item in production: heading, hint and buttons stacked without inner spacing.
+            Column {
+                Text(stringResource(R.string.expansion_catchup), style = Itera.type.headline, color = c.ink)
+                Text(stringResource(R.string.expansion_catchup_hint), style = Itera.type.bodySmall, color = c.ink2)
+                catchUp.forEach { t -> IteraButton(stringResource(t.title), { onTechnique(t) }) }
+            }
+        }
         // spaced repetition: only when something is due
         if (vm.practiceCount(Technique.Feynman) > 0 || vm.programDay >= 7) {
             val sc = Skill.Learning.colors(c.isDark)

@@ -107,6 +107,42 @@ object IteraIcons {
     val Reflection: ImageVector by lazy {
         icon("Reflection", "M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z")
     }
+    val Sunrise: ImageVector by lazy {
+        icon(
+            "Sunrise",
+            "M3 17.5h18",
+            "M7.5 17.5a4.5 4.5 0 0 1 9 0",
+            "M12 6v2.5",
+            "M5.8 9.3l1.6 1.6",
+            "M18.2 9.3l-1.6 1.6",
+            "M8 21h8"
+        )
+    }
+    val MoonStar: ImageVector by lazy {
+        icon(
+            "MoonStar",
+            "M17.5 16A7.5 7.5 0 1 1 8 6.5a6 6 0 0 0 9.5 9.5z",
+            "M17.5 3c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"
+        )
+    }
+    val Journal: ImageVector by lazy {
+        icon(
+            "Journal",
+            "M6 3.5h11.5a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 6 3.5z",
+            "M8 3.5v17",
+            "M13.25 14.8s-3.15-1.96-3.15-4.28A1.8 1.8 0 0 1 13.25 9.4a1.8 1.8 0 0 1 3.15 1.13C16.4 12.84 13.25 14.8 13.25 14.8z"
+        )
+    }
+    val Reframe: ImageVector by lazy {
+        icon(
+            "Reframe",
+            "M19.5 12a7.5 7.5 0 0 0-13-5.1",
+            "M6 3v4h4",
+            "M4.5 12a7.5 7.5 0 0 0 13 5.1",
+            "M18 21v-4h-4",
+            "M10,12 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"
+        )
+    }
     val Spaced: ImageVector by lazy {
         icon(
             "Spaced",
