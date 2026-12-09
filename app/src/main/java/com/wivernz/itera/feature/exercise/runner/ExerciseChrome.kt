@@ -26,8 +26,12 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /**
  * Draft autosave shared by every exercise body: a 2 s debounce, plus [flush] on `ON_STOP` so a swipe-away never
@@ -38,8 +42,10 @@ class DraftAutosave<T : Any>(
     private val debounce: Duration = DEBOUNCE,
     private val save: suspend (T) -> Unit
 ) {
-    private var pending: T? = null
+    // Written from the UI thread, read by the save coroutine.
+    @Volatile private var pending: T? = null
     private var job: Job? = null
+    private val writing = Mutex()
 
     fun schedule(draft: T) {
         pending = draft
@@ -62,10 +68,16 @@ class DraftAutosave<T : Any>(
         pending = null
     }
 
-    private suspend fun write() {
-        val draft = pending ?: return
-        pending = null
-        save(draft)
+    /**
+     * A started save is never cancelled half-way, and `pending` is cleared only once that same draft is stored, so
+     * a newer schedule/flush can never drop the latest draft. Saves are serialized: the latest draft lands last.
+     */
+    private suspend fun write() = withContext(NonCancellable) {
+        writing.withLock {
+            val draft = pending ?: return@withLock
+            save(draft)
+            if (pending === draft) pending = null
+        }
     }
 
     companion object {
