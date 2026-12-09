@@ -38,6 +38,7 @@ sealed interface ResultVariant {
 
 data class ExerciseResultUiState(
     val readOnlyActivity: com.wivernz.itera.domain.model.PlanActivity? = null,
+    val readOnlyTemplate: com.wivernz.itera.domain.model.ExerciseTemplate? = null,
     val loading: Boolean = true,
     val missing: Boolean = false,
     val techniqueId: String = "",
@@ -77,7 +78,13 @@ class ExerciseResultViewModel @Inject constructor(
             return
         }
         if (readOnly) {
-            mutable.update { it.copy(loading = false, readOnlyActivity = activity) }
+            mutable.update {
+                it.copy(
+                    loading = false,
+                    readOnlyActivity = activity,
+                    readOnlyTemplate = technique.template
+                )
+            }
             return
         }
         val variant = when (val result = activity.result) {

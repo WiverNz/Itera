@@ -106,6 +106,42 @@ class HistoryScreenTest {
         compose.onAllNodesWithText("Took a walk").assertCountEquals(1)
     }
 
+    @Test fun answersSitUnderTheirQuestionsAndNoKeysAreShown() {
+        val entry = com.wivernz.itera.feature.planActivity(
+            1,
+            "positive_moments",
+            com.wivernz.itera.domain.model.ActivitySource.MANUAL,
+            com.wivernz.itera.domain.model.ExerciseType.TEMPLATE,
+            com.wivernz.itera.domain.model.ActivityState.COMPLETED,
+            title = "Journal of Positive Moments",
+            result = com.wivernz.itera.domain.model.ActivityResult.Template(
+                mapOf(
+                    "moments" to com.wivernz.itera.domain.model.BlockValue.Text("Caught the bus"),
+                    "legacy" to com.wivernz.itera.domain.model.BlockValue.Text("Older answer")
+                )
+            )
+        )
+        val template = com.wivernz.itera.domain.model.ExerciseTemplate(
+            listOf(
+                com.wivernz.itera.domain.model.ExerciseBlock.TextInput(
+                    "moments",
+                    "What went well today?",
+                    "",
+                    1,
+                    4
+                )
+            ),
+            com.wivernz.itera.domain.model.CompletionRule.Always
+        )
+        compose.setContent { IteraTheme { HistoryResultScreen(entry, template) {} } }
+        compose.onNodeWithText("What went well today?").assertExists()
+        compose.onAllNodesWithText("Caught the bus").assertCountEquals(1)
+        // an answer from a block the template no longer has keeps its text but never shows its key
+        compose.onNodeWithText("Older answer").assertExists()
+        compose.onNodeWithText("legacy").assertDoesNotExist()
+        compose.onNodeWithText("moments").assertDoesNotExist()
+    }
+
     @Test fun boundedCalendarScrollsToRestDay() {
         val date = LocalDate.of(2026, 9, 26)
         val days =

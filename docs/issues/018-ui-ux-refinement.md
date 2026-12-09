@@ -196,8 +196,12 @@ None in colour values: every listed pair met its contrast target as given (see `
 - Updated tests: `ColorTokenTest`, `TypeTokenTest` (new token values) and three `TodayScreenTest` counter expectations ("N of M done").
 - Not performed: emulator or device runs, TalkBack, native-speaker review of the new strings.
 
+### Final usability improvements (owner request, 2026-12-09)
+
+- **History details** (production `HistoryResultScreen` / `resultSections`): each saved answer sits under its localized question in one compact card (question in `caption` SemiBold `ink2`, answer in `userText`). Template techniques take the question from the technique's catalog template; the dedicated exercises reuse their existing localized questions (reflection, Feynman, premortem, Eisenhower quadrants, review, habit stack, focus task). Answers saved under a block the template no longer has are still shown, without a label; internal keys are never shown. Blank answers stay hidden, and the summary line is shown only when no section already holds it. The prototype has no history detail screen, so this is production-only.
+- **Two-Minute preparation** (production `PreparedTasks.kt`, prototype `TwoMinuteScreen`): the full-width "Remove task" text action is now a compact `IteraIcons.Trash` icon to the right of each task, `ink2` (muted neutral), 48 dp target, TalkBack label "Remove task: Task N of M" from the existing `task_remove_named` string. Editing and removal behaviour are unchanged.
+- Verification: both apps compile; `HistoryScreenTest` (new `answersSitUnderTheirQuestionsAndNoKeysAreShown`), `MindsetPracticeTest`, `ExerciseRunnerScreenTest`, architecture and localization tests pass; `TaskPreparation` goldens (5 variants) re-recorded and `verifyRoborazziDebug` and `lintDebug` pass. No emulator run.
+
 ### Open for the owner
 
-- History detail still lists answers without their question labels (pre-existing; adding labels needs the template block labels in the history mapping, which is beyond a visual pass).
 - The prototype's demo day cannot show skipped Today rows; that state exists only in production.
-- The Two-Minute preparation list keeps a full-width "Remove task" text action under each task, which is roomy; a compact icon action would need a new design decision.

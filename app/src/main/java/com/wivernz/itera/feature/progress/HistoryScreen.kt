@@ -59,6 +59,7 @@ import com.wivernz.itera.core.common.time.formatMonthYear
 import com.wivernz.itera.core.common.time.weekdayNarrow
 import com.wivernz.itera.core.designsystem.component.Divider
 import com.wivernz.itera.core.designsystem.component.ErrorState
+import com.wivernz.itera.core.designsystem.component.IteraCard
 import com.wivernz.itera.core.designsystem.component.ScreenColumn
 import com.wivernz.itera.core.designsystem.component.Skeleton
 import com.wivernz.itera.core.designsystem.component.TechniqueToken
@@ -73,7 +74,10 @@ import com.wivernz.itera.core.designsystem.theme.colors
 import com.wivernz.itera.domain.model.ActivityResult
 import com.wivernz.itera.domain.model.ActivityState
 import com.wivernz.itera.domain.model.BlockValue
+import com.wivernz.itera.domain.model.ExerciseBlock
+import com.wivernz.itera.domain.model.ExerciseTemplate
 import com.wivernz.itera.domain.model.PlanActivity
+import com.wivernz.itera.domain.model.Quadrant
 import com.wivernz.itera.domain.model.Skill
 import com.wivernz.itera.domain.model.practiceSummary
 import kotlinx.coroutines.launch
@@ -102,7 +106,12 @@ fun HistoryScreen(
     val entry = state.days.flatMap { it.entries }.firstOrNull { it.activity.id == selected }
     if (entry != null) {
         BackHandler { selected = null }
-        HistoryResultScreen(entry.activity) { selected = null }
+        HistoryResultScreen(
+            entry.activity,
+            state.techniques[entry.activity.techniqueId]?.template
+        ) {
+            selected = null
+        }
         return
     }
     val dayIndices = remember(state.days) {
@@ -401,30 +410,162 @@ private fun MonthButton(next: Boolean, enabled: Boolean, click: () -> Unit) {
 }
 
 @Composable
-fun HistoryResultScreen(activity: PlanActivity, back: () -> Unit) {
+fun HistoryResultScreen(
+    activity: PlanActivity,
+    template: ExerciseTemplate? = null,
+    back: () -> Unit
+) {
+    val c = Itera.colors
     ScreenColumn {
         TopBar("", back, IteraIcons.Back)
-        Text(activity.title, style = Itera.type.display, color = Itera.colors.ink)
+        Text(activity.title, style = Itera.type.display, color = c.ink)
         if (activity.state ==
             ActivityState.SKIPPED
         ) {
             Text(
                 stringResource(R.string.history_skipped),
                 style = Itera.type.body,
-                color = Itera.colors.ink2
+                color = c.ink2
             )
         }
         val summary = summaryText(practiceSummary(activity.result, activity.title))
-        if (activity.state != ActivityState.SKIPPED) {
-            Text(summary, style = Itera.type.userText, color = Itera.colors.ink)
+        // Blank optional answers are left out; each answer sits under its localized question (milestone 018).
+        val sections = resultSections(activity.result, template)
+            .map { it.copy(answers = it.answers.filter(String::isNotBlank)) }
+            .filter { it.answers.isNotEmpty() }
+        // The summary is usually the first answer: show it only when no section already holds it.
+        if (activity.state != ActivityState.SKIPPED && sections.none { summary in it.answers }) {
+            Text(summary, style = Itera.type.userText, color = c.ink)
         }
-        // The summary is usually the first answer: do not repeat it, and leave out empty optional answers.
-        resultText(activity.result).filter { it.isNotBlank() && it != summary }.forEach {
-            Text(it, style = Itera.type.userText, color = Itera.colors.ink)
+        if (sections.isNotEmpty()) {
+            IteraCard(padding = PaddingValues(16.dp), gap = 14.dp, radius = 20.dp) {
+                sections.forEach { section ->
+                    Column(
+                        Modifier.semantics(mergeDescendants = true) { },
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        section.label?.let {
+                            Text(
+                                it,
+                                style = Itera.type.caption.copy(fontWeight = FontWeight.SemiBold),
+                                color = c.ink2
+                            )
+                        }
+                        section.answers.forEach {
+                            Text(it, style = Itera.type.userText, color = c.ink)
+                        }
+                    }
+                }
+            }
         }
-        activity.note?.let { Text(it, style = Itera.type.userText, color = Itera.colors.ink2) }
+        activity.note?.let { Text(it, style = Itera.type.userText, color = c.ink2) }
     }
 }
+
+/** One saved answer group with its localized question; [label] is null when no question exists. */
+data class ResultSection(val label: String?, val answers: List<String>)
+
+/**
+ * The saved answers grouped under their questions, in the current locale. Template labels come from the
+ * technique's catalog template; values whose block is unknown (older entries) are kept without a label, never
+ * under their internal key.
+ */
+@Composable
+fun resultSections(result: ActivityResult?, template: ExerciseTemplate?): List<ResultSection> {
+    @Composable fun label(id: Int) = stringResource(id).trimEnd(':', ' ')
+    return when (result) {
+        is ActivityResult.Focus -> listOf(
+            ResultSection(label(R.string.focus_working_on), listOf(result.taskLabel))
+        )
+        is ActivityResult.Reflection -> listOf(
+            ResultSection(label(R.string.reflection_q1), listOfNotNull(result.wentWell)),
+            ResultSection(label(R.string.reflection_q2), listOfNotNull(result.didNotGoWell)),
+            ResultSection(label(R.string.reflection_q3), listOfNotNull(result.tomorrowChange))
+        )
+        is ActivityResult.Feynman -> listOf(
+            ResultSection(label(R.string.fey_topic), listOfNotNull(result.topicTitle)),
+            ResultSection(label(R.string.fey_your_expl), listOfNotNull(result.explanation)),
+            ResultSection(label(R.string.fey_hardest), listOfNotNull(result.reflectionNote))
+        )
+        is ActivityResult.Premortem -> listOf(
+            ResultSection(label(R.string.pm_project), listOf(result.projectName)),
+            ResultSection(null, result.reasons.map { it.text }),
+            ResultSection(label(R.string.pm_today_q), listOfNotNull(result.mitigationAction))
+        )
+        is ActivityResult.Eisenhower -> listOf(
+            Quadrant.DO_NOW to R.string.eis_q1,
+            Quadrant.SCHEDULE to R.string.eis_q2,
+            Quadrant.DELEGATE to R.string.eis_q3,
+            Quadrant.DROP to R.string.eis_q4,
+            Quadrant.UNSORTED to R.string.eis_to_sort
+        ).map { (quadrant, id) ->
+            ResultSection(
+                label(id),
+                result.items.filter {
+                    it.quadrant == quadrant
+                }.map { it.label }
+            )
+        }
+        is ActivityResult.Review -> listOf(
+            ResultSection(label(R.string.review_field), listOf(result.answer)),
+            ResultSection(null, listOf(result.previousAnswer))
+        )
+        is ActivityResult.HabitStack -> listOf(
+            ResultSection(label(R.string.hs_existing), listOf(result.anchor)),
+            ResultSection(label(R.string.hs_new), listOf(result.habit))
+        )
+        is ActivityResult.Combination -> listOf(
+            ResultSection(
+                null,
+                result.stepResults.map {
+                    it.summary
+                }
+            )
+        )
+        is ActivityResult.Template -> templateSections(result.values, template)
+        null -> emptyList()
+    }
+}
+
+private fun templateSections(
+    values: Map<String, BlockValue>,
+    template: ExerciseTemplate?
+): List<ResultSection> {
+    val blocks = template?.blocks.orEmpty().associateBy { it.key }
+    val order = template?.blocks.orEmpty().map { it.key }.filter { it in values } +
+        values.keys.filter { it !in blocks }
+    return order.flatMap { key ->
+        val block = blocks[key]
+        when (val value = values.getValue(key)) {
+            is BlockValue.Text -> listOf(ResultSection(block?.questionLabel(), listOf(value.text)))
+            is BlockValue.Items -> listOf(
+                ResultSection(
+                    block?.questionLabel(),
+                    value.items.map {
+                        it.label
+                    }
+                )
+            )
+            is BlockValue.Choice -> listOf(ResultSection(block?.questionLabel(), value.options))
+            is BlockValue.Lists -> listOf(
+                ResultSection(block?.questionLabel(), value.primary),
+                ResultSection((block as? ExerciseBlock.TwoLists)?.secondaryLabel, value.secondary)
+            )
+            is BlockValue.Chips -> listOf(
+                ResultSection(block?.questionLabel(), listOfNotNull(value.custom))
+            )
+        }
+    }
+}
+
+private fun ExerciseBlock.questionLabel(): String? = when (this) {
+    is ExerciseBlock.Instruction -> null
+    is ExerciseBlock.TextInput -> label
+    is ExerciseBlock.Checklist -> label
+    is ExerciseBlock.PickOne -> label
+    is ExerciseBlock.TwoLists -> primaryLabel
+    is ExerciseBlock.ChipSelect -> label
+}?.takeIf { it.isNotBlank() }
 
 /** User-authored fields only; labels and enum values are rendered separately in the current locale. */
 fun resultText(result: ActivityResult?): List<String> = when (result) {

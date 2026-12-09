@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Path
@@ -123,10 +124,19 @@ fun TwoMinuteScreen(onClose: () -> Unit, onFinish: () -> Unit, onSkip: () -> Uni
             Text(stringResource(R.string.task_prepare), style = Itera.type.body, color = c.ink2)
             tasks.forEachIndexed { i, text ->
                 val position = stringResource(R.string.task_progress, i + 1, tasks.size)
-                val remove = stringResource(R.string.task_remove)
                 val removeNamed = stringResource(R.string.task_remove_named, position)
-                NoteField(text, { changed -> tasks = tasks.toMutableList().also { it[i] = changed } }, position, minLines = 1, dictation = true)
-                IteraButton(remove, { tasks = tasks.filterIndexed { j, _ -> i != j } }, Modifier.semantics { contentDescription = removeNamed }, kind = ButtonKind.Ghost)
+                // the field and a compact, muted trash action on its right (48 dp target)
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Box(Modifier.weight(1f)) {
+                        NoteField(text, { changed -> tasks = tasks.toMutableList().also { it[i] = changed } }, position, minLines = 1, dictation = true)
+                    }
+                    Box(
+                        Modifier.size(48.dp).clip(CircleShape)
+                            .clickable(role = Role.Button, onClickLabel = removeNamed) { tasks = tasks.filterIndexed { j, _ -> i != j } }
+                            .semantics { contentDescription = removeNamed },
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(IteraIcons.Trash, null, tint = c.ink2, modifier = Modifier.size(22.dp)) }
+                }
             }
             if (tasks.size < 2) NoteField(extra, { extra = it }, stringResource(R.string.two_add_hint), minLines = 1, dictation = true, onAdd = {
                 if (extra.isNotBlank()) { tasks = tasks + extra.trim(); extra = "" }

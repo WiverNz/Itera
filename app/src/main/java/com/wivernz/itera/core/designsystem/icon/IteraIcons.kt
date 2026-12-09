@@ -179,6 +179,16 @@ object IteraIcons {
     val Back: ImageVector by lazy { icon("Back", "M15 5l-7 7 7 7") }
     val Chevron: ImageVector by lazy { icon("Chevron", "M9 5l7 7-7 7") }
     val Check: ImageVector by lazy { icon("Check", "M5 12.5l4.5 4.5L19 7.5") }
+    val Trash: ImageVector by lazy {
+        icon(
+            "Trash",
+            "M4 7h16",
+            "M9.5 7V4.5h5V7",
+            "M6.5 7l1 12.5h9l1-12.5",
+            "M10 11v5.5",
+            "M14 11v5.5"
+        )
+    }
     val Plus: ImageVector by lazy { icon("Plus", "M12 5v14M5 12h14") }
     val Lock: ImageVector by lazy {
         icon(
