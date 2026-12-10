@@ -90,7 +90,7 @@ fun ReviewScreen(
     onLeave: () -> Unit
 ) {
     val c = Itera.colors
-    val sc = Skill.LEARNING.colors(c.isDark)
+    val sc = Skill.LEARNING.colors(c)
     var confirming by rememberSaveable { mutableStateOf(false) }
     val close = {
         if (state.revealed || state.answer.isNotBlank()) confirming = true else onLeave()

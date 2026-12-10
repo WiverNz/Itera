@@ -66,7 +66,7 @@ enum class TrainingDayStatus { PLANNED, IN_PROGRESS, COMPLETE, ABANDONED }
 enum class ProgramPace { GENTLE, STANDARD, INTENSE }
 
 /** Domain model, docs/data/00-domain-model.md section 1. */
-enum class ThemePreference { SYSTEM, LIGHT, DARK }
+enum class ThemePreference { SYSTEM, LIGHT, DARK, BLACK }
 
 /** Domain model, docs/data/00-domain-model.md section 1. */
 enum class TimeBudget(val minutes: Int) { SHORT(5), STANDARD(15), LONG(30) }

@@ -143,7 +143,7 @@ fun FeynmanScreen(state: FeynmanUiState, actions: FeynmanActions) {
 @Composable
 private fun Explain(state: FeynmanUiState, actions: FeynmanActions, onClose: () -> Unit) {
     val c = Itera.colors
-    val sc = Skill.LEARNING.colors(c.isDark)
+    val sc = Skill.LEARNING.colors(c)
     val reason = when {
         state.topic == null -> stringResource(R.string.fey_gate_topic)
         state.wordsMissing > 0 ->
@@ -281,7 +281,7 @@ private fun Explain(state: FeynmanUiState, actions: FeynmanActions, onClose: () 
 @Composable
 private fun Reflect(state: FeynmanUiState, actions: FeynmanActions) {
     val c = Itera.colors
-    val sc = Skill.LEARNING.colors(c.isDark)
+    val sc = Skill.LEARNING.colors(c)
     ScreenColumn(
         gap = 18.dp,
         modifier = Modifier.testTag("FeynmanReflect"),

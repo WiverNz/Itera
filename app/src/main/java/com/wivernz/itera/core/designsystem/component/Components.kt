@@ -234,7 +234,7 @@ fun IteraButton(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     height: Dp = 52.dp,
-    skill: SkillColors? = LocalActionSkill.current?.colors(Itera.colors.isDark),
+    skill: SkillColors? = LocalActionSkill.current?.colors(Itera.colors),
     modifier: Modifier = Modifier
 ) {
     val c = Itera.colors
@@ -352,7 +352,7 @@ fun TechniqueToken(
     radius: Dp = size * 0.26f,
     modifier: Modifier = Modifier
 ) {
-    val sc = skill.colors(Itera.colors.isDark)
+    val sc = skill.colors(Itera.colors)
     Box(
         modifier.size(size).clip(RoundedCornerShape(radius)).background(sc.container),
         contentAlignment = Alignment.Center

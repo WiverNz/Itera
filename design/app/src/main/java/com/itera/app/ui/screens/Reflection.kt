@@ -69,7 +69,7 @@ import com.itera.app.ui.theme.colors
 @Composable
 fun ReflectionScreen(vm: AppViewModel, onClose: () -> Unit, onDone: () -> Unit, onPrediction: () -> Unit = {}) {
     val c = Itera.colors
-    val accent = Skill.Reflection.colors(c.isDark).content
+    val accent = Skill.Reflection.colors(c).content
     val step = vm.reflectionStep
     val answers = vm.reflectionAnswers
     val picked = vm.reflectionPicked
@@ -182,7 +182,7 @@ fun DayCompleteScreen(vm: AppViewModel, onGoodNight: () -> Unit) {
         Text(stringResource(R.string.day_complete_sub), style = Itera.type.body, color = c.ink2, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         if (vm.tomorrowChange.isNotBlank()) {
             IteraCard {
-                Eyebrow(stringResource(R.string.day_change_label), Skill.Reflection.colors(c.isDark).content)
+                Eyebrow(stringResource(R.string.day_change_label), Skill.Reflection.colors(c).content)
                 Text("“${vm.tomorrowChange}”", style = Itera.type.headline.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
                 Text(stringResource(R.string.day_change_hint), style = Itera.type.bodySmall, color = c.ink2)
             }
@@ -204,7 +204,7 @@ fun DayCompleteScreen(vm: AppViewModel, onGoodNight: () -> Unit) {
 @Composable
 private fun DayRing(modifier: Modifier, done: Int) {
     val c = Itera.colors
-    val colors = listOf(Skill.Habits, Skill.Focus, Skill.Reflection).map { it.colors(c.isDark).content }
+    val colors = listOf(Skill.Habits, Skill.Focus, Skill.Reflection).map { it.colors(c).content }
     val sweeps = remember { List(3) { Animatable(0f) } }
     LaunchedEffect(done) {
         sweeps.forEachIndexed { i, a -> if (i < done) a.animateTo(1f, tween(500)) }

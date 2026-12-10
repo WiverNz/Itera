@@ -261,7 +261,7 @@ private fun FocusTimerContent(
     onEnd: () -> Unit
 ) {
     val c = Itera.colors
-    val accent = Skill.FOCUS.colors(true).content
+    val accent = Skill.FOCUS.colors(Itera.colors).content
     val running = !timer.paused
     val view = LocalView.current
     DisposableEffect(running) {
@@ -387,7 +387,7 @@ private fun FocusTimerContent(
                 Modifier
                     .size(84.dp)
                     .clip(CircleShape)
-                    .background(Skill.FOCUS.colors(c.isDark).accent)
+                    .background(Skill.FOCUS.colors(c).accent)
                     .clickable(role = Role.Button, onClickLabel = toggle, onClick = onTogglePause)
                     .testTag("FocusToggle"),
                 contentAlignment = Alignment.Center
@@ -395,7 +395,7 @@ private fun FocusTimerContent(
                 Icon(
                     if (running) IteraIcons.Pause else IteraIcons.Play,
                     toggle,
-                    tint = Skill.FOCUS.colors(c.isDark).onAccent,
+                    tint = Skill.FOCUS.colors(c).onAccent,
                     modifier = Modifier.size(30.dp)
                 )
             }

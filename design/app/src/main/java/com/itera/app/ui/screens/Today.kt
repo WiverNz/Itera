@@ -67,9 +67,9 @@ fun TodayScreen(
     val exerciseDone = DayStep.Exercise in vm.completed
     val focusDone = DayStep.Focus in vm.completed
     val reflectionDone = DayStep.Reflection in vm.completed
-    val focusSkill = Skill.Focus.colors(c.isDark).content
-    val reflectionColor = Skill.Reflection.colors(c.isDark).content
-    val exerciseColor = (technique?.skill ?: Skill.Planning).colors(c.isDark).content
+    val focusSkill = Skill.Focus.colors(c).content
+    val reflectionColor = Skill.Reflection.colors(c).content
+    val exerciseColor = (technique?.skill ?: Skill.Planning).colors(c).content
     val exerciseSkill = technique?.skill ?: Skill.Planning
     val startExercise = { if (technique != null) onExercise(technique) else onCombination() }
 
@@ -174,7 +174,7 @@ fun TodayScreen(
                 state = if (exerciseDone) StepState.Done else StepState.Now,
                 title = exerciseTitle,
                 subtitle = if (exerciseDone) vm.lastNote.ifBlank { doneLabel } else stringResource(R.string.step_now, exerciseMinutes),
-                accent = exerciseSkill.colors(c.isDark).accent,
+                accent = exerciseSkill.colors(c).accent,
                 onClick = if (exerciseDone) null else startExercise,
             )
             StepRow(
@@ -185,7 +185,7 @@ fun TodayScreen(
                 },
                 title = stringResource(R.string.step_focus_title, vm.focusMinutes),
                 subtitle = if (focusDone) stringResource(R.string.step_done) else stringResource(R.string.step_focus_sub, formatTime(LocalTime.of(11, 0))),
-                accent = Skill.Focus.colors(c.isDark).accent,
+                accent = Skill.Focus.colors(c).accent,
                 onClick = if (focusDone) null else ({ onFocus(vm.focusMinutes) }),
             )
             StepRow(
@@ -196,7 +196,7 @@ fun TodayScreen(
                 },
                 title = stringResource(R.string.reflection_label),
                 subtitle = if (reflectionDone) stringResource(R.string.step_done) else stringResource(R.string.step_reflection_sub, formatTime(vm.eveningTime)),
-                accent = Skill.Reflection.colors(c.isDark).accent,
+                accent = Skill.Reflection.colors(c).accent,
                 onClick = if (reflectionDone) null else onReflection,
             )
         }
@@ -235,6 +235,6 @@ private fun HeroCard(
             }
         }
         Text(line, style = Itera.type.body, color = c.ink2)
-        IteraButton(cta, onClick, modifier = Modifier.padding(top = 2.dp), skill = skill?.colors(c.isDark))
+        IteraButton(cta, onClick, modifier = Modifier.padding(top = 2.dp), skill = skill?.colors(c))
     }
 }

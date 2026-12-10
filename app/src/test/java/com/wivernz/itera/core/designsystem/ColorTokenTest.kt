@@ -103,4 +103,44 @@ class ColorTokenTest {
             )
         }
     }
+
+    /** Black keeps the exact pre-018 dark values; filled actions are the original light neutral on near-black. */
+    @Test fun blackIsTheOriginalDarkPalette() {
+        val c = com.wivernz.itera.core.designsystem.theme.BlackColors
+        assertEquals(
+            listOf(
+                0xFF111311,
+                0xFF1B1E1B,
+                0xFF262A26,
+                0xFFEDECE6,
+                0xFFA6AAA2,
+                0xFF5C605A,
+                0xFF2D312D
+            ).map {
+                Color(it)
+            },
+            listOf(c.bg, c.surface, c.surface2, c.ink, c.ink2, c.ink3, c.line)
+        )
+        assertEquals(Color(0xFFEDECE6), c.accent)
+        assertEquals(Color(0xFF111311), c.onAccent)
+        assertTrue(c.isDark)
+        assertTrue(c.isBlack)
+        assertFalse(DarkColors.isBlack)
+        val original = listOf(
+            0xFF1C2736 to 0xFF93B5E6,
+            0xFF2E2618 to 0xFFE2B669,
+            0xFF261F36 to 0xFFB9A3EC,
+            0xFF18291E to 0xFF88C99E,
+            0xFF321C1F to 0xFFEA9CA4,
+            0xFF183032 to 0xFF91CED0
+        )
+        Skill.entries.forEachIndexed { i, skill ->
+            val sc = skill.colors(c)
+            assertEquals(Color(original[i].first), sc.container)
+            assertEquals(Color(original[i].second), sc.content)
+            assertEquals(Color(original[i].second), sc.accent)
+        }
+        // Light and Dark are untouched by the Black theme.
+        assertEquals(Skill.FOCUS.colors(true), Skill.FOCUS.colors(DarkColors))
+    }
 }

@@ -52,7 +52,7 @@ class EnumCoverageTest {
             ProgramPace.entries.map { it.name }
         )
         assertEquals(
-            "SYSTEM LIGHT DARK".split(" "),
+            "SYSTEM LIGHT DARK BLACK".split(" "),
             ThemePreference.entries.map { it.name }
         )
         assertEquals(

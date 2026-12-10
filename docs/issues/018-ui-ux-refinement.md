@@ -202,6 +202,14 @@ None in colour values: every listed pair met its contrast target as given (see `
 - **Two-Minute preparation** (production `PreparedTasks.kt`, prototype `TwoMinuteScreen`): the full-width "Remove task" text action is now a compact `IteraIcons.Trash` icon to the right of each task, `ink2` (muted neutral), 48 dp target, TalkBack label "Remove task: Task N of M" from the existing `task_remove_named` string. Editing and removal behaviour are unchanged.
 - Verification: both apps compile; `HistoryScreenTest` (new `answersSitUnderTheirQuestionsAndNoKeysAreShown`), `MindsetPracticeTest`, `ExerciseRunnerScreenTest`, architecture and localization tests pass; `TaskPreparation` goldens (5 variants) re-recorded and `verifyRoborazziDebug` and `lintDebug` pass. No emulator run.
 
+### Black theme (owner request, 2026-12-10)
+
+- New selectable theme **Black** (System / Light / Dark / Black, with localized names and one-line descriptions in all four languages). Light and Dark are unchanged.
+- Palette: the exact pre-018 dark values from Git history (`theme/Color.kt` before commit `855d083`), mapped onto the 018 semantic tokens; skill tints are the original dark pairs. See `docs/proposals/ui-refinement/color-palette.md` §2a.
+- Implementation: `BlackColors` plus `isBlack` on `IteraColors`; `IteraTheme(dark, black)`; `Skill.colors(IteraColors)` used at every call site so all skill tints follow the theme; Material `ColorScheme`, system bars, dialogs, sheets and the always-dark focus/day-complete surfaces follow it. Persisted through the existing `ThemePreference` setting (stored by enum name, so existing preferences and the System default are unchanged).
+- Prototype: `ThemeMode.Black`, the same palette and selector.
+- Verification: both apps compile; `ColorTokenTest` (new `blackIsTheOriginalDarkPalette`), `EnumCoverageTest`, `DataStorePreferencesRepositoryTest` (new `blackThemeSurvivesStoreRestart`), settings, localization and architecture tests pass. A Black golden variant (`en/black`, 47 screens) was added to the screen golden set; Today and technique detail were inspected. No existing golden changed. No emulator run.
+
 ### Open for the owner
 
 - The prototype's demo day cannot show skipped Today rows; that state exists only in production.

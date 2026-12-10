@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.itera.app.R
 import com.itera.app.ui.components.IteraIcons
 
-enum class ThemeMode { System, Light, Dark }
+enum class ThemeMode { System, Light, Dark, Black }
 
 enum class Skill(@StringRes val title: Int, @StringRes val description: Int) {
     Focus(R.string.skill_focus, R.string.skill_focus_desc),

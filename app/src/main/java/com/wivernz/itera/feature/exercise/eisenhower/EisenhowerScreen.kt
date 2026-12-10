@@ -121,7 +121,7 @@ fun EisenhowerScreen(
     onLeave: () -> Unit
 ) {
     val c = Itera.colors
-    val sc = Skill.PLANNING.colors(c.isDark)
+    val sc = Skill.PLANNING.colors(c)
     var confirming by rememberSaveable { mutableStateOf(false) }
     val back = { if (state.hasDraft) confirming = true else onLeave() }
     BackHandler(enabled = !state.loading) { back() }
@@ -205,7 +205,7 @@ fun eisenhowerGateReason(gate: EisenhowerGate): String? = when (gate) {
 @Composable
 fun EisenhowerBody(board: EisenhowerBoard, actions: EisenhowerActions) {
     val c = Itera.colors
-    val sc = Skill.PLANNING.colors(c.isDark)
+    val sc = Skill.PLANNING.colors(c)
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
@@ -232,7 +232,7 @@ fun EisenhowerBody(board: EisenhowerBoard, actions: EisenhowerActions) {
                 Text(
                     stringResource(R.string.eis_all_sorted),
                     style = Itera.type.body.copy(fontWeight = FontWeight.SemiBold),
-                    color = Skill.HABITS.colors(c.isDark).content,
+                    color = Skill.HABITS.colors(c).content,
                     modifier = Modifier.testTag("EisenhowerAllSorted")
                 )
             }

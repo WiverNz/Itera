@@ -110,7 +110,7 @@ private val Likelihood.label: Int get() = when (this) {
 @Composable
 fun PremortemScreen(state: PremortemUiState, actions: PremortemActions) {
     val c = Itera.colors
-    val sc = Skill.REFLECTION.colors(c.isDark)
+    val sc = Skill.REFLECTION.colors(c)
     var confirming by rememberSaveable { mutableStateOf(false) }
     val back = { if (state.hasDraft) confirming = true else actions.leave() }
     BackHandler(enabled = !state.loading) { back() }
@@ -243,7 +243,7 @@ private fun ReasonRow(
     actions: PremortemActions
 ) {
     val c = Itera.colors
-    val sc = Skill.REFLECTION.colors(c.isDark)
+    val sc = Skill.REFLECTION.colors(c)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             Modifier

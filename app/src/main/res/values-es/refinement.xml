@@ -4,4 +4,9 @@
     <string name="mastery_current">Actual</string>
     <string name="detail_stat_uses">Usos</string>
     <string name="detail_stat_days">Días de práctica</string>
+    <string name="theme_black">Negro</string>
+    <string name="theme_system_desc">Sigue el ajuste de tu dispositivo.</string>
+    <string name="theme_light_desc">Superficies claras y cálidas.</string>
+    <string name="theme_dark_desc">Grafito oscuro suave con un toque verde.</string>
+    <string name="theme_black_desc">El aspecto casi negro original: colores neutros y más contraste.</string>
 </resources>

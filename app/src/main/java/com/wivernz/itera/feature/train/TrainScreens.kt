@@ -204,7 +204,7 @@ fun TrainScreen(state: TrainUiState, onEvent: (TrainUiEvent) -> Unit) {
         state.review?.let { review ->
             item {
                 Spacer(Modifier.height(24.dp))
-                val sc = Skill.LEARNING.colors(c.isDark)
+                val sc = Skill.LEARNING.colors(c)
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(sc.container)
                         .clickable(role = Role.Button) {
@@ -377,7 +377,7 @@ private fun TrainNodeContent(
                     Icon(
                         IteraIcons.Check,
                         null,
-                        tint = skill.colors(c.isDark).content,
+                        tint = skill.colors(c).content,
                         modifier = Modifier.size(20.dp)
                     )
                 } else {
@@ -390,7 +390,7 @@ private fun TrainNodeContent(
                             ) {
                                 c.ink
                             } else {
-                                skill.colors(c.isDark).content
+                                skill.colors(c).content
                             }
                         )
                     )
@@ -543,7 +543,7 @@ private fun LibraryTechniqueRow(row: LibraryRow, onClick: () -> Unit) {
 private fun LibraryRowState(row: LibraryRow) {
     val c = Itera.colors
     if (row.unlocked) {
-        MasteryDots(row.level, row.technique.skill.colors(c.isDark).content)
+        MasteryDots(row.level, row.technique.skill.colors(c).content)
     } else {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -584,7 +584,7 @@ fun TechniqueDetailScreen(
             }
             return@ScreenColumn
         }
-        val sc = t.skill.colors(c.isDark)
+        val sc = t.skill.colors(c)
         val locked = state.progress?.unlocked != true
         val level = if (locked) MasteryLevel.NONE else state.progress.level
         // Icon, category, name and short description read as one group (milestone 018).

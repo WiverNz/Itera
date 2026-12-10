@@ -33,6 +33,7 @@ import com.wivernz.itera.core.common.AppLanguage
 import com.wivernz.itera.core.designsystem.component.ErrorState
 import com.wivernz.itera.core.designsystem.component.ScreenColumn
 import com.wivernz.itera.core.designsystem.theme.IteraTheme
+import com.wivernz.itera.core.designsystem.theme.isBlack
 import com.wivernz.itera.core.designsystem.theme.isDark
 import com.wivernz.itera.core.navigation.AppDestination
 import com.wivernz.itera.core.navigation.AppNavHost
@@ -87,7 +88,7 @@ class MainActivity : AppCompatActivity() {
             val pending by shell.pendingDeepLink.collectAsStateWithLifecycle()
             val preferences = state.preferences
             if (preferences != null) {
-                IteraTheme(dark = preferences.theme.isDark()) {
+                IteraTheme(dark = preferences.theme.isDark(), black = preferences.theme.isBlack()) {
                     VoiceHost(voiceRecognizer) {
                         AppNavHost(
                             preferences.onboardingCompleted,

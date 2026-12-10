@@ -46,6 +46,43 @@ Preserve Itera's warm, neutral character while replacing visually heavy almost-b
 | DisabledContainer | `#303A33` | Disabled control background |
 | DisabledContent | `#78867C` | Disabled control content |
 
+## 2a. Black theme (follow-up)
+
+A third selectable theme, **Black**, restores the original neutral, higher-contrast dark palette used before milestone 018 for people who prefer it to the sage-tinted Dark theme. Light and Dark are unchanged. Black is a full palette on the same semantic tokens (not screen overrides), and keeps every 018 layout, type and component change. Values were taken from the pre-018 `theme/Color.kt` in Git history.
+
+| Token | Black | Origin |
+|---|---|---|
+| Background (`bg`) | `#111311` | pre-018 dark `bg` |
+| Surface | `#1B1E1B` | pre-018 dark `surface` |
+| SurfaceSecondary (`surface2`) | `#262A26` | pre-018 dark `surface2` |
+| TextPrimary (`ink`) | `#EDECE6` | pre-018 dark `ink` |
+| TextSecondary (`ink2`) | `#A6AAA2` | pre-018 dark `ink2` |
+| Decorative (`ink3`) | `#5C605A` | pre-018 dark `ink3` |
+| Outline (`line`) | `#2D312D` | pre-018 dark `line` |
+| Primary (`accent`) | `#EDECE6` | pre-018 filled buttons (light neutral `ink`) |
+| OnPrimary (`onAccent`) | `#111311` | pre-018 `onInk` |
+| PrimaryPressed | `#D2D1CB` | derived: `ink` darkened |
+| PrimaryContainer (`accentSoft`) / OnPrimaryContainer | `#262A26` / `#EDECE6` | pre-018 secondary buttons (`surface2` on `ink`) |
+| SurfaceSelected (`selected`) | `#2D312D` | derived from pre-018 `line` |
+| DisabledContainer / DisabledContent | `#262A26` / `#7C8079` | derived |
+| Success / container | `#88C99E` / `#18291E` | pre-018 Habits skill pair |
+| Information / container | `#93B5E6` / `#1C2736` | pre-018 Focus skill pair |
+| Warning / container | `#E2B669` / `#2E2618` | pre-018 Planning skill pair |
+| Error / container | `#EA9CA4` / `#321C1F` | pre-018 Reflection skill pair |
+
+Skill colours in Black are the exact pre-018 dark pairs (container / content); the accent equals the content and `onAccent` is `#111311`:
+
+| Skill | Container | Content = accent |
+|---|---|---|
+| Focus | `#1C2736` | `#93B5E6` |
+| Planning | `#2E2618` | `#E2B669` |
+| Learning | `#261F36` | `#B9A3EC` |
+| Habits | `#18291E` | `#88C99E` |
+| Reflection | `#321C1F` | `#EA9CA4` |
+| Mindset & Resilience | `#183032` | `#91CED0` |
+
+The pre-018 terracotta accent (`#F2825F` / `#3A231B`) is not carried over: in the 018 token model `accent` means the primary action colour, which in the original palette was the light neutral. The "New" badge and selection therefore read in neutral tones in Black.
+
 ## 3. Skill colors
 
 Each of the six skills has its own restrained accent and tinted container. Use the actual skill definitions in the repository when mapping these tokens.

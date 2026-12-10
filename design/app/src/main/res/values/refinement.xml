@@ -5,4 +5,9 @@
     <string name="detail_stat_uses">Practices</string>
     <string name="detail_stat_days">Practice days</string>
     <string name="today_count_a11y">%1$d of %2$d done</string>
+    <string name="theme_black">Black</string>
+    <string name="theme_system_desc">Follows your device setting.</string>
+    <string name="theme_light_desc">Warm light surfaces.</string>
+    <string name="theme_dark_desc">Soft dark graphite with a green tint.</string>
+    <string name="theme_black_desc">The original near-black look with neutral, higher-contrast colors.</string>
 </resources>

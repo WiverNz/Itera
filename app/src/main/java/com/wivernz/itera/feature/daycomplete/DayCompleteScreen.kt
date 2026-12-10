@@ -87,7 +87,7 @@ fun DayCompleteScreen(state: DayCompleteUiState, onGoodNight: () -> Unit) {
             IteraCard(modifier = Modifier.testTag("ChangeCard")) {
                 Eyebrow(
                     stringResource(R.string.day_change_label),
-                    Skill.REFLECTION.colors(c.isDark).content
+                    Skill.REFLECTION.colors(c).content
                 )
                 Text(
                     "“$change”",
@@ -206,7 +206,7 @@ private fun DayRing(modifier: Modifier, segments: List<RingSegment>) {
                 val sweep = sweeps[i].value
                 if (segment.done && sweep > 0f) {
                     drawArc(
-                        segment.skill.colors(c.isDark).content,
+                        segment.skill.colors(c).content,
                         -90f + i * slice + GAP / 2,
                         (slice - GAP) * sweep,
                         false,

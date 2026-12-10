@@ -72,7 +72,7 @@ import com.itera.app.ui.theme.colors
 @Composable
 fun ExerciseIntroScreen(vm: AppViewModel, technique: Technique, onClose: () -> Unit, onStart: () -> Unit) {
     val c = Itera.colors
-    val sc = technique.skill.colors(c.isDark)
+    val sc = technique.skill.colors(c)
     val generic = technique.kind == ExerciseKind.Generic
     ScreenColumn(
         gap = 22.dp,
@@ -105,7 +105,7 @@ fun ExerciseIntroScreen(vm: AppViewModel, technique: Technique, onClose: () -> U
 @Composable
 fun TwoMinuteScreen(onClose: () -> Unit, onFinish: () -> Unit, onSkip: () -> Unit = onClose) {
     val c = Itera.colors
-    val sc = Technique.TwoMinute.skill.colors(c.isDark)
+    val sc = Technique.TwoMinute.skill.colors(c)
     var tasks by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
     var extra by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var started by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -177,7 +177,7 @@ fun CheckCircle(checked: Boolean, color: androidx.compose.ui.graphics.Color) {
 @Composable
 fun ExerciseResultScreen(vm: AppViewModel, technique: Technique, onDone: () -> Unit) {
     val c = Itera.colors
-    val sc = technique.skill.colors(c.isDark)
+    val sc = technique.skill.colors(c)
     var feeling by remember { mutableStateOf<Feeling?>(null) }
     var note by remember { mutableStateOf("") }
     ScreenColumn(

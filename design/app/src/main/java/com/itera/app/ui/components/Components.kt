@@ -209,7 +209,7 @@ fun IteraButton(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     height: Dp = 52.dp,
-    skill: SkillColors? = LocalActionSkill.current?.colors(Itera.colors.isDark),
+    skill: SkillColors? = LocalActionSkill.current?.colors(Itera.colors),
 ) {
     val c = Itera.colors
     val colors = buttonColors(kind, skill)
@@ -278,7 +278,7 @@ fun TopBar(
 
 @Composable
 fun TechniqueToken(technique: Technique, size: Dp = 48.dp, radius: Dp = size * 0.26f) {
-    val sc = technique.skill.colors(Itera.colors.isDark)
+    val sc = technique.skill.colors(Itera.colors)
     Box(
         Modifier.size(size).clip(RoundedCornerShape(radius)).background(sc.container),
         contentAlignment = Alignment.Center,

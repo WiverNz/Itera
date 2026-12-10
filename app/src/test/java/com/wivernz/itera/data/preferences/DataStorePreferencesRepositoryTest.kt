@@ -57,6 +57,25 @@ class DataStorePreferencesRepositoryTest {
             visit(null, false)
         }
 
+    @Test fun blackThemeSurvivesStoreRestart() = kotlinx.coroutines.runBlocking {
+        val file = folder.root.resolve("theme.preferences_pb")
+        suspend fun visit(change: ThemePreference?, expected: ThemePreference) {
+            val job = SupervisorJob()
+            val scope = CoroutineScope(job + Dispatchers.IO)
+            val store = PreferenceDataStoreFactory.create(scope = scope, produceFile = { file })
+            try {
+                val repo = DataStorePreferencesRepository(store, TestLogger())
+                assertEquals(expected, repo.preferences.first().theme)
+                change?.let { theme -> repo.update { it.copy(theme = theme) } }
+            } finally {
+                job.cancel()
+                job.join()
+            }
+        }
+        visit(ThemePreference.BLACK, ThemePreference.SYSTEM)
+        visit(null, ThemePreference.BLACK)
+    }
+
     @Test fun defaultsRoundTripAndAtomicUpdate() = runTest {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         val store = PreferenceDataStoreFactory.create(

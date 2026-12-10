@@ -93,7 +93,7 @@ fun ExerciseResultScreen(
         ) { ErrorState(stringResource(R.string.error_activity_missing)) }
         return
     }
-    val sc = state.skill.colors(c.isDark)
+    val sc = state.skill.colors(c)
     ScreenColumn(
         gap = 20.dp,
         modifier = Modifier.testTag("ExerciseResult"),

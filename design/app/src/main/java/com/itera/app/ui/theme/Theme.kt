@@ -19,13 +19,21 @@ object Itera {
 fun ThemeMode.isDark(): Boolean = when (this) {
     ThemeMode.System -> isSystemInDarkTheme()
     ThemeMode.Light -> false
-    ThemeMode.Dark -> true
+    ThemeMode.Dark, ThemeMode.Black -> true
 }
 
+/** Black is a dark theme with the original neutral palette. */
+fun ThemeMode.isBlack(): Boolean = this == ThemeMode.Black
+
+/** [black] picks the Black palette for a dark theme; always-dark surfaces inherit it from the active palette. */
 @Composable
-fun IteraTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun IteraTheme(dark: Boolean = isSystemInDarkTheme(), black: Boolean = LocalIteraColors.current.isBlack, content: @Composable () -> Unit) {
     val reduced = rememberReduceMotion()
-    val colors = if (dark) DarkColors else LightColors
+    val colors = when {
+        dark && black -> BlackColors
+        dark -> DarkColors
+        else -> LightColors
+    }
     val scheme = if (dark) {
         darkColorScheme(
             primary = colors.accent, onPrimary = colors.onAccent, background = colors.bg, onBackground = colors.ink,

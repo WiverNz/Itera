@@ -124,7 +124,7 @@ fun ProgressScreen(
         }
         Column {
             state.summary?.skills?.forEach { row ->
-                val sc = row.skill.colors(c.isDark)
+                val sc = row.skill.colors(c)
                 val level = when (row.level) {
                     SkillLevel.STARTING -> R.string.skill_level_starting
                     SkillLevel.BUILDING -> R.string.skill_level_building

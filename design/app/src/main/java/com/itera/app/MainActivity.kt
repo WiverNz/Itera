@@ -12,6 +12,7 @@ import com.itera.app.data.AppViewModel
 import com.itera.app.ui.IteraApp
 import com.itera.app.ui.theme.IteraTheme
 import com.itera.app.ui.theme.isDark
+import com.itera.app.ui.theme.isBlack
 
 /**
  * AppCompatActivity (not ComponentActivity) so AppCompatDelegate.setApplicationLocales
@@ -35,7 +36,7 @@ class MainActivity : AppCompatActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                 onDispose { }
             }
-            IteraTheme(dark = dark) {
+            IteraTheme(dark = dark, black = vm.themeMode.isBlack()) {
                 IteraApp(vm)
             }
         }

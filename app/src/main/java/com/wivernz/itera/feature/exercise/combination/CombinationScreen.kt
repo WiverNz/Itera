@@ -206,7 +206,7 @@ fun CombinationScreen(state: CombinationUiState, actions: CombinationActions) {
 @Composable
 private fun ChainStep(step: ChainStepUi, state: CombinationUiState, actions: CombinationActions) {
     val c = Itera.colors
-    val sc = step.skill.colors(c.isDark)
+    val sc = step.skill.colors(c)
     val icon = techniqueIcon(step.techniqueId)
     val stateLabel = stringResource(
         when (step.state) {

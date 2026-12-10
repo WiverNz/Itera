@@ -436,7 +436,7 @@ fun FirstWeekScreen(
         Text(stringResource(R.string.week_sub), style = Itera.type.body, color = c.ink2)
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             rows.forEach { row ->
-                val sc = row.skill.colors(c.isDark)
+                val sc = row.skill.colors(c)
                 if (row.day == 1) {
                     val dayStyle = Itera.type.caption.copy(fontWeight = FontWeight.Bold)
                     val dayFit = rememberTextFit(stringResource(R.string.day_n, row.day), dayStyle)
@@ -572,7 +572,7 @@ fun FocusAreaRows(focusAreas: List<Skill>, onToggle: (Skill) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Skill.entries.forEach { skill ->
             val on = skill in focusAreas
-            val sc = skill.colors(c.isDark)
+            val sc = skill.colors(c)
             Row(
                 Modifier
                     .fillMaxWidth()

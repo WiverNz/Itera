@@ -35,7 +35,7 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * One golden per golden variant: English light/dark at 1x and 2x, plus Russian light 1x (its Cyrillic face pair,
+ * One golden per golden variant: English light/dark at 1x and 2x, English Black at 1x, plus Russian light 1x (its Cyrillic face pair,
  * ADR-0019). Pinned device and density; fixtures from [AuditScreen], never the clock or a database.
  * `./gradlew recordRoborazziDebug` re-records, `verifyRoborazziDebug` fails on drift (04-visual-regression.md).
  */
@@ -43,7 +43,8 @@ internal data class GoldenVariant(
     val locale: String,
     val dark: Boolean,
     val scale: Float,
-    val folder: String
+    val folder: String,
+    val black: Boolean = false
 ) {
     /** The same variant under a separate golden set, e.g. `components/en/light`. */
     fun inFolder(root: String) = copy(folder = "$root/$folder")
@@ -54,7 +55,10 @@ internal data class GoldenVariant(
         val LIGHT_2X = GoldenVariant("en", false, 2f, "en/light-2x")
         val DARK_2X = GoldenVariant("en", true, 2f, "en/dark-2x")
         val RU_LIGHT = GoldenVariant("ru", false, 1f, "ru/light")
-        val entries = listOf(LIGHT, DARK, LIGHT_2X, DARK_2X, RU_LIGHT)
+
+        /** The Black theme (the original pre-018 dark palette) at 1x. */
+        val BLACK = GoldenVariant("en", true, 1f, "en/black", black = true)
+        val entries = listOf(LIGHT, DARK, LIGHT_2X, DARK_2X, RU_LIGHT, BLACK)
     }
 }
 
@@ -105,7 +109,7 @@ internal fun captureVariants(
             LocalDensity provides Density(LocalDensity.current.density, current.scale),
             LocalReduceMotion provides true
         ) {
-            key(current) { IteraTheme(dark = current.dark) { content() } }
+            key(current) { IteraTheme(dark = current.dark, black = current.black) { content() } }
         }
     }
     variants.forEach {

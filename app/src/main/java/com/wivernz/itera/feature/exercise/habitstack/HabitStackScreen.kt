@@ -131,7 +131,7 @@ fun HabitStackRoute(
 @Composable
 fun HabitStackScreen(state: HabitStackUiState, actions: HabitStackActions) {
     val c = Itera.colors
-    val sc = Skill.HABITS.colors(c.isDark)
+    val sc = Skill.HABITS.colors(c)
     var confirming by rememberSaveable { mutableStateOf(false) }
     var pickingTime by rememberSaveable { mutableStateOf(false) }
     val back = { if (state.hasDraft) confirming = true else actions.leave() }
@@ -226,7 +226,7 @@ fun HabitStackScreen(state: HabitStackUiState, actions: HabitStackActions) {
 @Composable
 private fun Sentence(state: HabitStackUiState, actions: HabitStackActions) {
     val c = Itera.colors
-    val sc = Skill.HABITS.colors(c.isDark)
+    val sc = Skill.HABITS.colors(c)
     val blank = stringResource(R.string.hs_blank)
     val a = state.anchor?.text ?: blank
     val h = state.habit?.text ?: blank
@@ -333,7 +333,7 @@ private fun SlotGroup(
 @Composable
 private fun NudgeRow(state: HabitStackUiState, actions: HabitStackActions, onPickTime: () -> Unit) {
     val c = Itera.colors
-    val sc = Skill.HABITS.colors(c.isDark)
+    val sc = Skill.HABITS.colors(c)
     val context = LocalContext.current
     val label = state.anchor?.let { stringResource(R.string.hs_nudge_after, it.text) }
         ?: stringResource(R.string.hs_nudge)

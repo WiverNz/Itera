@@ -143,7 +143,7 @@ fun ReflectionScreen(
     onPrediction: () -> Unit = {}
 ) {
     val c = Itera.colors
-    val accent = Skill.REFLECTION.colors(c.isDark).content
+    val accent = Skill.REFLECTION.colors(c).content
     val reduced = LocalReduceMotion.current
     val questions = listOf(R.string.reflection_q1, R.string.reflection_q2, R.string.reflection_q3)
     val chipTexts = REFLECTION_CHIPS.map { row ->

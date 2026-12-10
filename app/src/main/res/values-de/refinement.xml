@@ -4,4 +4,9 @@
     <string name="mastery_current">Aktuell</string>
     <string name="detail_stat_uses">Anwendungen</string>
     <string name="detail_stat_days">Übungstage</string>
+    <string name="theme_black">Schwarz</string>
+    <string name="theme_system_desc">Folgt der Einstellung deines Geräts.</string>
+    <string name="theme_light_desc">Warme, helle Flächen.</string>
+    <string name="theme_dark_desc">Weiches dunkles Graphit mit grünem Schimmer.</string>
+    <string name="theme_black_desc">Der ursprüngliche fast schwarze Look: neutrale Farben, mehr Kontrast.</string>
 </resources>

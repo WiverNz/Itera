@@ -78,7 +78,7 @@ fun ProfileScreen(vm: AppViewModel, onReset: (Boolean) -> Unit = {}) {
         android.text.format.DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hm" else "hm"), locale
     )
     val since = vm.startDate.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
-    val habits = Skill.Habits.colors(c.isDark).content
+    val habits = Skill.Habits.colors(c).content
 
     if (panel == "privacy" || panel == "topics") {
         androidx.activity.compose.BackHandler { panel = null }
@@ -105,7 +105,7 @@ fun ProfileScreen(vm: AppViewModel, onReset: (Boolean) -> Unit = {}) {
     } else ScreenColumn(gap = 22.dp) {
         Text(stringResource(R.string.you_title), style = Itera.type.display, color = c.ink)
         Row(Modifier.fillMaxWidth().clickable { panel = "name" }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            val sc = Skill.Focus.colors(c.isDark)
+            val sc = Skill.Focus.colors(c)
             Box(Modifier.size(56.dp).clip(CircleShape).background(sc.container), contentAlignment = Alignment.Center) {
                 if (name.isBlank()) Icon(IteraIcons.You, null, tint = sc.content, modifier = Modifier.size(26.dp)) else Text(name.take(1), style = Itera.type.userTextLarge, color = sc.content)
             }
@@ -124,7 +124,7 @@ fun ProfileScreen(vm: AppViewModel, onReset: (Boolean) -> Unit = {}) {
         }
 
         Group(stringResource(R.string.sec_program)) {
-            SwitchRow(stringResource(R.string.unlock_all_title), vm.unlockAllTechniques, Skill.Habits.colors(c.isDark).content, sub = stringResource(R.string.unlock_all_description), onChange = { vm.unlockAllTechniques = it })
+            SwitchRow(stringResource(R.string.unlock_all_title), vm.unlockAllTechniques, Skill.Habits.colors(c).content, sub = stringResource(R.string.unlock_all_description), onChange = { vm.unlockAllTechniques = it })
             Divider()
             Column(Modifier.padding(top = 14.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(R.string.pace), style = Itera.type.body.copy(fontWeight = FontWeight.Medium), color = c.ink)
@@ -161,8 +161,20 @@ fun ProfileScreen(vm: AppViewModel, onReset: (Boolean) -> Unit = {}) {
                         ThemeMode.System to stringResource(R.string.theme_system),
                         ThemeMode.Light to stringResource(R.string.theme_light),
                         ThemeMode.Dark to stringResource(R.string.theme_dark),
+                        ThemeMode.Black to stringResource(R.string.theme_black),
                     ),
                     vm.themeMode, { vm.themeMode = it },
+                )
+                Text(
+                    stringResource(
+                        when (vm.themeMode) {
+                            ThemeMode.System -> R.string.theme_system_desc
+                            ThemeMode.Light -> R.string.theme_light_desc
+                            ThemeMode.Dark -> R.string.theme_dark_desc
+                            ThemeMode.Black -> R.string.theme_black_desc
+                        },
+                    ),
+                    style = Itera.type.caption, color = c.ink2,
                 )
             }
         }

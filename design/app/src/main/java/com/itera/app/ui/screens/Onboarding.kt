@@ -301,7 +301,7 @@ fun FocusAreaRows(vm: AppViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Skill.entries.forEach { skill ->
             val on = skill in vm.focusSkills
-            val sc = skill.colors(c.isDark)
+            val sc = skill.colors(c)
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -417,7 +417,7 @@ fun FirstWeekScreen(onBack: () -> Unit, onStart: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Program.days.take(7).forEachIndexed { i, t ->
                 val day = i + 1
-                val sc = t.skill.colors(c.isDark)
+                val sc = t.skill.colors(c)
                 if (day == 1) {
                     val dayStyle = Itera.type.caption.copy(fontWeight = FontWeight.Bold)
                     val dayFit = rememberTextFit(stringResource(R.string.day_n, day), dayStyle)

@@ -147,7 +147,7 @@ fun TrainScreen(
                     ) {
                         Text(label, style = Itera.type.caption.copy(fontWeight = FontWeight.SemiBold), color = c.ink2, modifier = Modifier.widthIn(min = 52.dp))
                         Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) {
-                            val color = (t?.skill ?: Skill.Planning).colors(c.isDark).content
+                            val color = (t?.skill ?: Skill.Planning).colors(c).content
                             if (day < vm.programDay) Icon(IteraIcons.Check, null, tint = color, modifier = Modifier.size(20.dp))
                             else Box(Modifier.size(8.dp).clip(CircleShape).background(if (t == null) c.ink else color))
                         }
@@ -175,7 +175,7 @@ fun TrainScreen(
         }
         // spaced repetition: only when something is due
         if (vm.practiceCount(Technique.Feynman) > 0 || vm.programDay >= 7) {
-            val sc = Skill.Learning.colors(c.isDark)
+            val sc = Skill.Learning.colors(c)
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(sc.container)
                     .clickable(role = Role.Button, onClick = onReview).padding(horizontal = 16.dp, vertical = 14.dp),
@@ -259,7 +259,7 @@ private fun LibraryState(t: Technique, locked: Boolean, level: Mastery?) {
     if (locked) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(IteraIcons.Lock, null, tint = c.ink2, modifier = Modifier.size(14.dp))
         Text(stringResource(R.string.day_n, Program.unlockDay(t) ?: 1), style = Itera.type.caption.copy(fontWeight = FontWeight.SemiBold), color = c.ink2)
-    } else MasteryDots(level, t.skill.colors(c.isDark).content)
+    } else MasteryDots(level, t.skill.colors(c).content)
 }
 
 @Composable
@@ -288,7 +288,7 @@ fun TechniqueDetailScreen(
     onBreathing: () -> Unit = {},
 ) {
     val c = Itera.colors
-    val sc = technique.skill.colors(c.isDark)
+    val sc = technique.skill.colors(c)
     val level = vm.masteryOf(technique)
     val locked = !vm.isUnlocked(technique)
     val history = vm.log.filter { it.technique == technique }.take(5)

@@ -74,7 +74,7 @@ fun FocusScreen(minutes: Int, onEnd: () -> Unit) {
 @Composable
 private fun FocusContent(minutes: Int, onEnd: () -> Unit) {
     val c = Itera.colors
-    val accent = Skill.Focus.colors(true).content
+    val accent = Skill.Focus.colors(Itera.colors).content
     var total by rememberSaveable { mutableIntStateOf(minutes * 60) }
     var left by rememberSaveable { mutableIntStateOf(minutes * 60) }
     var running by rememberSaveable { mutableStateOf(true) }
@@ -151,11 +151,11 @@ private fun FocusContent(minutes: Int, onEnd: () -> Unit) {
                 Modifier
                     .size(84.dp)
                     .clip(CircleShape)
-                    .background(Skill.Focus.colors(c.isDark).accent)
+                    .background(Skill.Focus.colors(c).accent)
                     .clickable(role = Role.Button, onClickLabel = stringResource(if (running) R.string.focus_pause else R.string.focus_resume)) { running = !running },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(if (running) IteraIcons.Pause else IteraIcons.Play, stringResource(if (running) R.string.focus_pause else R.string.focus_resume), tint = Skill.Focus.colors(c.isDark).onAccent, modifier = Modifier.size(30.dp))
+                Icon(if (running) IteraIcons.Pause else IteraIcons.Play, stringResource(if (running) R.string.focus_pause else R.string.focus_resume), tint = Skill.Focus.colors(c).onAccent, modifier = Modifier.size(30.dp))
             }
             TextControl(stringResource(R.string.focus_end), onEnd)
         }

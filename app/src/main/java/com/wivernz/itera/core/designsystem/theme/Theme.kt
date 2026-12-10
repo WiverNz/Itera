@@ -21,18 +21,30 @@ object Itera {
 fun ThemePreference.isDark(): Boolean = when (this) {
     ThemePreference.SYSTEM -> isSystemInDarkTheme()
     ThemePreference.LIGHT -> false
-    ThemePreference.DARK -> true
+    ThemePreference.DARK, ThemePreference.BLACK -> true
 }
 
+/** Black is a dark theme with the original neutral palette (milestone 018 follow-up). */
+fun ThemePreference.isBlack(): Boolean = this == ThemePreference.BLACK
+
 @Composable
-fun IteraTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun IteraTheme(
+    dark: Boolean = isSystemInDarkTheme(),
+    // Always-dark surfaces (focus, day complete) inherit Black from the active palette.
+    black: Boolean = LocalIteraColors.current.isBlack,
+    content: @Composable () -> Unit
+) {
     val reduceMotion = if (LocalThemeInstalled.current) {
         LocalReduceMotion.current
     } else {
         rememberReduceMotion()
     }
     SystemBarAppearance(dark)
-    val colors = if (dark) DarkColors else LightColors
+    val colors = when {
+        dark && black -> BlackColors
+        dark -> DarkColors
+        else -> LightColors
+    }
     val scheme = if (dark) {
         darkColorScheme(
             primary = colors.accent,

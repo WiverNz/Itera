@@ -267,7 +267,7 @@ fun HistoryScreen(
                                                             ).clip(
                                                                 CircleShape
                                                             ).background(
-                                                                skill.colors(c.isDark).content
+                                                                skill.colors(c).content
                                                             )
                                                         )
                                                     }
@@ -292,7 +292,7 @@ fun HistoryScreen(
                             Box(
                                 Modifier.size(
                                     8.dp
-                                ).clip(CircleShape).background(skill.colors(c.isDark).content)
+                                ).clip(CircleShape).background(skill.colors(c).content)
                             )
                             Text(
                                 stringResource(skill.title),

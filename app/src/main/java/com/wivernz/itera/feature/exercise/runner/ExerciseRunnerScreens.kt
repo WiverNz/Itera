@@ -157,7 +157,7 @@ fun ExerciseIntroScreen(
         }
         return
     }
-    val sc = state.skill.colors(c.isDark)
+    val sc = state.skill.colors(c)
     val generic = state.body == ExerciseBody.Generic
     val context = LocalContext.current
     val snoozeLabel = state.snoozeAt?.let {
@@ -230,7 +230,7 @@ fun ExerciseRunScreen(
     onLeave: () -> Unit
 ) {
     val c = Itera.colors
-    val sc = state.skill.colors(c.isDark)
+    val sc = state.skill.colors(c)
     var confirming by rememberSaveable { mutableStateOf(false) }
     val back = remember(state.hasDraft) { { if (state.hasDraft) confirming = true else onLeave() } }
     BackHandler(enabled = !state.loading) { back() }

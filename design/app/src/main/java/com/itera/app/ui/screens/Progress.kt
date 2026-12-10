@@ -101,7 +101,7 @@ fun ProgressScreen(vm: AppViewModel, onHistory: () -> Unit, onLibrary: () -> Uni
         }
         Column {
             Skill.entries.forEach { skill ->
-                val sc = skill.colors(c.isDark)
+                val sc = skill.colors(c)
                 val entries = vm.log.filter { it.technique.skill == skill && it.date in days }
                 val count = entries.size
                 val activeDays = entries.map { it.date }.distinct().size
@@ -204,7 +204,7 @@ fun HistoryScreen(vm: AppViewModel, onBack: () -> Unit, onPrediction: () -> Unit
                                             .clickable(enabled = date in days) { scope.launch { list.scrollToItem(1 + days.indexOf(date)) } }
                                             .padding(vertical = 6.dp).semantics { contentDescription = date.format(dayFormat) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                             Text(num.toString(), style = Itera.type.bodySmall, color = if (date > today) c.ink3 else c.ink)
-                                            Row(Modifier.height(5.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) { skills.forEach { skill -> Box(Modifier.size(5.dp).clip(CircleShape).background(skill.colors(c.isDark).content)) } }
+                                            Row(Modifier.height(5.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) { skills.forEach { skill -> Box(Modifier.size(5.dp).clip(CircleShape).background(skill.colors(c).content)) } }
                                         }
                                     }
                                   }
@@ -215,7 +215,7 @@ fun HistoryScreen(vm: AppViewModel, onBack: () -> Unit, onPrediction: () -> Unit
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Skill.entries.forEach { skill -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Box(Modifier.size(8.dp).clip(CircleShape).background(skill.colors(c.isDark).content))
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(skill.colors(c).content))
                         Text(stringResource(skill.title), style = Itera.type.caption, color = c.ink2)
                     } }
                 }

@@ -214,7 +214,7 @@ fun TokenGallery() {
             Box(Modifier.fillMaxWidth().height(32.dp).background(it))
         }
         Skill.entries.forEach { skill ->
-            val pair = skill.colors(c.isDark)
+            val pair = skill.colors(c)
             Row {
                 Box(Modifier.size(40.dp).background(pair.container))
                 Box(Modifier.size(40.dp).background(pair.content))

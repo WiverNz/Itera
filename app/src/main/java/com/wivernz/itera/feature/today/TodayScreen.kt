@@ -148,7 +148,7 @@ private fun CarryOver(text: String) {
         Icon(
             com.wivernz.itera.core.designsystem.icon.IteraIcons.Reflection,
             null,
-            tint = Skill.REFLECTION.colors(c.isDark).content,
+            tint = Skill.REFLECTION.colors(c).content,
             modifier = Modifier.size(18.dp).padding(top = 1.dp)
         )
         Text(
@@ -171,7 +171,7 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
     when (hero) {
         is TodayHero.Exercise -> HeroCard(
             eyebrow = stringResource(R.string.today_training),
-            eyebrowColor = hero.skill.colors(c.isDark).content,
+            eyebrowColor = hero.skill.colors(c).content,
             skill = hero.skill,
             badge = if (hero.isNew) stringResource(R.string.badge_new) else null,
             token = { TechniqueToken(hero.skill, techniqueIcon(hero.techniqueId), HERO_TOKEN.dp) },
@@ -187,7 +187,7 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         )
         is TodayHero.Combination -> HeroCard(
             eyebrow = stringResource(R.string.today_combination),
-            eyebrowColor = Skill.PLANNING.colors(c.isDark).content,
+            eyebrowColor = Skill.PLANNING.colors(c).content,
             skill = Skill.PLANNING,
             token = {
                 TechniqueToken(Skill.PLANNING, techniqueIcon("pareto_principle"), HERO_TOKEN.dp)
@@ -208,7 +208,7 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         )
         is TodayHero.Review -> HeroCard(
             eyebrow = stringResource(R.string.train_review_due),
-            eyebrowColor = Skill.LEARNING.colors(c.isDark).content,
+            eyebrowColor = Skill.LEARNING.colors(c).content,
             skill = hero.skill,
             token = { TechniqueToken(hero.skill, techniqueIcon(hero.techniqueId), HERO_TOKEN.dp) },
             title = hero.name,
@@ -220,7 +220,7 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         )
         is TodayHero.Focus -> HeroCard(
             eyebrow = stringResource(R.string.hero_next_optional),
-            eyebrowColor = Skill.FOCUS.colors(c.isDark).content,
+            eyebrowColor = Skill.FOCUS.colors(c).content,
             skill = Skill.FOCUS,
             token = { TechniqueToken(Skill.FOCUS, techniqueIcon("deep_work"), HERO_TOKEN.dp) },
             title = stringResource(R.string.hero_focus_title, hero.minutes),
@@ -236,7 +236,7 @@ private fun Hero(hero: TodayHero, onTarget: (TodayTarget) -> Unit) {
         )
         is TodayHero.Reflection -> HeroCard(
             eyebrow = stringResource(R.string.hero_evening),
-            eyebrowColor = Skill.REFLECTION.colors(c.isDark).content,
+            eyebrowColor = Skill.REFLECTION.colors(c).content,
             skill = Skill.REFLECTION,
             token = {
                 TechniqueToken(Skill.REFLECTION, techniqueIcon("daily_reflection"), HERO_TOKEN.dp)
@@ -320,7 +320,7 @@ private fun HeroCard(
                 cta,
                 onClick,
                 enabled = enabled,
-                skill = skill?.colors(c.isDark),
+                skill = skill?.colors(c),
                 modifier = Modifier.padding(top = 2.dp).testTag("HeroAction")
             )
         }
@@ -374,7 +374,7 @@ private fun Step(step: TodayStep, onTarget: (TodayTarget) -> Unit) {
         state = step.state,
         title = if (step.reflection) stringResource(R.string.reflection_label) else step.title,
         subtitle = subtitle,
-        accent = step.accent?.colors(c.isDark)?.accent ?: c.ink2,
+        accent = step.accent?.colors(c)?.accent ?: c.ink2,
         onClick = step.target?.let { target -> { onTarget(target) } },
         skipped = step.subtitle == StepSubtitle.Skipped,
         modifier = Modifier.testTag("Step")

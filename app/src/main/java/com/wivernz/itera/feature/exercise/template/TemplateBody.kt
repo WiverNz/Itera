@@ -165,7 +165,7 @@ private fun Checklist(
     actions: TemplateActions
 ) {
     val c = Itera.colors
-    val sc = skill.colors(c.isDark)
+    val sc = skill.colors(c)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         items.forEach { item ->
             Row(

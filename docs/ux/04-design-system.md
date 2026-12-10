@@ -38,6 +38,10 @@ Skipped and unfinished activities use neutral colours (`surface2`, `ink2`) with 
 
 Contrast (WCAG, checked pair by pair): `onAccent` on `accent` 5.4 (light) / 8.3 (dark); tonal 6.7 / 6.7; `ink2` on `bg` 5.6, on `surface2` 5.2; every skill `onAccent`/`accent` pair 4.9-5.6 (light) and 8.3-9.4 (dark); every skill content on its container 4.8-5.9. Disabled pairs (2.7 / 3.1) are inactive controls and exempt.
 
+### 1.1a Black theme
+
+Appearance offers **System, Light, Dark, Black** (`ThemePreference.BLACK` in production, `ThemeMode.Black` in the prototype), each with a one-line description under the selector. Black is a dark theme whose palette is `BlackColors`: the exact pre-018 dark values mapped onto the 018 tokens (`bg #111311`, `surface #1B1E1B`, `surface2 #262A26`, `ink #EDECE6`, `ink2 #A6AAA2`, `line #2D312D`; filled actions `#EDECE6` on `#111311`; tonal actions `#262A26` with `#EDECE6`). Skill colours come from `Skill.colors(Itera.colors)`, which returns the original pre-018 dark skill pairs when `isBlack`. `IteraTheme(dark, black)` selects it; always-dark surfaces (focus timer, day complete) inherit Black from the active palette. Full table: `docs/proposals/ui-refinement/color-palette.md` §2a. Screens call `Skill.colors(c)` with the active palette, never a bare Boolean, so Black reaches every skill tint.
+
 ### 1.2 Skill colours
 
 `Skill.colors(dark: Boolean): SkillColors(container, content, accent, onAccent)` in `theme/Color.kt`. `container` tints icon tiles and soft surfaces, `content` is the readable foreground on that container (and on neutral surfaces), `accent` fills the skill's primary actions, progress and step dots, `onAccent` sits on `accent` (`#FFFFFF` light, `#1B211E` dark).

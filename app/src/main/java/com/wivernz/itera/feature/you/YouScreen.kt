@@ -216,7 +216,7 @@ fun YouScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                val sc = Skill.FOCUS.colors(c.isDark)
+                val sc = Skill.FOCUS.colors(c)
                 Box(
                     Modifier.size(56.dp).clip(CircleShape).background(sc.container),
                     contentAlignment = Alignment.Center
@@ -412,12 +412,25 @@ fun YouScreen(
                         listOf(
                             ThemePreference.SYSTEM to stringResource(R.string.theme_system),
                             ThemePreference.LIGHT to stringResource(R.string.theme_light),
-                            ThemePreference.DARK to stringResource(R.string.theme_dark)
+                            ThemePreference.DARK to stringResource(R.string.theme_dark),
+                            ThemePreference.BLACK to stringResource(R.string.theme_black)
                         ),
                         p.theme,
                         {
                             change(SettingKey.THEME, SettingValue.Theme(it))
                         }
+                    )
+                    Text(
+                        stringResource(
+                            when (p.theme) {
+                                ThemePreference.SYSTEM -> R.string.theme_system_desc
+                                ThemePreference.LIGHT -> R.string.theme_light_desc
+                                ThemePreference.DARK -> R.string.theme_dark_desc
+                                ThemePreference.BLACK -> R.string.theme_black_desc
+                            }
+                        ),
+                        style = Itera.type.caption,
+                        color = c.ink2
                     )
                 }
             }
@@ -477,7 +490,7 @@ fun YouScreen(
                 SwitchRow(
                     stringResource(R.string.voice_system_setting),
                     p.systemRecognitionAllowed,
-                    Skill.HABITS.colors(c.isDark).content,
+                    Skill.HABITS.colors(c).content,
                     sub = stringResource(R.string.voice_system_setting_sub),
                     onChange = { onEvent(YouUiEvent.SystemRecognition(it)) }
                 )

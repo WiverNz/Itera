@@ -131,7 +131,7 @@ private enum class ChainState { Done, Now, Next }
 @Composable
 private fun ChainStep(t: Technique, state: ChainState, title: String, sub: String, body: (@Composable () -> Unit)? = null) {
     val c = Itera.colors
-    val sc = t.skill.colors(c.isDark)
+    val sc = t.skill.colors(c)
     Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         when (state) {
             ChainState.Done -> Box(Modifier.size(36.dp).clip(CircleShape).background(sc.content), contentAlignment = Alignment.Center) {
@@ -158,7 +158,7 @@ private fun ChainStep(t: Technique, state: ChainState, title: String, sub: Strin
 @Composable
 fun EisenhowerScreen(onClose: () -> Unit, onDone: () -> Unit) {
     val c = Itera.colors
-    val sc = Skill.Planning.colors(c.isDark)
+    val sc = Skill.Planning.colors(c)
     val tasks = remember {
         mutableStateListOf(
             MatrixTask(1, R.string.eis_task_1, Quadrant.DoNow),
@@ -190,7 +190,7 @@ fun EisenhowerScreen(onClose: () -> Unit, onDone: () -> Unit) {
         }
         FlowRow(Modifier.animateContentSize(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (inbox.isEmpty()) {
-                Text(stringResource(R.string.eis_all_sorted), style = Itera.type.body.copy(fontWeight = FontWeight.SemiBold), color = Skill.Habits.colors(c.isDark).content)
+                Text(stringResource(R.string.eis_all_sorted), style = Itera.type.body.copy(fontWeight = FontWeight.SemiBold), color = Skill.Habits.colors(c).content)
             }
             inbox.forEach { t ->
                 val on = t.id == selected
@@ -293,7 +293,7 @@ private fun QuadrantBox(
 @Composable
 fun FeynmanScreen(onClose: () -> Unit, onDone: () -> Unit) {
     val c = Itera.colors
-    val sc = Skill.Learning.colors(c.isDark)
+    val sc = Skill.Learning.colors(c)
     var text by remember { mutableStateOf("") }
     val words = text.split(Regex("\\s+")).count { it.isNotBlank() }
     ScreenColumn(gap = 16.dp, bottom = { IteraButton(stringResource(R.string.fey_done), onDone, enabled = words > 0) }) {
@@ -326,7 +326,7 @@ fun FeynmanScreen(onClose: () -> Unit, onDone: () -> Unit) {
 @Composable
 fun FeynmanFeedbackScreen(onBack: () -> Unit, onDone: () -> Unit) {
     val c = Itera.colors
-    val sc = Skill.Learning.colors(c.isDark)
+    val sc = Skill.Learning.colors(c)
     val picked = remember { mutableStateListOf(0) }
     var note by remember { mutableStateOf("") }
     val chips = listOf(R.string.fey_chip_crash, R.string.fey_chip_which, R.string.fey_chip_tradeoffs)
@@ -398,7 +398,7 @@ private fun FeedbackRow(icon: androidx.compose.ui.graphics.vector.ImageVector, l
 @Composable
 fun ReviewScreen(onClose: () -> Unit, onDone: () -> Unit) {
     val c = Itera.colors
-    val sc = Skill.Learning.colors(c.isDark)
+    val sc = Skill.Learning.colors(c)
     var text by remember { mutableStateOf("") }
     ScreenColumn(gap = 16.dp, bottom = { IteraButton(stringResource(R.string.review_compare), onDone, enabled = text.isNotBlank()) }) {
         TopBar(stringResource(R.string.review_label), onClose) { Pill(stringResource(Skill.Learning.title), sc.container, sc.content) }
@@ -450,7 +450,7 @@ private const val PREMORTEM_MAX_REASONS = 6
 @Composable
 fun PremortemScreen(onClose: () -> Unit, onDone: () -> Unit) {
     val c = Itera.colors
-    val sc = Skill.Reflection.colors(c.isDark)
+    val sc = Skill.Reflection.colors(c)
     val inSixMonths = LocalDate.now().plusMonths(6).format(DateTimeFormatter.ofPattern("LLLL yyyy", currentLocale()))
     var action by remember { mutableStateOf("") }
     var extra by remember { mutableStateOf("") }
@@ -526,7 +526,7 @@ fun PremortemScreen(onClose: () -> Unit, onDone: () -> Unit) {
 @Composable
 fun HabitStackScreen(onClose: () -> Unit, onDone: () -> Unit) {
     val c = Itera.colors
-    val sc = Skill.Habits.colors(c.isDark)
+    val sc = Skill.Habits.colors(c)
     val anchors = listOf(R.string.hs_anchor_1, R.string.hs_anchor_2, R.string.hs_anchor_3, R.string.hs_anchor_4)
     val habits = listOf(R.string.hs_habit_1, R.string.hs_habit_2, R.string.hs_habit_3, R.string.hs_habit_4)
     var anchor by remember { mutableIntStateOf(0) }
